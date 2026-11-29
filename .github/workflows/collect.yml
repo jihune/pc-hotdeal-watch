@@ -26,7 +26,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+        with:
+          ref: main          # 대기했다 시작해도 그 시점의 최신 상태(state)로 시작
+      - name: git 사용자 설정
+        run: git config --global user.name collect-bot && git config --global user.email actions@users.noreply.github.com
       - name: 준비
         run: pip install --quiet beautifulsoup4==4.12.3
       - name: 설정 읽기 (Secrets의 PCDEAL_CONFIG)
@@ -90,8 +94,13 @@ jobs:
         run: |
           echo "$(TZ=Asia/Seoul date '+%F %T KST') ${{ github.event_name }} $(grep -m1 '^STATUS' out.txt)" > state/last_run.txt
           git add state
-          git -c user.name=collect-bot -c user.email=actions@users.noreply.github.com commit -qm "수집 $(TZ=Asia/Seoul date '+%F %H:%M') $(grep -m1 '^STATUS' out.txt)" || exit 0
-          for i in 1 2 3; do git push -q && break; git pull -q --rebase; done
+          git commit -qm "수집 $(TZ=Asia/Seoul date '+%F %H:%M') $(grep -m1 '^STATUS' out.txt)" || exit 0
+          for i in 1 2 3 4; do
+            git push -q && exit 0
+            git fetch -q origin main && git rebase -q -X theirs origin/main || { git rebase --abort; git reset -q --soft origin/main; git commit -qm "수집 상태(겹친 실행 정리)"; }
+            sleep $((i * 5))
+          done
+          echo "::warning::상태 저장 push 실패(다음 실행 때 다시 저장돼요)"
       - name: 예약 실행 유지 (60일 비활성 정지 방지)
         env:
           GH_TOKEN: ${{ github.token }}
