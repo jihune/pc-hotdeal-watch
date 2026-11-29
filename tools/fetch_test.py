@@ -1,8 +1,8 @@
 # 각 사이트 본문·이미지를 GitHub 러너에서 읽을 수 있는지 시험(설정을 바꿔 올렸을 때만 실행). 결과는 state/fetch_test.txt
-import os, re, subprocess, tempfile, datetime as dt
+import os, re, subprocess, tempfile, random, time, datetime as dt
 src = open(os.path.join(os.path.dirname(__file__), '..', 'check.py'), encoding='utf-8').read()
 UA = re.search(r"^UA = '(.*)'", src, re.M).group(1)
-g = dict(os=os, subprocess=subprocess, UA=UA, HERE=tempfile.mkdtemp(), re=re, postno=lambda u: (re.findall(r'(\d{5,})', u) or [''])[-1])
+g = dict(os=os, subprocess=subprocess, random=random, time=time, UA=UA, HERE=tempfile.mkdtemp(), re=re, postno=lambda u: (re.findall(r'(\d{5,})', u) or [''])[-1])
 g['OUT'] = g['HERE']
 exec(re.search(r"SEL = \[.*?\n    return info\n", src, re.S).group(0).replace("os.path.join(HERE, 'review'", "os.path.join(OUT, 'review'"), g)
 print('본문 읽기 시험', dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).isoformat(timespec='minutes'))

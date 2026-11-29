@@ -24,7 +24,13 @@ args = sys.argv[1:]
 NOTIFY = '--notify' in args; DRY = '--dry' in args; SEED = '--seed' in args
 SLOT = args[args.index('--slot') + 1] if '--slot' in args else ('낮' if NOW.hour < 15 else '저녁')
 
+import random, time
+_last = [0.0]
 def get(url, enc='utf-8'):
+    # 봇처럼 몰아 보내지 않게 요청 사이 3~7초를 띄워요(사용자 주의사항 2026-11-29).
+    w = _last[0] + random.uniform(3, 7) - time.time()
+    if w > 0: time.sleep(w)
+    _last[0] = time.time()
     r = subprocess.run(['curl', '-s', '-L', '-A', UA, '--max-time', '30', '-w', '\n%{http_code}', url], capture_output=True)
     body, _, code = r.stdout.rpartition(b'\n')
     if code != b'200': raise RuntimeError(f'{url} HTTP {code.decode()}')
@@ -57,11 +63,15 @@ def rss(url, src, enc='utf-8'):
         items.append(dict(link=link, price=int(m.group(1).replace(',', '')) / 1e4, title=title, date=at[:10] or TODAY.isoformat(), at=at, src=src, age='', list=url))
     if not re.search(r'<item>', s): raise RuntimeError(f'{url} RSS 0건')
 # 핫구사 조립PC 목록은 아카 완본체 글의 약 94%만 담아요(2026-11-29 대조: 아카 데스크톱 PC 글 200건 중 12건 없음).
-# 그래서 키워드 검색(각 최근 10건)을 매시간 3개씩 돌아가며 더 봐요. 3시간에 한 바퀴.
+# 그래서 키워드 검색(각 최근 10건)을 매시간 2개씩 돌아가며 더 봐요. 한 회차 요청: 핫구사 3~4번, 뽐뿌·루리웹 RSS 각 1번.
 KW = ['본체', '조립', '게이밍', 'x3d', '9070', '5070', '5060', '14400f', '7500f']
-for f, a in [(hotgusa, ('https://www.hotgusa.com/price-trend/%EC%A1%B0%EB%A6%BDPC',)),
+PT = 'https://www.hotgusa.com/price-trend/%EC%A1%B0%EB%A6%BDPC'
+_c0 = json.load(open(os.path.join(os.path.dirname(SEEN), 'cursor.json'), encoding='utf-8')) if os.path.exists(os.path.join(os.path.dirname(SEEN), 'cursor.json')) else {}
+use_pt = NOW.hour % 3 == 0 or PT not in _c0 or '--full' in args     # 673건짜리 큰 목록은 3시간마다
+kws = [KW[(NOW.timetuple().tm_yday * 24 + NOW.hour) * 2 % len(KW)], KW[((NOW.timetuple().tm_yday * 24 + NOW.hour) * 2 + 1) % len(KW)]]   # 매시간 2개씩 돌아가며(약 4~5시간에 한 바퀴)
+for f, a in [*([(hotgusa, (PT,))] if use_pt else []),
              (hotgusa, ('https://www.hotgusa.com/search/%EC%99%84%EB%B3%B8',)),   # '완본' 검색(완본체·완본 모두 잡힘)
-             *[(hotgusa, ('https://www.hotgusa.com/search/' + __import__('urllib.parse').parse.quote(k),)) for k in KW[NOW.hour % 3::3]],
+             *[(hotgusa, ('https://www.hotgusa.com/search/' + __import__('urllib.parse').parse.quote(k),)) for k in kws],
              (rss, ('https://www.ppomppu.co.kr/rss.php?id=ppomppu', '뽐뿌')),
              (rss, ('https://bbs.ruliweb.com/market/board/1020/rss', '루리웹'))]:
     try: f(*a)
@@ -215,24 +225,30 @@ process = (pending if due_slot else urgent) if NOTIFY and not DRY and not SEED e
 # ---- 6. 본문·이미지 모으기(Claude가 읽을 수 있게 review/글번호/ 아래에 저장) ----
 SEL = [('arca.live', 'utf-8', '.article-content'), ('fmkorea.com', 'utf-8', '.rd_body'), ('quasarzone.com', 'utf-8', '.view-content'),
        ('ppomppu.co.kr', 'euc-kr', '.board-contents'), ('ruliweb.com', 'utf-8', '.view_content'), ('coolenjoy.net', 'utf-8', '#bo_v_con')]
+BLOCKED, PER_SITE = set(), {}
 def collect(q):
-    import time
     from bs4 import BeautifulSoup
     no = postno(q['link']) or str(abs(hash(q['link'])))[:10]; d = os.path.join(OUT, 'review', no); os.makedirs(d, exist_ok=True)
     site = next((x for x in SEL if x[0] in q['link']), None); info = dict(q, dir=os.path.relpath(d, OUT), body='', images=[], fetch='')
     if not site: info['fetch'] = '본문을 읽을 수 없는 출처'; return info
+    if site[0] in BLOCKED: info['fetch'] = f'못 읽음: 이번 회차에 {site[0]}가 차단 응답을 줘서 더 요청 안 함'; return info
+    if PER_SITE.get(site[0], 0) >= 5: info['fetch'] = '못 읽음: 사이트당 회차 한도(5글) 넘어 다음 회차로'; return info
+    PER_SITE[site[0]] = PER_SITE.get(site[0], 0) + 1
     try:
-        time.sleep(3)
+        time.sleep(random.uniform(6, 12))     # 글 사이 6~12초
         r = subprocess.run(['curl', '-s', '-L', '-A', UA, '--max-time', '30', '-w', '\n%{http_code}', q['link']], capture_output=True)
         body, _, code = r.stdout.rpartition(b'\n')
-        if code != b'200': raise RuntimeError('HTTP ' + code.decode())
+        if code != b'200':
+            if code in (b'403', b'429', b'430', b'503', b'000'): BLOCKED.add(site[0])
+            raise RuntimeError('HTTP ' + code.decode())
         doc = BeautifulSoup(body.decode(site[1], 'replace'), 'html.parser'); b = doc.select_one(site[2])
         if not b: raise RuntimeError('본문 영역 없음(봇 확인 화면일 수 있음)')
         info['body'] = b.get_text('\n', strip=True)[:8000]
         imgs = [i.get('data-original') or i.get('data-src') or i.get('src') for i in b.select('img')]
-        imgs = [('https:' + u if u.startswith('//') else u) for u in imgs if u and not u.startswith('data:')][:15]
+        imgs = [('https:' + u if u.startswith('//') else u) for u in imgs if u and not u.startswith('data:')][:10]   # 이미지는 글당 10장까지
         for k, u in enumerate(imgs):
             fn = os.path.join(d, f'img{k:02d}' + (os.path.splitext(u.split('?')[0])[1][:5] or '.jpg'))
+            time.sleep(random.uniform(1, 2.5))   # 이미지 사이 1~2.5초
             rr = subprocess.run(['curl', '-s', '-L', '-A', UA, '-e', q['link'], '--max-time', '30', '-o', fn, '-w', '%{http_code}', u], capture_output=True, text=True)
             if rr.stdout == '200' and os.path.getsize(fn) > 2000: info['images'].append(os.path.basename(fn))
             elif os.path.exists(fn): os.remove(fn)
@@ -244,11 +260,13 @@ def collect(q):
 queue, blocked = [], []
 if process and not DRY and not SEED:
     import shutil; shutil.rmtree(os.path.join(OUT, 'review'), ignore_errors=True)
+    later = set()
     for q in process[:15]:
         info = collect(q)
-        (queue if info.get('body') else blocked).append(info)
         print('   수집:', postno(q['link']), info['fetch'])
-    done = {norm(q['link']) for q in process[:15]}
+        if '회차 한도' in info['fetch']: later.add(norm(q['link'])); continue   # 다음 회차에 다시
+        (queue if info.get('body') else blocked).append(info)
+    done = {norm(q['link']) for q in process[:15]} - later
     pending = [q for q in pending if norm(q['link']) not in done]
     for b in blocked:
         manual.append(dict(keep(b), added=NOW.isoformat(timespec='minutes'), fetch=b['fetch']))
@@ -257,7 +275,7 @@ manual = [m for m in manual if postno(m['link']) not in KNOWN]   # 본문 확인
 
 # ---- 7. 출력 ----
 fmt = lambda r: f"{r['score']}점 {r['cpu']}+{r['gpu']}{' DDR4' if r['ram']=='D4' else ''}{' (램 용량 제목에 없음)' if r['ramgb'] in ('unk', None) else ''} {r['price']:.1f}만 | {r['title'][:60]} | {r['base']} | 부품 미확인 | {r['link']}"
-status = 'ERROR' if len(errs) >= 4 else 'REVIEW' if queue else 'LOW' if rows else 'NONE'
+status = 'ERROR' if len(errs) >= 3 else 'REVIEW' if queue else 'LOW' if rows else 'NONE'
 print('STATUS', status)
 print(f"회차 {TODAY} {due_slot or SLOT}{'' if due_slot else '(중간 수집)'}, 목록 {len(items)}건(중복 제거 {len(uniq)}), 새 글 {len(new)}건, 새 32GB 완본체 {len(rows)}건, 70점+ 후보 {len(cand)}건, 확인 대기 {len(pending)}건, 직접 확인 목록 {len(manual)}건")
 for r in rows[:8]: print(' -', fmt(r))
