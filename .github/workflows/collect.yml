@@ -50,7 +50,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           sent=no
-          if [ -n "$BUNDLE_KEY" ]; then
+          # 본문을 하나라도 읽은 글이 있을 때만 Claude를 불러요(아카·펨코·퀘존·쿨엔·뽐뿌는 GitHub에서도 막혀 '직접 확인 필요' 목록만 알림).
+          readable=$(python3 -c "import json; print(sum(1 for q in json.load(open('review/queue.json', encoding='utf-8')) if q.get('body')))" 2>/dev/null || echo 0)
+          echo "본문 읽은 글 $readable건"
+          if [ "$readable" -gt 0 ] && [ -n "$BUNDLE_KEY" ]; then
             tar czf - review | openssl enc -aes-256-cbc -pbkdf2 -salt -pass env:BUNDLE_KEY -out /tmp/bundle.enc
             mkdir /tmp/rb && cd /tmp/rb && git init -q -b review && cp /tmp/bundle.enc . && echo "$GITHUB_RUN_ID" > run.txt
             git add . && git -c user.name=collect-bot -c user.email=actions@users.noreply.github.com commit -qm "review bundle $GITHUB_RUN_ID"
@@ -63,11 +66,16 @@ jobs:
             fi
           fi
           if [ "$sent" = no ] && [ -n "$NTFY_URL" ]; then
-            t=$(python3 -c "import urllib.parse; print(urllib.parse.quote('[PC 핫딜] 확인 필요 글 있음(Claude 연결 전)'))")
+            python3 -c "
+          import json
+          q = json.load(open('review/queue.json', encoding='utf-8'))
+          open('out.txt', 'a', encoding='utf-8').write('\n제목만으로 판단이 안 돼 직접 확인이 필요한 글(본문은 사이트가 막아 못 읽음):\n' + '\n'.join(f\"- {x['why']} | {x['price']:.1f}만 | {x['title'][:60]} | {x['link']}\" for x in q))"
+            t=$(python3 -c "import urllib.parse; print(urllib.parse.quote('[PC 핫딜] 직접 확인 필요 글 있음'))")
             curl -s -o /dev/null --max-time 20 --data-binary @out.txt "$NTFY_URL?title=$t"
             [ -n "$MAIL_URL" ] && curl -s -o /dev/null --max-time 30 -X POST -H 'Accept: application/json' -H 'Referer: https://claude.ai/' \
-              --form-string '_subject=[PC 핫딜] 확인 필요 글 있음' --form-string '_template=box' --form-string '_captcha=false' \
+              --form-string '_subject=[PC 핫딜] 직접 확인 필요 글 있음' --form-string '_template=box' --form-string '_captcha=false' \
               --form-string "내용=$(cat out.txt)" "$MAIL_URL"
+            { echo; echo "## $(TZ=Asia/Seoul date '+%F %H:%M') 확인 필요 글 (Claude 없이 목록만 알림)"; sed -n '2,60p' out.txt; } >> state/record.md
           fi
           echo "sent=$sent"
       - name: 상태 저장
