@@ -1,0 +1,11 @@
+# 각 사이트 본문·이미지를 GitHub 러너에서 읽을 수 있는지 시험(설정을 바꿔 올렸을 때만 실행). 결과는 state/fetch_test.txt
+import os, re, subprocess, tempfile, datetime as dt
+src = open(os.path.join(os.path.dirname(__file__), '..', 'check.py'), encoding='utf-8').read()
+UA = re.search(r"^UA = '(.*)'", src, re.M).group(1)
+g = dict(os=os, subprocess=subprocess, UA=UA, HERE=tempfile.mkdtemp(), re=re, postno=lambda u: (re.findall(r'(\d{5,})', u) or [''])[-1])
+g['OUT'] = g['HERE']
+exec(re.search(r"SEL = \[.*?\n    return info\n", src, re.S).group(0).replace("os.path.join(HERE, 'review'", "os.path.join(OUT, 'review'"), g)
+print('본문 읽기 시험', dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).isoformat(timespec='minutes'))
+for u in ['https://arca.live/b/hotdeal/190508573', 'https://www.fmkorea.com/10598569460', 'https://quasarzone.com/bbs/qb_saleinfo/views/2004566',
+          'https://coolenjoy.net/bbs/jirum/3591846', 'https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=750481', 'https://bbs.ruliweb.com/market/board/1020/read/104861']:
+    print(u.split('/')[2], g['collect'](dict(link=u, title='', price=0, why='시험'))['fetch'])
