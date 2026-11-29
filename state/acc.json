@@ -1,10 +1,11 @@
 {
  "since": "2026-11-29T17:33+09:00",
- "new": 55,
+ "new": 56,
  "rows": [
   "31.7점 7800X3D+5060TI 232.8만 | 7800X3D + 5060Ti 32G 1TB 완본체 | 12개월 최저 165.0만 대비 +41.1% | 부품 미확인 | https://arca.live/b/hotdeal/190695951"
  ],
  "errs": [
+  "https://bbs.ruliweb.com/market/board/1020/rss HTTP 000",
   "https://bbs.ruliweb.com/market/board/1020/rss HTTP 000"
  ],
  "gaps": []
