@@ -127,8 +127,8 @@ PCW = re.compile(r'완본|본체|조립|PC|컴퓨터|게이밍|데스크탑', re
 LOWGPU = re.compile(r'(?:RTX|RX)?(?:5060(?!TI)|5050|3050|3060|4060)|RX?9060(?!XT)|RX?7600|GTX|내장', re.I)
 MULTI = re.compile(r'\d\s*종|\d\s*가지|모음|모둠|라인업|가격별|추천\s*\d|다수|여러|기획전|특가전|할인전|골라|택\s*1|(?:^|[\s,)\]])외(?:$|[\s\d(])|라이브', re.I)
 CPUS_RE = None   # parse()에서 C(CPU 목록)로 채움
-BAD = re.compile(r'반본체|노트북|미니\s*PC|알리|리퍼', re.I)                       # 항상 제외
-SOFT = re.compile(r'모니터|키보드|마우스|의자|그래픽카드 단품|단품', re.I)            # 완본·본체 글자나 CPU+GPU가 없을 때만 제외('완본체+모니터 증정'은 남김)
+BAD = re.compile(r'반본체|노트북|랩탑|미니\s*PC|알리|리퍼|TUF\s*(?:게이밍\s*)?[AF]\d{2}|게이밍\s*A1[4-8]\b|니트로\s*V|빅터스|Victus|레기온|Legion|스트릭스\s*G\d{2}|갤럭시\s*북|그램\s*\d', re.I)   # 인치·노트북 모델명도 노트북으로 봄                       # 항상 제외
+SOFT = re.compile(r'모니터|키보드|마우스|의자|그래픽카드 단품|단품|\d{2}(?:\.\d)?\s*인치', re.I)            # 완본·본체 글자나 CPU+GPU가 없을 때만 제외('완본체+모니터 증정'은 남김)
 def parse(t):
     T = t.upper().replace(' ', '')
     cpu = next((c for c in sorted(C, key=len, reverse=True) if c in T), None)
