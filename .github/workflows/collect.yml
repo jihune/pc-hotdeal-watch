@@ -133,3 +133,10 @@ jobs:
         id: d
         uses: actions/deploy-pages@v4
         continue-on-error: true
+      - name: 페이지 올리기 재시도 (업로드 직후 자료가 안 보이는 경우가 있어 20초 뒤 한 번 더)
+        if: steps.d.outcome == 'failure'
+        run: sleep 20
+      - name: 페이지 올리기(재시도)
+        if: steps.d.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
