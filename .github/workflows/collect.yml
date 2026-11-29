@@ -88,6 +88,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           subj=$(grep -m1 -o '<!--SUBJ .* -->' mail_out.md | sed 's/<!--SUBJ //; s/ -->//')
+          # 저장소 주인을 멘션해야 '참여(Participating)' 알림으로 메일이 가요(Watching 알림을 꺼 둔 경우).
+          printf '\n\n---\n@%s 알림\n' "${{ github.repository_owner }}" >> mail_out.md
           gh issue create -R "$GITHUB_REPOSITORY" --title "$subj ($(TZ=Asia/Seoul date '+%m/%d %H:%M'))" --body-file mail_out.md || true
           rm -f mail_out.md
       - name: 상태 저장
