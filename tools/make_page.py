@@ -13,7 +13,7 @@ def tx(p):
     try: return open(p, encoding='utf-8').read()
     except Exception: return ''
 E = lambda s: html.escape(str(s if s is not None else ''))
-SRC = {'arca.live': '아카', 'quasarzone': '퀘이사존', 'fmkorea': '펨코', 'coolenjoy': '쿨엔조이', 'ppomppu': '뽐뿌', 'ruliweb': '루리웹', 'hotgusa': '핫구사'}
+SRC = {'arca.live': '아카', 'quasarzone': '퀘이사존', 'fmkorea': '펨코', 'coolenjoy': '쿨엔조이', 'ppomppu': '뽐뿌', 'ruliweb': '루리웹', 'zod.kr': '조드', 'hotgusa': '핫구사'}
 def site(u):
     for k, v in SRC.items():
         if k in str(u): return v

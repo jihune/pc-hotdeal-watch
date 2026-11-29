@@ -40,7 +40,8 @@ def get(url, enc='utf-8'):
 items, errs = [], []
 # 핫구사 페이지 안의 데이터(community_id·id·title·price·reg_date)를 읽어요. 화면 링크만 읽으면 검색 페이지는 0건이 나와서 바꿈(2026-11-29).
 HG_SITE = {'8': 'https://arca.live/b/hotdeal/{}', '7': 'https://www.fmkorea.com/{}', '3': 'https://quasarzone.com/bbs/qb_saleinfo/views/{}',
-           '2': 'https://coolenjoy.net/bbs/jirum/{}', '0': 'https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no={}', '1': 'https://bbs.ruliweb.com/market/board/1020/read/{}'}
+           '2': 'https://coolenjoy.net/bbs/jirum/{}', '0': 'https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no={}', '1': 'https://bbs.ruliweb.com/market/board/1020/read/{}',
+           '6': 'https://zod.kr/deal/{}'}   # 6 = 조드(ZOD) 특가 게시판(2026-11-29 확인: 핫구사 상품 화면에 'ZOD' 표시, zod.kr/deal/글번호)
 def hotgusa(url):
     s = get(url); n0 = len(items)
     for m in re.finditer(r'\{community_id:(\d+),id:"\d+_(\d+)",title:"((?:[^"\\]|\\.)*)",price:(\d+)(.*?)\}', s):
@@ -101,6 +102,8 @@ for L in sorted({it['list'] for it in items}):
         gaps.append(f"{LBL(L)}: 목록이 {ats[0][:16]}까지만 있어 지난번({prev['newest'][:16]}) 이후 글 일부를 못 봤을 수 있음" + (' (뽐뿌는 전체 게시판 RSS라 짧음, 핫구사 목록이 뽐뿌 글도 모아 보완)' if 'ppomppu' in L else ''))
 def is_new(k, it):
     if k in seen: return False
+    # 키워드 검색 목록은 돌아가며 처음 받는 경우가 있어 예전 글이 새 글로 잡힐 수 있어요(2026-11-29, 10월 28일 조드 글). 10일 넘은 글은 새 글로 안 봐요.
+    if it.get('at') and it['at'][:10] < (NOW - dt.timedelta(days=10)).date().isoformat(): return False
     p = cursor.get(it['list'], {}).get('newest')
     return not (p and it.get('at') and it['at'] < (dt.datetime.fromisoformat(p) - dt.timedelta(days=3)).isoformat())
 new = [it for k, it in uniq.items() if is_new(k, it)]
