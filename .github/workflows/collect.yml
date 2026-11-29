@@ -6,6 +6,11 @@ on:
   schedule:
     - cron: '41 */6 * * *'   # 예비용. 매시간 실행은 cron-job.org가 workflow_dispatch로 불러요(매시 23분 KST)
   workflow_dispatch:
+    inputs:
+      test_mail:
+        description: '알림 메일(이슈) 시험'
+        required: false
+        default: 'no'
   push:
     branches: [main]
     paths: ['.github/workflows/collect.yml', 'check.py', 'tools/**']
@@ -70,6 +75,9 @@ jobs:
             { echo; echo "## $(TZ=Asia/Seoul date '+%F %H:%M') Claude 호출 실패 (목록만 알림)"; grep ' - Claude 확인:' out.txt; } >> state/record.md
           fi
           echo "sent=$sent"
+      - name: 알림 메일 시험
+        if: github.event.inputs.test_mail == 'yes'
+        run: printf '<!--SUBJ [PC 핫딜] 알림 메일 시험 -->\nGitHub 알림 메일 시험이에요. 이 메일이 오면 저녁 요약과 75점 알림도 이렇게 와요.\n' >> mail_out.md
       - name: 알림 메일 대신 이슈 올리기(GitHub 알림 메일로 받음)
         if: hashFiles('mail_out.md') != ''
         env:
