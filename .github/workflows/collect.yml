@@ -12,6 +12,7 @@ on:
 permissions:
   contents: write
   actions: write
+  issues: write
 concurrency:
   group: collect
   cancel-in-progress: false
@@ -69,6 +70,14 @@ jobs:
             { echo; echo "## $(TZ=Asia/Seoul date '+%F %H:%M') Claude 호출 실패 (목록만 알림)"; grep ' - Claude 확인:' out.txt; } >> state/record.md
           fi
           echo "sent=$sent"
+      - name: 알림 메일 대신 이슈 올리기(GitHub 알림 메일로 받음)
+        if: hashFiles('mail_out.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          subj=$(grep -m1 -o '<!--SUBJ .* -->' mail_out.md | sed 's/<!--SUBJ //; s/ -->//')
+          gh issue create -R "$GITHUB_REPOSITORY" --title "$subj ($(TZ=Asia/Seoul date '+%m/%d %H:%M'))" --body-file mail_out.md || true
+          rm -f mail_out.md
       - name: 상태 저장
         run: |
           echo "$(TZ=Asia/Seoul date '+%F %T KST') ${{ github.event_name }} $(grep -m1 '^STATUS' out.txt)" > state/last_run.txt

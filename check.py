@@ -316,7 +316,9 @@ def push(title, body, high=False):
     r = subprocess.run(['curl', '-s', '--max-time', '20', '-d', body, NTFY + '?title=' + Q(title) + ('&priority=high' if high and 7 <= NOW.hour < 23 else '')], capture_output=True, text=True)
     return 'ntfy ' + ('성공' if '"id"' in r.stdout else '실패')
 def mail(subj, body):
-    if not MAIL: return ''
+    if REPO:   # GitHub에서는 메일 대신(또는 함께) 저장소 이슈로 남겨 GitHub 알림 메일로 받게 해요(FormSubmit이 GitHub 서버를 봇 확인으로 막음, 2026-11-29)
+        with open(os.path.join(REPO, 'mail_out.md'), 'a', encoding='utf-8') as f: f.write(f"<!--SUBJ {subj} -->\n{body}\n\n")
+    if not MAIL: return ', 이슈 알림 준비' if REPO else ''
     r = subprocess.run(['curl', '-s', '--max-time', '30', '-X', 'POST', '-H', 'Accept: application/json', '-H', 'Referer: https://claude.ai/',
                         '--form-string', '_subject=' + subj, '--form-string', '_template=box', '--form-string', '_captcha=false', '--form-string', '내용=' + body, MAIL], capture_output=True, text=True)
     return ', 메일 ' + ('성공' if '"true"' in r.stdout else '실패 ' + r.stdout[:80])
