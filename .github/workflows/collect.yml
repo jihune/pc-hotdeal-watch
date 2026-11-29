@@ -40,7 +40,7 @@ jobs:
         run: |
           FLAG=--notify; [ "${{ github.event_name }}" = push ] && FLAG=
           python3 check.py $FLAG | tee out.txt
-          echo "status=$(head -1 out.txt | awk '{print $2}')" >> "$GITHUB_OUTPUT"
+          echo "status=$(grep -m1 '^STATUS' out.txt | awk '{print $2}')" >> "$GITHUB_OUTPUT"
       - name: 본문 읽기 시험 (설정을 바꿔 올렸을 때만)
         if: github.event_name == 'push'
         run: python3 tools/fetch_test.py > state/fetch_test.txt; cat state/fetch_test.txt
@@ -71,9 +71,9 @@ jobs:
           echo "sent=$sent"
       - name: 상태 저장
         run: |
-          echo "$(TZ=Asia/Seoul date '+%F %T KST') ${{ github.event_name }} $(head -1 out.txt)" > state/last_run.txt
+          echo "$(TZ=Asia/Seoul date '+%F %T KST') ${{ github.event_name }} $(grep -m1 '^STATUS' out.txt)" > state/last_run.txt
           git add state
-          git -c user.name=collect-bot -c user.email=actions@users.noreply.github.com commit -qm "수집 $(TZ=Asia/Seoul date '+%F %H:%M') $(head -1 out.txt)" || exit 0
+          git -c user.name=collect-bot -c user.email=actions@users.noreply.github.com commit -qm "수집 $(TZ=Asia/Seoul date '+%F %H:%M') $(grep -m1 '^STATUS' out.txt)" || exit 0
           for i in 1 2 3; do git push -q && break; git pull -q --rebase; done
       - name: 예약 실행 유지 (60일 비활성 정지 방지)
         env:
