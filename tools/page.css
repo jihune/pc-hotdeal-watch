@@ -73,3 +73,5 @@ th.sort2:hover{color:var(--fg)}
 .tabs button b{font-family:var(--mono);font-weight:600;font-size:12px;margin-left:2px}
 .tab{display:flex;flex-direction:column;gap:28px}
 .tab[hidden]{display:none}
+.stale{background:#fdecea;color:#8a1c12;border:1px solid #f3b8b0;border-radius:6px;padding:8px 12px;margin:8px 0}
+@media (prefers-color-scheme:dark){.stale{background:#3a1d1a;color:#f5c2bb;border-color:#6b2c25}}

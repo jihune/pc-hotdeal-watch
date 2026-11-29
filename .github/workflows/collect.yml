@@ -1,4 +1,4 @@
-# 완본체 핫딜 수집: cron-job.org가 매시 23분(KST) workflow_dispatch로 실행(GitHub 예약은 늦거나 빠져서 6시간마다 예비용만). 회차 요약·Claude 호출은 낮(11:15 이후 첫 실행)·저녁(17:15 이후 첫 실행) 두 번만.
+# 완본체 핫딜 수집: cron-job.org가 workflow_dispatch로 실행(매시 23분, 30분마다로 바꿔도 됨: 평소엔 check.py가 매시간만 수집, 행사 기간엔 30분마다, 새벽 1~8시는 쉼)(GitHub 예약은 늦거나 빠져서 6시간마다 예비용만). 회차 요약·Claude 호출은 낮(11:15 이후 첫 실행)·저녁(17:15 이후 첫 실행) 두 번만.
 # 제목 기준 75점 이상이면 회차를 기다리지 않고 바로 처리해요. 시간 판단은 check.py가 실제 실행 시각으로 해서 지연돼도 회차를 건너뛰지 않아요.
 # 공개 저장소의 기본 러너는 무료라 계정의 다른 Actions 사용량에 영향이 없어요.
 name: collect
@@ -25,6 +25,8 @@ jobs:
   run:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    outputs:
+      status: ${{ steps.chk.outputs.status }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -93,6 +95,7 @@ jobs:
           gh issue create -R "$GITHUB_REPOSITORY" --title "$subj ($(TZ=Asia/Seoul date '+%m/%d %H:%M'))" --body-file mail_out.md || true
           rm -f mail_out.md
       - name: 상태 저장
+        if: steps.chk.outputs.status != 'SKIP'   # 쉬는 시간(새벽·평소 30분 호출)엔 아무것도 안 바꿔요
         run: |
           echo "$(TZ=Asia/Seoul date '+%F %T KST') ${{ github.event_name }} $(grep -m1 '^STATUS' out.txt)" > state/last_run.txt
           git add state
@@ -104,6 +107,7 @@ jobs:
           done
           echo "::warning::상태 저장 push 실패(다음 실행 때 다시 저장돼요)"
       - name: 예약 실행 유지 (60일 비활성 정지 방지)
+        if: steps.chk.outputs.status != 'SKIP'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow enable collect.yml -R "$GITHUB_REPOSITORY" || true
@@ -111,7 +115,7 @@ jobs:
   # 저장소 Settings → Pages → Source가 'GitHub Actions'여야 올라가요. 꺼져 있으면 이 단계만 건너뛰고 실패 메일은 안 가요.
   page:
     needs: run
-    if: always()
+    if: always() && needs.run.outputs.status != 'SKIP'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

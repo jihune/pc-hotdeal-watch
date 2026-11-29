@@ -101,6 +101,7 @@ def logfmt(p):
     return f'<details><summary>{E(head[3:])}</summary><pre>{body}</pre></details>'
 log_html = ''.join(logfmt(p) for p in parts) or '<p class="muted">기록이 없어요.</p>'
 m_last = re.match(r'(\S+ \S+)', last); lastt = m_last.group(1)[5:16] if m_last else '-'
+last_iso = (m_last.group(1).replace(' ', 'T') + '+09:00') if m_last else ''
 
 page = f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>완본체 핫딜 순위</title>
@@ -110,6 +111,7 @@ page = f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name
   <header class="lead">
     <h1>완본체 핫딜 순위</h1>
     <p>2023~2026 완본체 핫딜 DB 전체를 채점 기준 v6으로 매긴 순위에, 매시간 새로 모은 딜을 합친 페이지예요. 80점 이상 역대급, 70~80 괜찮음, 70 미만 패스. DB 가격은 체감가(카드할인·적립·리뷰캐시 차감)이고, 새로 모은 딜은 본문을 확인하기 전까지 글에 적힌 가격과 제목 기준 대략 점수(부품 미확인 8점 감점)예요.</p>
+    <p id="stale" class="stale" hidden></p>
     <div class="stats" id="stats"></div>
     <nav class="tabs" role="tablist">
       <button data-t="rank">전체 순위</button><button data-t="new">새로 수집 <b>{n7}</b></button><button data-t="manual">직접 확인 <b>{len(mn)}</b></button><button data-t="low">12개월 최저</button><button data-t="log">회차 기록</button>
@@ -146,7 +148,7 @@ page = f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name
   <div class="tab" id="t-new" hidden>
     <section>
       <h2>새로 수집한 글</h2>
-      <p class="muted" style="margin-bottom:10px">핫구사 조립PC 목록·키워드 검색과 뽐뿌·루리웹을 매시간 모은 글이에요. 70점 이상이거나 모음글·사양 불명 글은 낮·저녁에 본문을 확인하고, 75점 이상이면 바로 알려요.</p>
+      <p class="muted" style="margin-bottom:10px">핫구사 조립PC 목록·키워드 검색과 뽐뿌·루리웹을 매시간(새벽 1~8시는 쉬고, 큰 할인 행사 기간엔 30분마다) 모은 글이에요. 70점 이상이거나 모음글·사양 불명 글은 낮·저녁에 본문을 확인하고, 75점 이상이면 바로 알려요.</p>
       <div class="controls">
         <input type="search" id="q2" placeholder="CPU, GPU, 제목 검색" aria-label="검색">
         <label>종류 <select id="kd"><option value="">전체</option><option>채점</option><option>모음글</option><option>사양 불명</option></select></label>
@@ -235,6 +237,8 @@ page = f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name
   ['q','tier','st','src','per'].forEach(function(id){{$(id).addEventListener('input',render)}});
   render();
   var n80=D.filter(function(r){{return r.s>=80}}).length,n70=D.filter(function(r){{return r.s>=70}}).length,nl=D.filter(function(r){{return r.st==='live'}}).length,ng=D.filter(function(r){{return r.g}}).length;
+  (function(){{var L='{last_iso}';if(!L)return;var h=(Date.now()-Date.parse(L))/36e5;var k=new Date(Date.now()+9*36e5).getUTCHours()+new Date(Date.now()+9*36e5).getUTCMinutes()/60;
+    var ok=(k>=1&&k<10)?k+1.5:2.5;if(h>ok){{var e=document.getElementById('stale');e.textContent='수집이 '+h.toFixed(1)+'시간째 멈춰 있어요(마지막 {E(lastt)}). cron-job.org 실행 기록과 GitHub Actions를 확인해 주세요. 새벽 1~8시는 원래 쉬어요.';e.hidden=false}}}})();
   [['전체',D.length+'건'],['80점 이상',n80+'건'],['70점 이상',n70+'건'],['지금 판매중',nl+'건'],['정기 수집 추가',ng+'건'],['마지막 수집','{E(lastt)}']].forEach(function(p){{
     var s=document.createElement('span');s.textContent=p[0]+' ';var b=document.createElement('b');b.textContent=p[1];s.appendChild(b);$('stats').appendChild(s)}});
   // 새로 수집

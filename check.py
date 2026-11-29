@@ -24,6 +24,23 @@ args = sys.argv[1:]
 NOTIFY = '--notify' in args; DRY = '--dry' in args; SEED = '--seed' in args
 SLOT = args[args.index('--slot') + 1] if '--slot' in args else ('낮' if NOW.hour < 15 else '저녁')
 
+# ---- 0. 쉬는 시간(2026-11-30 사용자 승인) ----
+# 새벽 1~8시는 수집을 쉬어요(밤에 올라온 글은 9시대 첫 수집에서 핫구사 큰 목록으로 다 잡혀요. 사이트 요청이 1/3 줄어 차단 위험도 낮아짐).
+# 큰 할인 행사 기간(EVENTS)엔 30분마다, 평소엔 매시간: cron-job.org를 30분마다 부르게 해 두면 평소엔 직전 수집 50분 안의 호출을 쉬어요.
+EVENTS = [('03-01', '03-14'), ('05-01', '05-15'), ('11-01', '12-01'), ('12-20', '12-31')]   # 신학기·빅스마일/가정의달·십일절/코세페/블프·연말
+IN_EVENT = any(a <= NOW.strftime('%m-%d') <= b for a, b in EVENTS)
+LAST_RUN = None
+try:
+    if REPO: LAST_RUN = dt.datetime.strptime(open(os.path.join(REPO, 'state', 'last_run.txt'), encoding='utf-8').read()[:19], '%Y-%m-%d %H:%M:%S').replace(tzinfo=KST)
+except Exception: pass
+GAP_H = (NOW - LAST_RUN).total_seconds() / 3600 if LAST_RUN else 0
+if REPO and NOTIFY and '--force' not in args:
+    why = '새벽(1~8시) 쉬는 시간' if 1 <= NOW.hour < 9 else '' if IN_EVENT or not LAST_RUN or GAP_H >= 50 / 60 else f'평소엔 매시간(직전 수집 {GAP_H * 60:.0f}분 전)'
+    if why: print('STATUS SKIP'); print('쉼:', why); sys.exit(0)
+AFTER_PAUSE = bool(LAST_RUN) and 2 < GAP_H < 14 and 9 <= NOW.hour < 11   # 새벽 쉼 뒤 첫 수집
+# 수집 멈춤 감시: 쉬는 시간 말고 2.5시간 넘게 수집이 비었으면 회차 요약·페이지에 남겨요(cron-job.org가 멈췄거나 GitHub이 실행을 안 했을 때).
+STALL = f"수집이 {GAP_H:.1f}시간 비었음({LAST_RUN:%m-%d %H:%M} 이후, cron-job.org·Actions 확인 필요)" if LAST_RUN and GAP_H > 2.5 and not AFTER_PAUSE else ''
+
 import random, time
 _last = [0.0]
 def get(url, enc='utf-8'):
@@ -68,7 +85,7 @@ def rss(url, src, enc='utf-8'):
 KW = ['본체', '조립', '게이밍', 'x3d', '9070', '5070', '5060', '14400f', '7500f']
 PT = 'https://www.hotgusa.com/price-trend/%EC%A1%B0%EB%A6%BDPC'
 _c0 = json.load(open(os.path.join(os.path.dirname(SEEN), 'cursor.json'), encoding='utf-8')) if os.path.exists(os.path.join(os.path.dirname(SEEN), 'cursor.json')) else {}
-use_pt = NOW.hour % 3 == 0 or PT not in _c0 or '--full' in args     # 673건짜리 큰 목록은 3시간마다
+use_pt = NOW.hour % 3 == 0 or PT not in _c0 or '--full' in args or AFTER_PAUSE or bool(STALL)     # 673건짜리 큰 목록은 3시간마다
 kws = [KW[(NOW.timetuple().tm_yday * 24 + NOW.hour) * 2 % len(KW)], KW[((NOW.timetuple().tm_yday * 24 + NOW.hour) * 2 + 1) % len(KW)]]   # 매시간 2개씩 돌아가며(약 4~5시간에 한 바퀴)
 for f, a in [*([(hotgusa, (PT,))] if use_pt else []),
              (hotgusa, ('https://www.hotgusa.com/search/%EC%99%84%EB%B3%B8',)),   # '완본' 검색(완본체·완본 모두 잡힘)
@@ -98,7 +115,7 @@ for L in sorted({it['list'] for it in items}):
     if not ats: continue
     prev = cursor.get(L, {})
     newcur[L] = dict(newest=max(ats[-1], prev.get('newest', '')), oldest_on_page=ats[0], count=len(ats), checked=NOW.isoformat(timespec='seconds'))
-    if prev.get('newest') and ats[0] > prev['newest']:
+    if prev.get('newest') and ats[0] > prev['newest'] and not ('ppomppu' in L and (AFTER_PAUSE or use_pt)):   # 뽐뿌 RSS(10건)는 쉼 뒤엔 당연히 비고 핫구사 큰 목록이 메움
         gaps.append(f"{LBL(L)}: 목록이 {ats[0][:16]}까지만 있어 지난번({prev['newest'][:16]}) 이후 글 일부를 못 봤을 수 있음" + (' (뽐뿌는 전체 게시판 RSS라 짧음, 핫구사 목록이 뽐뿌 글도 모아 보완)' if 'ppomppu' in L else ''))
 def is_new(k, it):
     if k in seen: return False
@@ -303,7 +320,7 @@ if status != 'ERROR':
                        dict(board=5, spec=0, pen=-8, **({'ddr4': True} if r['ram'] == 'D4' else {})), f"정기수집 {TODAY} 스크립트, 제목 기준, 부품 미확인, v6 {r['score']}"])
         json.dump(cs, open(CANDS, 'w', encoding='utf-8'), ensure_ascii=False)
 acc['new'] += len(new); acc['rows'] = sorted(acc['rows'] + [fmt(r) for r in rows], key=lambda x: -float(x.split('점')[0]))[:10]
-acc['errs'] = (acc['errs'] + errs)[-10:]; acc['gaps'] = (acc['gaps'] + gaps)[-10:]
+acc['errs'] = (acc['errs'] + errs + ([STALL] if STALL else []))[-10:]; acc['gaps'] = (acc['gaps'] + gaps)[-10:]
 jsave('pending.json', pending); jsave('manual_check.json', manual)
 ml = ['# 직접 확인이 필요한 글', '', '본문이 사이트에서 막혀(아카·펨코·퀘존·쿨엔·뽐뿌) 자동으로 못 읽은 확인 필요 글이에요. 집 PC의 Claude 데스크톱 앱 내장 브라우저로 열어 확인해 주세요.',
       '확인한 글은 프로젝트 파일 원자료/정기수집/known_excluded.json(제외) 또는 DB(verified_m.json)에 글 번호가 들어가면 다음 수집 때 이 목록에서 자동으로 빠져요.', '',
