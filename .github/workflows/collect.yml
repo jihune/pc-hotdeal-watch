@@ -107,3 +107,29 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow enable collect.yml -R "$GITHUB_REPOSITORY" || true
+  # 요약 페이지(https://jihune.github.io/pc-hotdeal-watch/): 저장된 상태로 HTML 한 장을 만들어 GitHub Pages에 올려요.
+  # 저장소 Settings → Pages → Source가 'GitHub Actions'여야 올라가요. 꺼져 있으면 이 단계만 건너뛰고 실패 메일은 안 가요.
+  page:
+    needs: run
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: 페이지 만들기
+        run: python3 tools/make_page.py .
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: 페이지 올리기
+        id: d
+        uses: actions/deploy-pages@v4
+        continue-on-error: true

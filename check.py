@@ -308,22 +308,34 @@ ml = ['# 직접 확인이 필요한 글', '', '본문이 사이트에서 막혀(
 for m in sorted(manual, key=lambda m: m.get('added', ''), reverse=True):
     ml.append(f"| {str(m.get('added',''))[:16]} | {m.get('why','')} | {float(m.get('price') or 0):.1f}만 | {str(m.get('title','')).replace('|','/')[:60]} | {m.get('score') or '-'} | {m['link']} |")
 open(os.path.join(STD, '직접확인-목록.md'), 'w', encoding='utf-8').write('\n'.join(ml) + '\n')
+# 요약 페이지(GitHub Pages, tools/make_page.py)용 최근 글 기록: 새로 본 완본체 글(채점 행·모음글·사양 불명) 60일치
+rec = jload('recent.json', []); have = {r['link'] for r in rec}
+for it in rows + multis + unclear:
+    if it['link'] in have: continue
+    have.add(it['link'])
+    rec.append({'at': str(it.get('at') or '')[:16], 'got': NOW.isoformat(timespec='minutes'), 'src': it.get('src', ''), 'title': it['title'], 'price': it['price'],
+                'score': it.get('score'), 'base': it.get('base', ''), 'cfg': f"{it['cpu']}+{it['gpu']}{' DDR4' if it.get('ram') == 'D4' else ''}" if it.get('cpu') and it.get('gpu') else '',
+                'kind': 'multi' if it.get('multi') else 'row' if 'score' in it else 'unclear', 'why': it.get('why', ''), 'link': it['link']})
+cut = (NOW - dt.timedelta(days=60)).isoformat(timespec='minutes'); rec = [r for r in rec if r['got'] >= cut][-500:]
+jsave('recent.json', rec)
 
 # ---- 9. 알림 ----
 Q = __import__('urllib.parse').parse.quote
+PAGE_URL = 'https://jihune.github.io/pc-hotdeal-watch/'   # 요약 페이지(GitHub Pages)
 def push(title, body, high=False):
     if not NTFY: return '알림 주소 없음'
-    r = subprocess.run(['curl', '-s', '--max-time', '20', '-d', body, NTFY + '?title=' + Q(title) + ('&priority=high' if high and 7 <= NOW.hour < 23 else '')], capture_output=True, text=True)
+    r = subprocess.run(['curl', '-s', '--max-time', '20', '-H', 'Click: ' + PAGE_URL, '-d', body, NTFY + '?title=' + Q(title) + ('&priority=high' if high and 7 <= NOW.hour < 23 else '')], capture_output=True, text=True)
     return 'ntfy ' + ('성공' if '"id"' in r.stdout else '실패')
 def mail(subj, body):
     if REPO:   # GitHub에서는 메일 대신 저장소 이슈로 남겨 GitHub 알림 메일로 받게 해요(FormSubmit이 GitHub 서버를 봇 확인으로 막음, 2026-11-29)
-        with open(os.path.join(REPO, 'mail_out.md'), 'a', encoding='utf-8') as f: f.write(f"<!--SUBJ {subj} -->\n{body}\n\n")
+        # 메일 본문은 짧게, 자세한 내용은 요약 페이지 링크로(사용자 의견 2026-11-29: GitHub 알림 메일은 보기 불편)
+        with open(os.path.join(REPO, 'mail_out.md'), 'a', encoding='utf-8') as f: f.write(f"<!--SUBJ {subj} -->\n### [요약 페이지 열기]({PAGE_URL})\n\n{body}\n\n")
         return ', 이슈(GitHub 알림 메일) 준비'   # 사용자 결정 2026-11-29: GitHub에서는 FormSubmit 대신 이슈로만
     if not MAIL: return ''
     r = subprocess.run(['curl', '-s', '--max-time', '30', '-X', 'POST', '-H', 'Accept: application/json', '-H', 'Referer: https://claude.ai/',
                         '--form-string', '_subject=' + subj, '--form-string', '_template=box', '--form-string', '_captcha=false', '--form-string', '내용=' + body, MAIL], capture_output=True, text=True)
     return ', 메일 ' + ('성공' if '"true"' in r.stdout else '실패 ' + r.stdout[:80])
-LIST_URL = 'https://github.com/jihune/pc-hotdeal-watch/blob/main/state/%EC%A7%81%EC%A0%91%ED%99%95%EC%9D%B8-%EB%AA%A9%EB%A1%9D.md'
+LIST_URL = PAGE_URL + '#manual'
 note = ''
 if NOTIFY:
     ub = [q for q in blocked if (q.get('score') or 0) >= 75]
