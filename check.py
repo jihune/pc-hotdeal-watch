@@ -315,7 +315,8 @@ for it in rows + multis + unclear:
     have.add(it['link'])
     rec.append({'at': str(it.get('at') or '')[:16], 'got': NOW.isoformat(timespec='minutes'), 'src': it.get('src', ''), 'title': it['title'], 'price': it['price'],
                 'score': it.get('score'), 'base': it.get('base', ''), 'cfg': f"{it['cpu']}+{it['gpu']}{' DDR4' if it.get('ram') == 'D4' else ''}" if it.get('cpu') and it.get('gpu') else '',
-                'kind': 'multi' if it.get('multi') else 'row' if 'score' in it else 'unclear', 'why': it.get('why', ''), 'link': it['link']})
+                'kind': 'multi' if it.get('multi') else 'row' if 'score' in it else 'unclear', 'why': it.get('why', ''), 'link': it['link'],
+                'cpu': it.get('cpu'), 'gpu': it.get('gpu'), 'ram': it.get('ram'), 'pi': round(it['pi'], 1) if it.get('pi') else None})
 cut = (NOW - dt.timedelta(days=60)).isoformat(timespec='minutes'); rec = [r for r in rec if r['got'] >= cut][-500:]
 jsave('recent.json', rec)
 

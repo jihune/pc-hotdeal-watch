@@ -1,0 +1,171 @@
+<title>완본체 핫딜 순위 v6</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* 레이아웃: 위에서 아래로 요약 → 판매중 → 구매선 → 전체 순위(필터·정렬). 표는 각자 가로 스크롤 */
+:root{
+  --bg:#f6f7f8; --panel:#ffffff; --fg:#1b2026; --muted:#5d6672; --line:#dde1e6; --accent:#1f5fae;
+  --good:#16794a; --good-bg:#e2f4ea; --ok:#8a5a00; --ok-bg:#fbefd6; --pass:#5d6672; --pass-bg:#eceef1;
+  --live:#b3261e; --live-bg:#fde7e5; --row:#fafbfc;
+  --sans:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111418; --panel:#181c21; --fg:#e6e9ed; --muted:#9aa3ae; --line:#2b3138; --accent:#7fb2ff;
+  --good:#6fd39c; --good-bg:#16352a; --ok:#f0c46a; --ok-bg:#3a2e14; --pass:#9aa3ae; --pass-bg:#252a31;
+  --live:#ff8a80; --live-bg:#3d1c1a; --row:#1c2127; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111418; --panel:#181c21; --fg:#e6e9ed; --muted:#9aa3ae; --line:#2b3138; --accent:#7fb2ff;
+  --good:#6fd39c; --good-bg:#16352a; --ok:#f0c46a; --ok-bg:#3a2e14; --pass:#9aa3ae; --pass-bg:#252a31;
+  --live:#ff8a80; --live-bg:#3d1c1a; --row:#1c2127; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:14px;line-height:1.55}
+.wrap{max-width:1280px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px;display:flex;flex-direction:column;gap:28px}
+h1{font-size:1.6rem;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:1.15rem;margin:0 0 10px;text-wrap:balance}
+p{margin:0;max-width:72ch}
+.lead{display:flex;flex-direction:column;gap:10px}
+.muted{color:var(--muted)}
+.stats{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.95rem}
+.stats b{font-family:var(--mono);font-weight:600}
+section{min-width:0}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{position:sticky;top:0;background:var(--panel);font-weight:500;color:var(--muted);white-space:nowrap;font-size:12px}
+th.sort{cursor:pointer;user-select:none}
+th.sort:hover{color:var(--fg)}
+th .ar{font-size:10px;margin-left:3px}
+tbody tr:nth-child(even){background:var(--row)}
+tbody tr:last-child td{border-bottom:0}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.score{font-weight:600}
+.nw{white-space:nowrap}
+.base{min-width:220px;color:var(--muted)}
+.chip{display:inline-block;padding:1px 7px;border-radius:99px;font-size:11.5px;white-space:nowrap;font-weight:500}
+.t80{color:var(--good);background:var(--good-bg)}
+.t70{color:var(--ok);background:var(--ok-bg)}
+.t0{color:var(--pass);background:var(--pass-bg)}
+.live{color:var(--live);background:var(--live-bg)}
+.cancel{color:var(--pass);background:var(--pass-bg);text-decoration:line-through}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.controls{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:10px}
+.controls label{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
+input,select{font:inherit;font-size:13px;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:5px 8px}
+input[type=search]{width:min(260px,100%)}
+.count{font-size:13px;color:var(--muted);margin-left:auto}
+.note{font-size:12.5px;color:var(--muted);margin-top:8px}
+.det{min-width:90px;max-width:340px;font-size:12px}
+.det summary{cursor:pointer;color:var(--accent)}
+.det div{margin-top:4px}
+.tag14{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 4px;margin-left:4px;white-space:nowrap}
+</style>
+
+<div class="wrap">
+  <header class="lead">
+    <h1>완본체 핫딜 순위 v6</h1>
+    <p>2023~2026 완본체 핫딜 전체를 채점 기준 v6으로 매긴 순위예요(2026-11-29 기준, 542건). v6은 v5에 GPU 다출처 지수와 램 CL46 통일을 더한 기준이에요. 80점 이상 역대급, 70~80 괜찮음, 70 미만 패스. 가격은 모두 체감가(카드할인·적립·리뷰캐시 차감)예요.</p>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <section>
+    <h2>지금 판매중인 딜</h2>
+    <p class="muted" style="margin-bottom:10px">피씨포맨 14400F + 9070 GRE가 70.3점으로 70점 선을 겨우 넘었어요. 80점 역대급인 판매중 딜은 아직 없어요.</p>
+    <div class="tbl"><table id="live"><thead><tr>
+      <th>전체 순위</th><th>v6</th><th>v5</th><th>판매처</th><th>구성</th><th>체감가</th><th>딜 수준 근거</th><th>링크</th>
+    </tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section>
+    <h2>이 가격이면 산다</h2>
+    <p class="muted" style="margin-bottom:10px">지금 판매중인 상품의 부품 그대로 가격만 내려갔을 때 70점·80점이 되는 체감가예요.</p>
+    <div class="tbl"><table><thead><tr><th>판매처</th><th>구성</th><th>지금 체감가</th><th>70점</th><th>80점</th><th>링크</th></tr></thead><tbody>
+      <tr><td>피씨포맨</td><td class="nw">14400F + 9070 GRE (DDR4)</td><td class="num">148.6만</td><td class="num">149.0만 이하</td><td class="nw muted">안 됨(최고 78점)</td><td><a href="https://item.gmarket.co.kr/Item?goodscode=4716834945" target="_blank" rel="noopener">지마켓</a></td></tr>
+      <tr><td>피씨포맨</td><td class="nw">14400F + 5060 Ti 8GB (DDR4)</td><td class="num">137.9만</td><td class="num">122.9만 이하</td><td class="nw muted">안 됨(최고 75점)</td><td><a href="https://item.gmarket.co.kr/Item?goodscode=4716791006" target="_blank" rel="noopener">지마켓</a></td></tr>
+      <tr><td>퍼플랩</td><td class="nw">7500X3D + 9070 (DDR5)</td><td class="num">212.2만</td><td class="num">203.6만 이하</td><td class="num">183.5만 이하</td><td><a href="https://item.gmarket.co.kr/Item?goodscode=4427748101" target="_blank" rel="noopener">지마켓</a></td></tr>
+      <tr><td>아싸컴</td><td class="nw">7800X3D + 5060 Ti 8GB (DDR5)</td><td class="num">181.0만</td><td class="num">169.2만 이하</td><td class="num">144.6만 이하</td><td><a href="https://item.gmarket.co.kr/Item?goodscode=4805438975" target="_blank" rel="noopener">지마켓</a></td></tr>
+      <tr><td>한성 A7897X</td><td class="nw">7800X3D + 9070 XT (DDR5)</td><td class="num">252.5만</td><td class="num">220.1만 이하</td><td class="num">204.8만 이하</td><td><a href="https://item.gmarket.co.kr/Item?goodscode=4366261983" target="_blank" rel="noopener">지마켓</a></td></tr>
+      <tr><td>아싸컴</td><td class="nw">9800X3D + 9070 XT (DDR5)</td><td class="num">271.0만</td><td class="num">242.4만 이하</td><td class="num">224.6만 이하</td><td><a href="https://quasarzone.com/bbs/qb_saleinfo/views/2004566" target="_blank" rel="noopener">퀘이사존</a></td></tr>
+    </tbody></table></div>
+    <p class="note">14400F 두 구성은 H610 보드·스탠다드 파워 때문에 가격만 내려서는 80점이 안 나와요.</p>
+  </section>
+
+  <section>
+    <h2>전체 순위</h2>
+    <div class="controls">
+      <input type="search" id="q" placeholder="CPU, GPU, 판매처 검색" aria-label="검색">
+      <label>등급 <select id="tier"><option value="">전체</option><option value="80">역대급 80+</option><option value="70">70점 이상</option><option value="lt70">패스(70 미만)</option></select></label>
+      <label>상태 <select id="st"><option value="">전체</option><option value="live">지금 판매중</option><option value="ended">종료</option><option value="cancel">가격오류 취소·표기 오류 의심</option></select></label>
+      <label>자료 <select id="src"><option value="">전체</option><option value="db">기존 DB</option><option value="n">누락 점검에서 추가</option></select></label>
+      <label>기간 <select id="per"><option value="">전체</option><option value="12">최근 12개월</option></select></label>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="tbl"><table id="all"><thead><tr>
+      <th class="sort" data-k="k">순위</th><th class="sort" data-k="s">v6</th><th>등급</th><th class="sort" data-k="v4">v5</th><th class="sort" data-k="d">날짜</th><th>판매처</th><th>구성</th><th class="sort" data-k="p">체감가</th><th class="sort" data-k="pi">성능지수</th><th>딜 수준 근거</th><th>부품확인</th><th>부품·댓글</th><th>상태</th><th>링크</th>
+    </tr></thead><tbody></tbody></table></div>
+    <p class="note">누락 글 점검에서 추가된 딜은 2026-11-28에 글마다 본문·사양 이미지·할인 조건·댓글을 다시 확인해 채점했어요('확인(본문 재확인)'). '일부'는 부품 일부를 못 본 딜, '일부(링크·가격만)'은 모음글이라 링크·가격만 있던 딜, '제목 기준(원글 삭제)'는 원글이 지워져 본문을 볼 수 없던 딜이에요. 가격오류로 주문이 취소된 3건과 옵션명이 사양과 달라 표기 오류가 의심되는 1건은 다른 딜의 비교 기준에서 뺐어요. 같은 SSD·파워 모델은 리뷰 분해 자료로 DRAM 유무를 확인해 점수를 통일했고(크루셜 T500·키오시아 EXCERIA 히트싱크·MSI M480 PRO는 DRAM 있음), 핫구사 가격추이 목록과 두 번 대조해 빠졌던 딜 8건을 더했어요(2차 대조에서 원글이 지워진 11건은 사양을 확인할 수 없어 넣지 않았어요). v5 칸은 바로 전 기준 점수예요. v6에서 GPU 지수는 Tom's Hardware와 TechPowerUp의 평균(9070 GRE는 네 출처 평균, 5060 Ti·9060 XT는 Tom's 그대로)이고, AMD + DDR5에 CL·EXPO·6000 표기가 없으면 일반 램(CL46)으로 보고 같은 보정을 해요.</p>
+  </section>
+</div>
+
+<script>
+(function(){
+  var D=[], sortK='k', sortDir=1;
+  var $=function(id){return document.getElementById(id)};
+  function tier(s){return s>=80?['역대급','t80']:s>=70?['괜찮음','t70']:['패스','t0']}
+  function stLabel(st){return st==='live'?['지금 판매중','live']:st==='cancel'?['가격오류 취소','cancel']:st==='doubt'?['표기 오류 의심','cancel']:st==='open'?['글 기준 판매중','t0']:['종료','t0']}
+  function td(row,text,cls){var c=document.createElement('td');if(cls)c.className=cls;c.textContent=text==null?'-':text;row.appendChild(c);return c}
+  function chip(row,lab){var c=document.createElement('td');var s=document.createElement('span');s.className='chip '+lab[1];s.textContent=lab[0];c.appendChild(s);row.appendChild(c)}
+  function link(row,r){var c=document.createElement('td');c.className='nw';var a=document.createElement('a');a.href=r.l;a.target='_blank';a.rel='noopener';a.textContent=r.src;c.appendChild(a);row.appendChild(c)}
+  function det(row,r){var c=document.createElement('td');c.className='det';if(r.pt||r.cm){var d=document.createElement('details');var s=document.createElement('summary');s.textContent='보기';d.appendChild(s);if(r.pt){var a=document.createElement('div');a.textContent=r.pt;d.appendChild(a)}if(r.cm){var b=document.createElement('div');b.className='muted';b.textContent='댓글: '+r.cm;d.appendChild(b)}c.appendChild(d)}else{c.textContent='-'}row.appendChild(c)}
+  function cfg(r){return r.cpu+' + '+r.gpu+' ('+r.ram+')'}
+  function liveTable(){
+    var tb=$('live').tBodies[0];
+    D.filter(function(r){return r.st==='live'}).sort(function(a,b){return a.k-b.k}).forEach(function(r){
+      var tr=document.createElement('tr');
+      td(tr,r.k+'/'+D.length,'num');td(tr,r.s.toFixed(1),'num score');td(tr,r.v4==null?'-':r.v4.toFixed(1),'num');
+      td(tr,r.shop);td(tr,cfg(r),'nw');td(tr,r.p.toFixed(1)+'만','num');td(tr,r.b,'base');link(tr,r);tb.appendChild(tr);
+    });
+  }
+  function render(){
+    var q=$('q').value.trim().toLowerCase(), t=$('tier').value, st=$('st').value, src=$('src').value, per=$('per').value;
+    var rows=D.filter(function(r){
+      if(q && (cfg(r)+' '+r.shop+' '+r.d).toLowerCase().indexOf(q)<0) return false;
+      if(t==='80'&&r.s<80) return false; if(t==='70'&&r.s<70) return false; if(t==='lt70'&&r.s>=70) return false;
+      if(st==='live'&&r.st!=='live') return false; if(st==='cancel'&&r.st!=='cancel'&&r.st!=='doubt') return false; if(st==='ended'&&(r.st==='live'||r.st==='cancel'||r.st==='doubt')) return false;
+      if(src==='db'&&r.n) return false; if(src==='n'&&!r.n) return false;
+      if(per==='12'&&r.d<'2025-11-28') return false;
+      return true;
+    });
+    rows.sort(function(a,b){var x=a[sortK],y=b[sortK];if(x==null)return 1;if(y==null)return -1;return (x<y?-1:x>y?1:0)*sortDir});
+    var tb=$('all').tBodies[0], frag=document.createDocumentFragment();
+    rows.forEach(function(r){
+      var tr=document.createElement('tr');
+      td(tr,r.k,'num');td(tr,r.s.toFixed(1),'num score');chip(tr,tier(r.s));td(tr,r.v4==null?'-':r.v4.toFixed(1),'num');
+      td(tr,r.d,'nw num');td(tr,r.shop);var c=td(tr,cfg(r),'nw');
+      td(tr,r.p.toFixed(1)+'만','num');td(tr,r.pi.toFixed(1),'num');td(tr,r.b,'base');
+      var cc=td(tr,r.c,'nw');det(tr,r);chip(tr,stLabel(r.st));link(tr,r);frag.appendChild(tr);
+    });
+    tb.replaceChildren(frag);
+    $('count').textContent=rows.length+'건 / 전체 '+D.length+'건';
+    document.querySelectorAll('th.sort').forEach(function(th){
+      var old=th.querySelector('.ar');if(old)old.remove();
+      if(th.dataset.k===sortK){var s=document.createElement('span');s.className='ar';s.textContent=sortDir>0?'▲':'▼';th.appendChild(s)}
+    });
+  }
+  document.querySelectorAll('th.sort').forEach(function(th){
+    th.tabIndex=0;
+    var go=function(){var k=th.dataset.k;if(k===sortK)sortDir=-sortDir;else{sortK=k;sortDir=(k==='s'||k==='v4'||k==='d'||k==='pi')?-1:1}render()};
+    th.addEventListener('click',go);th.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+  });
+  ['q','tier','st','src','per'].forEach(function(id){$(id).addEventListener('input',render)});
+  fetch('deals.json').then(function(r){return r.json()}).then(function(d){
+    D=d;
+    var n80=D.filter(function(r){return r.s>=80}).length, n70=D.filter(function(r){return r.s>=70}).length, nl=D.filter(function(r){return r.st==='live'}).length, nn=D.filter(function(r){return r.n}).length;
+    var st=$('stats');
+    [['전체',D.length+'건'],['80점 이상',n80+'건'],['70점 이상',n70+'건'],['지금 판매중',nl+'건'],['누락 점검에서 추가',nn+'건']].forEach(function(p){
+      var s=document.createElement('span');s.textContent=p[0]+' ';var b=document.createElement('b');b.textContent=p[1];s.appendChild(b);st.appendChild(s);
+    });
+    liveTable();render();
+  }).catch(function(){$('count').textContent='순위 자료를 불러오지 못했어요. 새로고침해 주세요.'});
+})();
+</script>
