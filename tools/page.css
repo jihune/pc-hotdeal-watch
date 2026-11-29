@@ -1,0 +1,66 @@
+/* 순위 페이지(ranking.html)와 같은 스타일. 표는 각자 가로 스크롤 */
+/* 레이아웃: 위에서 아래로 요약 → 판매중 → 구매선 → 전체 순위(필터·정렬). 표는 각자 가로 스크롤 */
+:root{
+  --bg:#f6f7f8; --panel:#ffffff; --fg:#1b2026; --muted:#5d6672; --line:#dde1e6; --accent:#1f5fae;
+  --good:#16794a; --good-bg:#e2f4ea; --ok:#8a5a00; --ok-bg:#fbefd6; --pass:#5d6672; --pass-bg:#eceef1;
+  --live:#b3261e; --live-bg:#fde7e5; --row:#fafbfc;
+  --sans:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111418; --panel:#181c21; --fg:#e6e9ed; --muted:#9aa3ae; --line:#2b3138; --accent:#7fb2ff;
+  --good:#6fd39c; --good-bg:#16352a; --ok:#f0c46a; --ok-bg:#3a2e14; --pass:#9aa3ae; --pass-bg:#252a31;
+  --live:#ff8a80; --live-bg:#3d1c1a; --row:#1c2127; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111418; --panel:#181c21; --fg:#e6e9ed; --muted:#9aa3ae; --line:#2b3138; --accent:#7fb2ff;
+  --good:#6fd39c; --good-bg:#16352a; --ok:#f0c46a; --ok-bg:#3a2e14; --pass:#9aa3ae; --pass-bg:#252a31;
+  --live:#ff8a80; --live-bg:#3d1c1a; --row:#1c2127; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:14px;line-height:1.55}
+.wrap{max-width:1280px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px;display:flex;flex-direction:column;gap:28px}
+h1{font-size:1.6rem;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:1.15rem;margin:0 0 10px;text-wrap:balance}
+p{margin:0;max-width:72ch}
+.lead{display:flex;flex-direction:column;gap:10px}
+.muted{color:var(--muted)}
+.stats{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.95rem}
+.stats b{font-family:var(--mono);font-weight:600}
+section{min-width:0}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{position:sticky;top:0;background:var(--panel);font-weight:500;color:var(--muted);white-space:nowrap;font-size:12px}
+th.sort{cursor:pointer;user-select:none}
+th.sort:hover{color:var(--fg)}
+th .ar{font-size:10px;margin-left:3px}
+tbody tr:nth-child(even){background:var(--row)}
+tbody tr:last-child td{border-bottom:0}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.score{font-weight:600}
+.nw{white-space:nowrap}
+.base{min-width:220px;color:var(--muted)}
+.chip{display:inline-block;padding:1px 7px;border-radius:99px;font-size:11.5px;white-space:nowrap;font-weight:500}
+.t80{color:var(--good);background:var(--good-bg)}
+.t70{color:var(--ok);background:var(--ok-bg)}
+.t0{color:var(--pass);background:var(--pass-bg)}
+.live{color:var(--live);background:var(--live-bg)}
+.cancel{color:var(--pass);background:var(--pass-bg);text-decoration:line-through}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.controls{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:10px}
+.controls label{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
+input,select{font:inherit;font-size:13px;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:5px 8px}
+input[type=search]{width:min(260px,100%)}
+.count{font-size:13px;color:var(--muted);margin-left:auto}
+.note{font-size:12.5px;color:var(--muted);margin-top:8px}
+.det{min-width:90px;max-width:340px;font-size:12px}
+.det summary{cursor:pointer;color:var(--accent)}
+.det div{margin-top:4px}
+.tag14{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 4px;margin-left:4px;white-space:nowrap}
+body{margin:0}
+.title{min-width:240px;max-width:420px}
+.log{border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:2px 12px}
+.log details{border-bottom:1px solid var(--line);padding:8px 0}
+.log details:last-child{border-bottom:0}
+.log summary{cursor:pointer;font-size:13px}
+.log pre{white-space:pre-wrap;word-break:break-all;font-family:var(--sans);font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.empty td{color:var(--muted);text-align:center;padding:14px}
