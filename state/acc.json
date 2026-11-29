@@ -2,6 +2,8 @@
  "since": "2026-11-29T17:33+09:00",
  "new": 2,
  "rows": [],
- "errs": [],
+ "errs": [
+  "https://bbs.ruliweb.com/market/board/1020/rss HTTP 000"
+ ],
  "gaps": []
 }
