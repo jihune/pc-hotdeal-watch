@@ -26,17 +26,14 @@ SLOT = args[args.index('--slot') + 1] if '--slot' in args else ('낮' if NOW.hou
 
 # ---- 0. 쉬는 시간(2026-11-30 사용자 승인) ----
 # 새벽 1~8시는 수집을 쉬어요(밤에 올라온 글은 9시대 첫 수집에서 핫구사 큰 목록으로 다 잡혀요. 사이트 요청이 1/3 줄어 차단 위험도 낮아짐).
-# 큰 할인 행사 기간(EVENTS)엔 30분마다, 평소엔 매시간: cron-job.org를 30분마다 부르게 해 두면 평소엔 직전 수집 50분 안의 호출을 쉬어요.
-EVENTS = [('03-01', '03-14'), ('05-01', '05-15'), ('11-01', '12-01'), ('12-20', '12-31')]   # 신학기·빅스마일/가정의달·십일절/코세페/블프·연말
-IN_EVENT = any(a <= NOW.strftime('%m-%d') <= b for a, b in EVENTS)
+# cron-job.org는 매시 23분 그대로(사용자가 주기 변경은 안 하기로 함, 2026-11-30). 그래서 행사 기간 30분 수집은 안 해요.
 LAST_RUN = None
 try:
     if REPO: LAST_RUN = dt.datetime.strptime(open(os.path.join(REPO, 'state', 'last_run.txt'), encoding='utf-8').read()[:19], '%Y-%m-%d %H:%M:%S').replace(tzinfo=KST)
 except Exception: pass
 GAP_H = (NOW - LAST_RUN).total_seconds() / 3600 if LAST_RUN else 0
-if REPO and NOTIFY and '--force' not in args:
-    why = '새벽(1~8시) 쉬는 시간' if 1 <= NOW.hour < 9 else '' if IN_EVENT or not LAST_RUN or GAP_H >= 50 / 60 else f'평소엔 매시간(직전 수집 {GAP_H * 60:.0f}분 전)'
-    if why: print('STATUS SKIP'); print('쉼:', why); sys.exit(0)
+if REPO and NOTIFY and '--force' not in args and 1 <= NOW.hour < 9:
+    print('STATUS SKIP'); print('쉼: 새벽(1~8시) 쉬는 시간'); sys.exit(0)
 AFTER_PAUSE = bool(LAST_RUN) and 2 < GAP_H < 14 and 9 <= NOW.hour < 11   # 새벽 쉼 뒤 첫 수집
 # 수집 멈춤 감시: 쉬는 시간 말고 2.5시간 넘게 수집이 비었으면 회차 요약·페이지에 남겨요(cron-job.org가 멈췄거나 GitHub이 실행을 안 했을 때).
 STALL = f"수집이 {GAP_H:.1f}시간 비었음({LAST_RUN:%m-%d %H:%M} 이후, cron-job.org·Actions 확인 필요)" if LAST_RUN and GAP_H > 2.5 and not AFTER_PAUSE else ''
@@ -191,6 +188,8 @@ for it in new:
         continue
     if not 80 <= it['price'] <= 450: skipped.append(it); continue
     it.update(cpu=cpu, gpu=gpu, ram=rt, ramgb=ram)
+    # VRAM 불명(2026-11-30 사용자 요청): 5060 Ti·9060 XT는 8GB·16GB가 있는데 제목에 용량이 없으면 두 경우를 다 채점해 높은 쪽으로 후보를 정해요.
+    if gpu in ('5060TI', '9060XT') and not re.search(r'(?:5060TI|9060XT)\S{0,6}(?:8|16)G', t.upper().replace(' ', '')): it['gpu_alt'] = {'5060TI': '5060TI16', '9060XT': '9060XT8'}[gpu]
     rows.append(it)
 
 # ---- 4. v6 대략 채점(score_v5.py 기준)(부품 미확인: board 5, AS 3, 사양 0, 파워 -5, SSD -2, 기타 -1) ----
@@ -213,8 +212,17 @@ def v5(r):
     return round(v + deal + perf + 5 + 3 + 0 - 8 + vr, 1), base
 for r in rows:
     r['parts'] = ''; r['score'], r['base'] = v5(r)
+    if r.get('gpu_alt'):   # 다른 VRAM으로도 채점해 높은 쪽을 점수로 쓰고, 낮은 쪽은 기준 설명에 남겨요
+        g0, s0, b0 = r['gpu'], r['score'], r['base']; r['gpu'] = r['gpu_alt']; s1, b1 = v5(r)
+        lab = lambda g: '16GB' if g in ('5060TI16', '9060XT') else '8GB'
+        if s1 > s0: r['score'], r['base'] = s1, f"{b1} (VRAM 제목에 없음: {lab(r['gpu'])}면 {s1}점, {lab(g0)}면 {s0}점)"
+        else: r['gpu'] = g0; r['base'] = f"{b0} (VRAM 제목에 없음: {lab(g0)}면 {s0}점, {lab(r['gpu_alt'])}면 {s1}점)"
+        r['why_v'] = 'VRAM 용량이 제목에 없음'
+        r['pi'] = pi(r)
 rows.sort(key=lambda r: -r['score'])
 cand = [r for r in rows if r['score'] >= 70]
+for r in cand:
+    if r.get('why_v'): r['why'] = f"제목 기준 70점 이상(VRAM 불명, 높은 쪽 {r['score']}점)"
 for r in rows:
     if r['ramgb'] in ('unk', None) and r['score'] >= 60: r['why'] = '램 용량이 제목에 없음'; unclear.append(r)
 for m in multis: m['why'] = '모음글(구성별 가격 확인 필요)'

@@ -148,7 +148,7 @@ page = f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name
   <div class="tab" id="t-new" hidden>
     <section>
       <h2>새로 수집한 글</h2>
-      <p class="muted" style="margin-bottom:10px">핫구사 조립PC 목록·키워드 검색과 뽐뿌·루리웹을 매시간(새벽 1~8시는 쉬고, 큰 할인 행사 기간엔 30분마다) 모은 글이에요. 70점 이상이거나 모음글·사양 불명 글은 낮·저녁에 본문을 확인하고, 75점 이상이면 바로 알려요.</p>
+      <p class="muted" style="margin-bottom:10px">핫구사 조립PC 목록·키워드 검색과 뽐뿌·루리웹을 매시간(새벽 1~8시는 쉼) 모은 글이에요. 제목에 VRAM이 없는 5060 Ti·9060 XT는 8GB·16GB 중 높은 점수로 보여요. 70점 이상이거나 모음글·사양 불명 글은 낮·저녁에 본문을 확인하고, 75점 이상이면 바로 알려요.</p>
       <div class="controls">
         <input type="search" id="q2" placeholder="CPU, GPU, 제목 검색" aria-label="검색">
         <label>종류 <select id="kd"><option value="">전체</option><option>채점</option><option>모음글</option><option>사양 불명</option></select></label>
