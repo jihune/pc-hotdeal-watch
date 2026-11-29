@@ -214,7 +214,7 @@ had = {norm(q['link']) for q in pending + manual}
 keep = lambda q: {k: q.get(k) for k in ('link', 'title', 'price', 'why', 'score', 'cpu', 'gpu', 'src', 'date', 'at', 'base')}
 for q in review:
     if norm(q['link']) not in had: pending.append(dict(keep(q), added=NOW.isoformat(timespec='minutes')))
-SLOT_AT = {'낮': (11, 15), '저녁': (17, 15)}     # 매시간 23분 실행 기준 11:23·17:23쯤 처리(Actions 지연 감안)
+SLOT_AT = {'낮': (11, 15), '저녁': (17, 15)}     # 매시간 41분 실행 기준 11:41·17:41쯤 처리(Actions 지연 감안)
 due = [n for n, (h, m) in SLOT_AT.items() if NOW >= NOW.replace(hour=h, minute=m, second=0) and slots.get(n) != str(TODAY)]
 if '--slot-now' in args: due = [SLOT]
 due_slot = due[-1] if due else None
