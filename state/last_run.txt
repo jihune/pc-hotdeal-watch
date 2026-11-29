@@ -1,1 +1,1 @@
-2026-11-29 15:01:47 KST workflow_dispatch    수집: 8968039 본문을 읽을 수 없는 출처
+2026-11-29 15:04:35 KST push STATUS NONE
