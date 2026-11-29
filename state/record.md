@@ -16,3 +16,13 @@
 
 오류: https://bbs.ruliweb.com/market/board/1020/rss HTTP 000
 알림: ntfy 성공
+
+## 2026-11-29 저녁 회차 (스크립트)
+2026-11-29 저녁 회차 요약 (11-29 15:01 이후 매시간 수집)
+새 글 27건. 제목 기준 상위:
+- 없음
+
+직접 확인 필요(본문 막힘) 새 2건, 전체 2건: https://github.com/jihune/pc-hotdeal-watch/blob/main/state/%EC%A7%81%EC%A0%91%ED%99%95%EC%9D%B8-%EB%AA%A9%EB%A1%9D.md
+- 모음글(구성별 가격 확인 필요) | 142.7만 | 7500f + 5060 Ti 완본체 외 | https://www.hotgusa.com/product/6_8968039
+- CPU·GPU가 제목에 없음 | 199.9만 | 에이수스 TUF 게이밍 A18 라이젠7 지포스 RTX 5070 | https://arca.live/b/hotdeal/190111718
+알림: ntfy 성공, 메일 실패 <!DOCTYPE html><html lang="en-US"><head><title>Just a moment...</title><meta htt
