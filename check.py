@@ -90,7 +90,12 @@ for f, a in [*([(hotgusa, (PT,))] if use_pt else []),
              (rss, ('https://www.ppomppu.co.kr/rss.php?id=ppomppu', '뽐뿌')),
              (rss, ('https://bbs.ruliweb.com/market/board/1020/rss', '루리웹'))]:
     try: f(*a)
-    except Exception as e: errs.append(str(e)[:120])
+    except Exception as e:
+        if 'HTTP 000' in str(e):   # 응답 없음(시간 초과)은 20~40초 뒤 한 번만 다시(차단 응답 403·429 등은 다시 안 함)
+            time.sleep(random.uniform(20, 40))
+            try: f(*a); continue
+            except Exception as e2: e = e2
+        errs.append(str(e)[:120])
 
 # ---- 2. 새 글만 ----
 # seen.json: 이미 본 글(사이트+글 번호). cursor.json: 목록별로 어디까지(가장 최근 글 시각) 봤는지와 확인 시각.
@@ -112,7 +117,7 @@ for L in sorted({it['list'] for it in items}):
     if not ats: continue
     prev = cursor.get(L, {})
     newcur[L] = dict(newest=max(ats[-1], prev.get('newest', '')), oldest_on_page=ats[0], count=len(ats), checked=NOW.isoformat(timespec='seconds'))
-    if prev.get('newest') and ats[0] > prev['newest'] and not ('ppomppu' in L and (AFTER_PAUSE or use_pt)):   # 뽐뿌 RSS(10건)는 쉼 뒤엔 당연히 비고 핫구사 큰 목록이 메움
+    if prev.get('newest') and ats[0] > prev['newest'] and 'ppomppu' not in L:   # 뽐뿌 RSS(전체 게시판 10건)는 자주 비지만 핫구사 목록이 뽐뿌 글도 모아 보완해서 경고 안 함(2026-11-30)   # 뽐뿌 RSS(10건)는 쉼 뒤엔 당연히 비고 핫구사 큰 목록이 메움
         gaps.append(f"{LBL(L)}: 목록이 {ats[0][:16]}까지만 있어 지난번({prev['newest'][:16]}) 이후 글 일부를 못 봤을 수 있음" + (' (뽐뿌는 전체 게시판 RSS라 짧음, 핫구사 목록이 뽐뿌 글도 모아 보완)' if 'ppomppu' in L else ''))
 def is_new(k, it):
     if k in seen: return False
@@ -328,7 +333,9 @@ if status != 'ERROR':
                        dict(board=5, spec=0, pen=-8, **({'ddr4': True} if r['ram'] == 'D4' else {})), f"정기수집 {TODAY} 스크립트, 제목 기준, 부품 미확인, v6 {r['score']}"])
         json.dump(cs, open(CANDS, 'w', encoding='utf-8'), ensure_ascii=False)
 acc['new'] += len(new); acc['rows'] = sorted(acc['rows'] + [fmt(r) for r in rows], key=lambda x: -float(x.split('점')[0]))[:10]
-acc['errs'] = (acc['errs'] + errs + ([STALL] if STALL else []))[-10:]; acc['gaps'] = (acc['gaps'] + gaps)[-10:]
+acc['runs'] = acc.get('runs', 0) + 1; acc['fail'] = acc.get('fail', {})
+for e in errs: u = e.split(' ')[0]; acc['fail'][u] = acc['fail'].get(u, 0) + 1
+acc['errs'] = (acc['errs'] + [e for e in errs if not e.startswith('http')] + ([STALL] if STALL else []))[-10:]   # 목록 오류는 아래 fail 집계로(가끔 한 번 응답 없는 건 알림 안 함); acc['gaps'] = (acc['gaps'] + gaps)[-10:]
 jsave('pending.json', pending); jsave('manual_check.json', manual)
 ml = ['# 직접 확인이 필요한 글', '', '본문이 사이트에서 막혀(아카·펨코·퀘존·쿨엔·뽐뿌) 자동으로 못 읽은 확인 필요 글이에요. 집 PC의 Claude 데스크톱 앱 내장 브라우저로 열어 확인해 주세요.',
       '확인한 글은 프로젝트 파일 원자료/정기수집/known_excluded.json(제외) 또는 DB(verified_m.json)에 글 번호가 들어가면 다음 수집 때 이 목록에서 자동으로 빠져요.', '',
@@ -376,7 +383,7 @@ if NOTIFY:
         body = (f"{TODAY} {due_slot} 회차 요약 ({acc['since'][5:16].replace('T', ' ')} 이후 매시간 수집)\n새 글 {acc['new']}건. 제목 기준 상위:\n" + ('\n'.join('- ' + x for x in acc['rows'][:5]) or '- 없음') +
                 (f"\n\nClaude가 본문·이미지로 확인 중 {len(queue)}건(결과는 따로 알림)." if queue else '') +
                 (f"\n\n직접 확인 필요(본문 막힘) 새 {len(newman)}건, 전체 {len(manual)}건: {LIST_URL}\n" + '\n'.join(f"- {m.get('why','')} | {float(m.get('price') or 0):.1f}만 | {str(m.get('title',''))[:50]} | {m['link']}" for m in newman[:10]) if newman else '') +
-                (f"\n\n오류: {'; '.join(sorted(set(acc['errs'])))}" if acc['errs'] else '') + (f"\n빈틈 경고: {'; '.join(sorted(set(acc['gaps'])))}" if acc['gaps'] else '') +
+                (lambda E: f"\n\n오류: {'; '.join(E)}" if E else '')(sorted(set(acc['errs'])) + [f"{u} 수집 {acc.get('runs', 0)}번 중 {n}번 실패" for u, n in acc.get('fail', {}).items() if n * 2 > acc.get('runs', 0)]) + (f"\n빈틈 경고: {'; '.join(sorted(set(acc['gaps'])))}" if acc['gaps'] else '') +
                 "\n\n출처: 핫구사 조립PC·키워드 검색, 뽐뿌·루리웹 RSS. 점수는 score_v5.py(v6) 기준 제목 대략 점수(부품 미확인 -8).")
         subj = f"[PC 핫딜] {due_slot} 요약" + (' · 확인 필요 있음' if queue or newman else ' · 75점+ 없음')
         note = push(subj, body) + (mail(subj, body) if due_slot == '저녁' else '')
@@ -384,6 +391,6 @@ if NOTIFY:
         jsave('slots.json', slots)
         with open(REC, 'a', encoding='utf-8') as f:
             f.write(f"\n## {TODAY} {due_slot} 회차 (스크립트)\n" + body.split('\n\n출처')[0] + f"\n알림: {note}\n")
-        acc = {'since': NOW.isoformat(timespec='minutes'), 'new': 0, 'rows': [], 'errs': [], 'gaps': []}
+        acc = {'since': NOW.isoformat(timespec='minutes'), 'new': 0, 'rows': [], 'errs': [], 'gaps': [], 'runs': 0, 'fail': {}}
     print('알림:', note or '안 함(중간 수집)')
 jsave('acc.json', acc)
