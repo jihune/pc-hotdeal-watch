@@ -100,5 +100,22 @@
   "gpu": null,
   "ram": null,
   "pi": null
+ },
+ {
+  "at": "2026-12-01T17:43",
+  "got": "2026-12-01T18:23+09:00",
+  "src": "핫구사",
+  "title": "라데온 게이밍 피씨 완본체 6종",
+  "price": 193.9,
+  "score": null,
+  "base": "",
+  "cfg": "",
+  "kind": "multi",
+  "why": "모음글(구성별 가격 확인 필요)",
+  "link": "https://www.fmkorea.com/10614247132",
+  "cpu": null,
+  "gpu": null,
+  "ram": null,
+  "pi": null
  }
 ]
