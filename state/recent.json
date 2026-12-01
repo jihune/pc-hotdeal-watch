@@ -83,5 +83,22 @@
   "gpu": "9070XT",
   "ram": "D5",
   "pi": 102.5
+ },
+ {
+  "at": "2026-12-01T17:08",
+  "got": "2026-12-01T17:23+09:00",
+  "src": "핫구사",
+  "title": "가격별 완본체 3종, 라이브방송 완본체 1종 (사무용/FHD/QHD)",
+  "price": 0.0,
+  "score": null,
+  "base": "",
+  "cfg": "",
+  "kind": "multi",
+  "why": "모음글(구성별 가격 확인 필요)",
+  "link": "https://www.fmkorea.com/10614170569",
+  "cpu": null,
+  "gpu": null,
+  "ram": null,
+  "pi": null
  }
 ]

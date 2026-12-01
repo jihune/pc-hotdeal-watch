@@ -53,3 +53,14 @@
 오류: https://bbs.ruliweb.com/market/board/1020/rss HTTP 000
 빈틈 경고: 뽐뿌 RSS: 목록이 2026-11-30T18:21까지만 있어 지난번(2026-11-30T18:19) 이후 글 일부를 못 봤을 수 있음 (뽐뿌는 전체 게시판 RSS라 짧음, 핫구사 목록이 뽐뿌 글도 모아 보완)
 알림: ntfy 성공
+
+## 2026-12-01 저녁 회차 (스크립트)
+2026-12-01 저녁 회차 요약 (12-01 11:23 이후 매시간 수집)
+새 글 73건. 제목 기준 상위:
+- 49.0점 7800X3D+9070GRE (램 용량 제목에 없음) 199.0만 | 피씨포맨 AMD 7800X3D / 16G D5 / RX 9070GRE 승업키보드 SeungupKBD PC 완 | 같은 구성 기록 없음, 원/점 기준 대비 +29% | 부품 미확인 | https://quasarzone.com/bbs/qb_saleinfo/views/2005652
+- 39.3점 9800X3D+9070XT 304.4만 | AMD 9800X3D RX9070XT 16GB+32GB+1TB 화이트 pc | 12개월 최저 216.9만 대비 +40.4% | 부품 미확인 | https://quasarzone.com/bbs/qb_saleinfo/views/2005686
+- 37.7점 9800X3D+9070XT 319.4만 | 9800X3D 9070XT 32G 1TB 화이트 완본체 | 12개월 최저 216.9만 대비 +47.3% | 부품 미확인 | https://arca.live/b/hotdeal/190824229
+
+직접 확인 필요(본문 막힘) 새 1건, 전체 1건: https://jihune.github.io/pc-hotdeal-watch/#manual
+- 모음글(구성별 가격 확인 필요) | 0.0만 | 가격별 완본체 3종, 라이브방송 완본체 1종 (사무용/FHD/QHD) | https://www.fmkorea.com/10614170569
+알림: ntfy 성공, 이슈(GitHub 알림 메일) 준비
