@@ -1,9 +1,11 @@
 {
  "since": "2026-12-01T17:23+09:00",
- "new": 14,
+ "new": 27,
  "rows": [],
  "errs": [],
  "gaps": [],
- "runs": 1,
- "fail": {}
+ "runs": 2,
+ "fail": {
+  "https://bbs.ruliweb.com/market/board/1020/rss": 1
+ }
 }
