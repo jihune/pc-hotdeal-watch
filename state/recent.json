@@ -66,5 +66,22 @@
   "gpu": "9070XT",
   "ram": "D5",
   "pi": 102.5
+ },
+ {
+  "at": "2026-12-01T13:06",
+  "got": "2026-12-01T15:23+09:00",
+  "src": "핫구사",
+  "title": "AMD 9800X3D RX9070XT 16GB+32GB+1TB 화이트 pc",
+  "price": 304.422,
+  "score": 39.3,
+  "base": "12개월 최저 216.9만 대비 +40.4%",
+  "cfg": "9800X3D+9070XT",
+  "kind": "row",
+  "why": "",
+  "link": "https://quasarzone.com/bbs/qb_saleinfo/views/2005686",
+  "cpu": "9800X3D",
+  "gpu": "9070XT",
+  "ram": "D5",
+  "pi": 102.5
  }
 ]
