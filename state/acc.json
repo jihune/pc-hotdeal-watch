@@ -1,6 +1,6 @@
 {
  "since": "2026-12-01T11:23+09:00",
- "new": 51,
+ "new": 62,
  "rows": [
   "49.0점 7800X3D+9070GRE (램 용량 제목에 없음) 199.0만 | 피씨포맨 AMD 7800X3D / 16G D5 / RX 9070GRE 승업키보드 SeungupKBD PC 완 | 같은 구성 기록 없음, 원/점 기준 대비 +29% | 부품 미확인 | https://quasarzone.com/bbs/qb_saleinfo/views/2005652",
   "39.3점 9800X3D+9070XT 304.4만 | AMD 9800X3D RX9070XT 16GB+32GB+1TB 화이트 pc | 12개월 최저 216.9만 대비 +40.4% | 부품 미확인 | https://quasarzone.com/bbs/qb_saleinfo/views/2005686",
@@ -8,8 +8,8 @@
  ],
  "errs": [],
  "gaps": [],
- "runs": 5,
+ "runs": 6,
  "fail": {
-  "https://bbs.ruliweb.com/market/board/1020/rss": 1
+  "https://bbs.ruliweb.com/market/board/1020/rss": 2
  }
 }
