@@ -1,27 +1,27 @@
 {
  "https://bbs.ruliweb.com/market/board/1020/rss": {
-  "newest": "2026-12-01T09:30:15+09:00",
-  "oldest_on_page": "2026-11-30T15:53:17+09:00",
+  "newest": "2026-12-01T11:10:23+09:00",
+  "oldest_on_page": "2026-11-30T20:20:35+09:00",
   "count": 8,
-  "checked": "2026-12-01T10:23:14+09:00"
+  "checked": "2026-12-01T12:10:37+09:00"
  },
  "https://www.hotgusa.com/price-trend/%EC%A1%B0%EB%A6%BDPC": {
-  "newest": "2026-11-30T01:39:43+09:00",
-  "oldest_on_page": "2026-06-01T10:56:15+09:00",
-  "count": 668,
-  "checked": "2026-12-01T09:23:19+09:00"
+  "newest": "2026-12-01T11:32:27+09:00",
+  "oldest_on_page": "2026-06-01T13:09:01+09:00",
+  "count": 669,
+  "checked": "2026-12-01T12:10:37+09:00"
  },
  "https://www.hotgusa.com/search/%EC%99%84%EB%B3%B8": {
-  "newest": "2026-12-01T10:03:20+09:00",
-  "oldest_on_page": "2026-11-26T13:05:13+09:00",
+  "newest": "2026-12-01T11:32:27+09:00",
+  "oldest_on_page": "2026-11-26T14:33:00+09:00",
   "count": 8,
-  "checked": "2026-12-01T11:23:22+09:00"
+  "checked": "2026-12-01T12:10:37+09:00"
  },
  "https://www.ppomppu.co.kr/rss.php?id=ppomppu": {
-  "newest": "2026-12-01T11:17:43+09:00",
-  "oldest_on_page": "2026-12-01T11:02:16+09:00",
-  "count": 9,
-  "checked": "2026-12-01T11:23:22+09:00"
+  "newest": "2026-12-01T12:00:00+09:00",
+  "oldest_on_page": "2026-12-01T11:23:15+09:00",
+  "count": 12,
+  "checked": "2026-12-01T12:10:37+09:00"
  },
  "https://www.hotgusa.com/search/%EC%A1%B0%EB%A6%BD": {
   "newest": "2026-11-26T18:31:00+09:00",
@@ -36,10 +36,10 @@
   "checked": "2026-12-01T09:23:19+09:00"
  },
  "https://www.hotgusa.com/search/9070": {
-  "newest": "2026-11-27T12:15:33+09:00",
-  "oldest_on_page": "2026-11-20T10:08:39+09:00",
+  "newest": "2026-12-01T11:32:27+09:00",
+  "oldest_on_page": "2026-11-20T10:46:22+09:00",
   "count": 10,
-  "checked": "2026-11-30T23:23:16+09:00"
+  "checked": "2026-12-01T12:10:37+09:00"
  },
  "https://www.hotgusa.com/search/%EB%B3%B8%EC%B2%B4": {
   "newest": "2026-12-01T10:03:20+09:00",
@@ -54,10 +54,10 @@
   "checked": "2026-12-01T10:23:14+09:00"
  },
  "https://www.hotgusa.com/search/x3d": {
-  "newest": "2026-11-30T12:52:00+09:00",
-  "oldest_on_page": "2026-11-27T10:11:43+09:00",
+  "newest": "2026-12-01T11:32:27+09:00",
+  "oldest_on_page": "2026-11-27T12:15:33+09:00",
   "count": 10,
-  "checked": "2026-11-30T22:23:13+09:00"
+  "checked": "2026-12-01T12:10:37+09:00"
  },
  "https://www.hotgusa.com/search/5060": {
   "newest": "2026-11-30T01:39:43+09:00",
