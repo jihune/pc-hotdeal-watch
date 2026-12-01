@@ -1,27 +1,27 @@
 {
  "https://bbs.ruliweb.com/market/board/1020/rss": {
-  "newest": "2026-11-30T20:20:35+09:00",
-  "oldest_on_page": "2026-11-29T20:06:07+09:00",
-  "count": 4,
-  "checked": "2026-12-01T00:23:13+09:00"
+  "newest": "2026-12-01T09:14:12+09:00",
+  "oldest_on_page": "2026-11-30T08:55:02+09:00",
+  "count": 6,
+  "checked": "2026-12-01T09:23:19+09:00"
  },
  "https://www.hotgusa.com/price-trend/%EC%A1%B0%EB%A6%BDPC": {
   "newest": "2026-11-30T01:39:43+09:00",
-  "oldest_on_page": "2026-05-31T01:16:24+09:00",
-  "count": 669,
-  "checked": "2026-12-01T00:23:13+09:00"
+  "oldest_on_page": "2026-06-01T10:56:15+09:00",
+  "count": 668,
+  "checked": "2026-12-01T09:23:19+09:00"
  },
  "https://www.hotgusa.com/search/%EC%99%84%EB%B3%B8": {
   "newest": "2026-11-30T01:39:43+09:00",
-  "oldest_on_page": "2026-11-26T07:37:21+09:00",
-  "count": 9,
-  "checked": "2026-12-01T00:23:13+09:00"
+  "oldest_on_page": "2026-11-26T10:35:45+09:00",
+  "count": 8,
+  "checked": "2026-12-01T09:23:19+09:00"
  },
  "https://www.ppomppu.co.kr/rss.php?id=ppomppu": {
-  "newest": "2026-12-01T00:19:39+09:00",
-  "oldest_on_page": "2026-12-01T00:05:58+09:00",
-  "count": 11,
-  "checked": "2026-12-01T00:23:13+09:00"
+  "newest": "2026-12-01T09:19:17+09:00",
+  "oldest_on_page": "2026-12-01T02:23:43+09:00",
+  "count": 10,
+  "checked": "2026-12-01T09:23:19+09:00"
  },
  "https://www.hotgusa.com/search/%EC%A1%B0%EB%A6%BD": {
   "newest": "2026-11-26T18:31:00+09:00",
@@ -33,7 +33,7 @@
   "newest": "2026-11-27T14:03:00+09:00",
   "oldest_on_page": "2026-11-12T09:52:00+09:00",
   "count": 10,
-  "checked": "2026-12-01T00:23:13+09:00"
+  "checked": "2026-12-01T09:23:19+09:00"
  },
  "https://www.hotgusa.com/search/9070": {
   "newest": "2026-11-27T12:15:33+09:00",
@@ -63,7 +63,7 @@
   "newest": "2026-11-30T01:39:43+09:00",
   "oldest_on_page": "2026-11-14T20:02:25+09:00",
   "count": 9,
-  "checked": "2026-12-01T00:23:13+09:00"
+  "checked": "2026-12-01T09:23:19+09:00"
  },
  "https://www.hotgusa.com/search/5070": {
   "newest": "2026-11-30T11:04:17+09:00",
