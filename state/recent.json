@@ -117,5 +117,22 @@
   "gpu": null,
   "ram": null,
   "pi": null
+ },
+ {
+  "at": "2026-12-02T19:21",
+  "got": "2026-12-02T19:23+09:00",
+  "src": "핫구사",
+  "title": "라데온 9070XT 가성비 완본체",
+  "price": 259.948,
+  "score": null,
+  "base": "",
+  "cfg": "",
+  "kind": "unclear",
+  "why": "CPU·GPU가 제목에 없음",
+  "link": "https://arca.live/b/hotdeal/190985375",
+  "cpu": null,
+  "gpu": null,
+  "ram": null,
+  "pi": null
  }
 ]
