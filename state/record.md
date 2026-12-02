@@ -64,3 +64,12 @@
 직접 확인 필요(본문 막힘) 새 1건, 전체 1건: https://jihune.github.io/pc-hotdeal-watch/#manual
 - 모음글(구성별 가격 확인 필요) | 0.0만 | 가격별 완본체 3종, 라이브방송 완본체 1종 (사무용/FHD/QHD) | https://www.fmkorea.com/10614170569
 알림: ntfy 성공, 이슈(GitHub 알림 메일) 준비
+
+## 2026-12-02 낮 회차 (스크립트)
+2026-12-02 낮 회차 요약 (12-01 17:23 이후 매시간 수집)
+새 글 124건. 제목 기준 상위:
+- 없음
+
+직접 확인 필요(본문 막힘) 새 1건, 전체 1건: https://jihune.github.io/pc-hotdeal-watch/#manual
+- 모음글(구성별 가격 확인 필요) | 193.9만 | 라데온 게이밍 피씨 완본체 6종 | https://www.fmkorea.com/10614247132
+알림: ntfy 성공
