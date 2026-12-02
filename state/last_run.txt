@@ -1,1 +1,1 @@
-2026-12-02 12:34:36 KST schedule STATUS NONE
+2026-12-02 13:25:15 KST workflow_dispatch STATUS NONE
