@@ -82,3 +82,12 @@
 직접 확인 필요(본문 막힘) 새 1건, 전체 1건: https://jihune.github.io/pc-hotdeal-watch/#manual
 - 모음글(구성별 가격 확인 필요) | 193.9만 | 라데온 게이밍 피씨 완본체 6종 | https://www.fmkorea.com/10614247132
 알림: ntfy 성공, 이슈(GitHub 알림 메일) 준비
+
+## 2026-12-03 낮 회차 (스크립트)
+2026-12-03 낮 회차 요약 (12-02 17:23 이후 매시간 수집)
+새 글 104건. 제목 기준 상위:
+- 없음
+
+직접 확인 필요(본문 막힘) 새 1건, 전체 2건: https://jihune.github.io/pc-hotdeal-watch/#manual
+- CPU·GPU가 제목에 없음 | 259.9만 | 라데온 9070XT 가성비 완본체 | https://arca.live/b/hotdeal/190985375
+알림: ntfy 성공

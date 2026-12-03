@@ -13,5 +13,20 @@
   "base": null,
   "added": "2026-12-02T11:23+09:00",
   "fetch": "못 읽음: HTTP 430"
+ },
+ {
+  "link": "https://arca.live/b/hotdeal/190985375",
+  "title": "라데온 9070XT 가성비 완본체",
+  "price": 259.948,
+  "why": "CPU·GPU가 제목에 없음",
+  "score": null,
+  "cpu": null,
+  "gpu": null,
+  "src": "핫구사",
+  "date": "2026-12-02",
+  "at": "2026-12-02T19:21:07+09:00",
+  "base": null,
+  "added": "2026-12-03T11:23+09:00",
+  "fetch": "못 읽음: HTTP 404"
  }
 ]
