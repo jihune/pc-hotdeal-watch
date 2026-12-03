@@ -1,11 +1,14 @@
 {
  "since": "2026-12-03T11:23+09:00",
- "new": 52,
+ "new": 61,
  "rows": [],
  "errs": [],
  "gaps": [],
- "runs": 4,
+ "runs": 5,
  "fail": {
-  "https://bbs.ruliweb.com/market/board/1020/rss": 1
+  "https://bbs.ruliweb.com/market/board/1020/rss": 1,
+  "https://www.hotgusa.com/search/%EC%99%84%EB%B3%B8": 1,
+  "https://www.hotgusa.com/search/7500f": 1,
+  "https://www.hotgusa.com/search/%EB%B3%B8%EC%B2%B4": 1
  }
 }
