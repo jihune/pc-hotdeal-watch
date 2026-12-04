@@ -1,14 +1,16 @@
 {
  "since": "2026-12-04T11:23+09:00",
- "new": 19,
+ "new": 38,
  "rows": [],
  "errs": [],
  "gaps": [],
- "runs": 1,
+ "runs": 2,
  "fail": {
   "https://www.hotgusa.com/price-trend/%EC%A1%B0%EB%A6%BDPC": 1,
-  "https://www.hotgusa.com/search/%EC%99%84%EB%B3%B8": 1,
+  "https://www.hotgusa.com/search/%EC%99%84%EB%B3%B8": 2,
   "https://www.hotgusa.com/search/x3d": 1,
-  "https://www.hotgusa.com/search/9070": 1
+  "https://www.hotgusa.com/search/9070": 1,
+  "https://www.hotgusa.com/search/5070": 1,
+  "https://www.hotgusa.com/search/5060": 1
  }
 }
