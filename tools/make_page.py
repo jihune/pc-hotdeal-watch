@@ -13,7 +13,7 @@ def tx(p):
     try: return open(p, encoding='utf-8').read()
     except Exception: return ''
 E = lambda s: html.escape(str(s if s is not None else ''))
-SRC = {'arca.live': '아카', 'quasarzone': '퀘이사존', 'fmkorea': '펨코', 'coolenjoy': '쿨엔조이', 'ppomppu': '뽐뿌', 'ruliweb': '루리웹', 'zod.kr': '조드', 'hotgusa': '핫구사'}
+SRC = {'arca.live': '아카', 'quasarzone': '퀘이사존', 'fmkorea': '펨코', 'coolenjoy': '쿨엔조이', 'ppomppu': '뽐뿌', 'ruliweb': '루리웹', 'zod.kr': '조드', 'hotgusa': '핫구사', 'etoland': '이토랜드', 'dealbada': '딜바다', 'jirum-alarm': '지름알림'}
 def site(u):
     for k, v in SRC.items():
         if k in str(u): return v
@@ -81,7 +81,7 @@ n7 = sum(1 for r in recent if r.get('got', '') >= wk)
 # 3. 직접 확인 필요
 mn = sorted(manual, key=lambda m: m.get('added', ''), reverse=True)
 mn_html = ''.join(f'<tr><td class="num nw">{d16(m.get("added"))}</td><td class="nw">{E(m.get("why"))}</td><td class="num">{num(m.get("price"))}만</td><td class="num">{num(m.get("score"))}</td>'
-                  f'<td class="title">{E(m.get("title"))}</td><td class="nw">{A(m.get("link"))}</td></tr>' for m in mn) \
+                  f'<td class="title">{E(m.get("title"))}</td><td class="nw">{" · ".join(A(u) for u in [m.get("link")] + list(m.get("dups") or []))}</td></tr>' for m in mn) \
           or '<tr class="empty"><td colspan="6">직접 확인할 글이 없어요.</td></tr>'
 
 # 4. 구성별 12개월 최저 체감가(DB)
