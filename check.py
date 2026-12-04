@@ -45,9 +45,15 @@ def get(url, enc='utf-8'):
     w = _last[0] + random.uniform(3, 7) - time.time()
     if w > 0: time.sleep(w)
     _last[0] = time.time()
-    r = subprocess.run(['curl', '-s', '-L', '-A', UA, '--max-time', '30', '-w', '\n%{http_code}', url], capture_output=True)
+    hf = os.path.join(os.environ.get('RUNNER_TEMP') or '/tmp', 'pcdeal_hdr.txt')
+    r = subprocess.run(['curl', '-s', '-L', '-A', UA, '--max-time', '30', '-D', hf, '-w', '\n%{http_code}', url], capture_output=True)
     body, _, code = r.stdout.rpartition(b'\n')
-    if code != b'200': raise RuntimeError(f'{url} HTTP {code.decode()}')
+    if code != b'200':
+        # 차단 응답이면 어떤 차단인지 남겨요(2026-12-04: 핫구사가 Vercel 방화벽 'x-vercel-mitigated: deny'로 데이터센터 IP를 막음)
+        try: h = open(hf, encoding='latin-1').read().lower()
+        except Exception: h = ''
+        why = ' (Vercel 방화벽 차단)' if 'x-vercel-mitigated: deny' in h else ' (Vercel 봇 확인)' if 'x-vercel-mitigated: challenge' in h else ' (Cloudflare)' if 'cf-ray' in h else ''
+        raise RuntimeError(f'{url} HTTP {code.decode()}{why}')
     return body.decode(enc, 'replace')
 
 # ---- 1. 목록 받기 ----
@@ -84,18 +90,56 @@ PT = 'https://www.hotgusa.com/price-trend/%EC%A1%B0%EB%A6%BDPC'
 _c0 = json.load(open(os.path.join(os.path.dirname(SEEN), 'cursor.json'), encoding='utf-8')) if os.path.exists(os.path.join(os.path.dirname(SEEN), 'cursor.json')) else {}
 use_pt = NOW.hour % 3 == 0 or PT not in _c0 or '--full' in args or AFTER_PAUSE or bool(STALL)     # 673건짜리 큰 목록은 3시간마다
 kws = [KW[(NOW.timetuple().tm_yday * 24 + NOW.hour) * 2 % len(KW)], KW[((NOW.timetuple().tm_yday * 24 + NOW.hour) * 2 + 1) % len(KW)]]   # 매시간 2개씩 돌아가며(약 4~5시간에 한 바퀴)
-for f, a in [*([(hotgusa, (PT,))] if use_pt else []),
-             (hotgusa, ('https://www.hotgusa.com/search/%EC%99%84%EB%B3%B8',)),   # '완본' 검색(완본체·완본 모두 잡힘)
-             *[(hotgusa, ('https://www.hotgusa.com/search/' + __import__('urllib.parse').parse.quote(k),)) for k in kws],
-             (rss, ('https://www.ppomppu.co.kr/rss.php?id=ppomppu', '뽐뿌')),
-             (rss, ('https://bbs.ruliweb.com/market/board/1020/rss', '루리웹'))]:
-    try: f(*a)
+# 사이트 차단 처리(2026-12-04 사용자 지시: 우회하지 않고 요청을 줄여 기다림).
+# 목록 요청이 차단 응답(403·429·430·503)을 받으면 그 사이트를 blocks.json에 적고, 이번 회차엔 그 사이트 요청을 더 안 해요.
+# 막힌 동안은 3시간마다 '완본' 검색 한 번만 시험하고(나머지 시간은 요청 0번), 열리면 큰 목록부터 다시 받아 빈틈을 메워요.
+# 막힌 사이트는 오류(STATUS ERROR)가 아니라 경고로 남기고, 다른 출처의 수집 결과는 그대로 저장해요.
+BLK_F = os.path.join(os.path.dirname(SEEN), 'blocks.json')
+try: blocks = json.load(open(BLK_F, encoding='utf-8'))
+except Exception: blocks = {}
+blocks0 = json.dumps(blocks, sort_keys=True)
+host = lambda u: re.sub(r'^https?://(www\.)?', '', u).split('/')[0]
+BLOCK_CODES = ('HTTP 403', 'HTTP 429', 'HTTP 430', 'HTTP 503')
+PROBE_H = 3
+warns, run_blocked = [], set()
+HG0 = 'https://www.hotgusa.com/search/%EC%99%84%EB%B3%B8'
+hb = blocks.get('hotgusa.com')
+if hb:
+    lt = dt.datetime.fromisoformat(hb.get('last_try', hb['since'])); lt = lt if lt.tzinfo else lt.replace(tzinfo=KST)
+    due_probe = (NOW - lt).total_seconds() / 3600 >= PROBE_H - 0.2 or '--probe' in args
+    if not due_probe: run_blocked.add('hotgusa.com')
+    use_pt = False   # 막혀 있으면 시험 요청 1번만(열리면 아래에서 큰 목록 추가)
+jobs = [*([(hotgusa, (PT,))] if use_pt else []),
+        (hotgusa, (HG0,)),   # '완본' 검색(완본체·완본 모두 잡힘). 막힌 동안의 시험 요청도 이것
+        *[(hotgusa, ('https://www.hotgusa.com/search/' + __import__('urllib.parse').parse.quote(k),)) for k in kws],
+        (rss, ('https://www.ppomppu.co.kr/rss.php?id=ppomppu', '뽐뿌')),
+        (rss, ('https://bbs.ruliweb.com/market/board/1020/rss', '루리웹'))]
+reopened = False
+while jobs:
+    f, a = jobs.pop(0); h_ = host(a[0])
+    if h_ in run_blocked: continue
+    try:
+        f(*a)
+        if h_ in blocks:      # 막혔던 사이트가 다시 열림 → 기록 지우고 큰 목록으로 빈틈 메우기
+            b_ = blocks.pop(h_); reopened = True
+            warns.append(f"{h_} 다시 열림({b_['since'][5:16].replace('T', ' ')}부터 막혔던 것). 큰 목록으로 그 사이 글을 다시 받음")
+            if h_ == 'hotgusa.com': jobs.insert(0, (hotgusa, (PT,)))
     except Exception as e:
         if 'HTTP 000' in str(e):   # 응답 없음(시간 초과)은 20~40초 뒤 한 번만 다시(차단 응답 403·429 등은 다시 안 함)
             time.sleep(random.uniform(20, 40))
             try: f(*a); continue
             except Exception as e2: e = e2
+        if any(c in str(e) for c in BLOCK_CODES):
+            run_blocked.add(h_)
+            b_ = blocks.setdefault(h_, {'since': NOW.isoformat(timespec='minutes')})
+            b_.update(last_try=NOW.isoformat(timespec='minutes'), last=str(e).split(' ', 1)[1][:60], tries=b_.get('tries', 0) + 1)
+            continue
         errs.append(str(e)[:120])
+for h_, b_ in blocks.items():
+    warns.append(f"{h_} 접속 차단 중({b_['since'][5:16].replace('T', ' ')}부터, {b_.get('last', '')}). {PROBE_H}시간마다 1번만 다시 시험"
+                 + (". 아카·펨코·퀘존·쿨엔·조드 글은 자동 수집이 안 돼 집 PC 앱 브라우저로 직접 확인 필요" if h_ == 'hotgusa.com' else ''))
+if json.dumps(blocks, sort_keys=True) != blocks0 and not DRY:
+    json.dump(blocks, open(BLK_F, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 # ---- 2. 새 글만 ----
 # seen.json: 이미 본 글(사이트+글 번호). cursor.json: 목록별로 어디까지(가장 최근 글 시각) 봤는지와 확인 시각.
@@ -308,7 +352,7 @@ manual = [m for m in manual if postno(m['link']) not in KNOWN]   # 본문 확인
 
 # ---- 7. 출력 ----
 fmt = lambda r: f"{r['score']}점 {r['cpu']}+{r['gpu']}{' DDR4' if r['ram']=='D4' else ''}{' (램 용량 제목에 없음)' if r['ramgb'] in ('unk', None) else ''} {r['price']:.1f}만 | {r['title'][:60]} | {r['base']} | 부품 미확인 | {r['link']}"
-status = 'ERROR' if len(errs) >= 3 else 'REVIEW' if queue else 'LOW' if rows else 'NONE'
+status = 'ERROR' if len(errs) >= 3 or (errs and not items) else 'REVIEW' if queue else 'LOW' if rows else 'NONE'
 print('STATUS', status)
 print(f"회차 {TODAY} {due_slot or SLOT}{'' if due_slot else '(중간 수집)'}, 목록 {len(items)}건(중복 제거 {len(uniq)}), 새 글 {len(new)}건, 새 32GB 완본체 {len(rows)}건, 70점+ 후보 {len(cand)}건, 확인 대기 {len(pending)}건, 직접 확인 목록 {len(manual)}건")
 for r in rows[:8]: print(' -', fmt(r))
@@ -316,6 +360,7 @@ for q in review: print(' - 확인 필요(대기열에 추가):', q['why'], '|', 
 for q in queue: print(' - Claude 확인:', q['why'], '|', f"{q['price']:.1f}만", '|', q['title'][:60], '|', q['link'], '|', q['fetch'])
 for q in blocked: print(' - 직접 확인 필요(본문 막힘):', q['why'], '|', f"{q['price']:.1f}만", '|', q['title'][:60], '|', q['link'])
 if errs: print('오류:', '; '.join(errs))
+for w_ in warns: print('경고:', w_)
 for L, c in newcur.items(): print(f"수집 범위: {LBL(L)} {c['oldest_on_page'][:16]} ~ {c['newest'][:16]} ({c['count']}건)")
 for g_ in gaps: print('빈틈 경고:', g_)
 
@@ -335,7 +380,10 @@ if status != 'ERROR':
 acc['new'] += len(new); acc['rows'] = sorted(acc['rows'] + [fmt(r) for r in rows], key=lambda x: -float(x.split('점')[0]))[:10]
 acc['runs'] = acc.get('runs', 0) + 1; acc['fail'] = acc.get('fail', {})
 for e in errs: u = e.split(' ')[0]; acc['fail'][u] = acc['fail'].get(u, 0) + 1
-acc['errs'] = (acc['errs'] + [e for e in errs if not e.startswith('http')] + ([STALL] if STALL else []))[-10:]   # 목록 오류는 아래 fail 집계로(가끔 한 번 응답 없는 건 알림 안 함); acc['gaps'] = (acc['gaps'] + gaps)[-10:]
+acc['errs'] = (acc['errs'] + [e for e in errs if not e.startswith('http')] + ([STALL] if STALL else []))[-10:]   # 목록 오류는 아래 fail 집계로(가끔 한 번 응답 없는 건 알림 안 함)
+acc['gaps'] = (acc.get('gaps', []) + gaps)[-10:]   # (2026-12-04 고침: 전에는 이 줄이 주석 안에 들어가 빈틈 경고가 회차 요약에 안 쌓였음)
+acc['warns'] = list(dict.fromkeys(acc.get('warns', []) + [w for w in warns if '차단 중' not in w]))[-5:] + [w for w in warns if '차단 중' in w]   # 차단 중 경고는 최신 것만
+acc['warns'] = [w for w in acc['warns'] if '차단 중' not in w or w in warns]
 jsave('pending.json', pending); jsave('manual_check.json', manual)
 ml = ['# 직접 확인이 필요한 글', '', '본문이 사이트에서 막혀(아카·펨코·퀘존·쿨엔·뽐뿌) 자동으로 못 읽은 확인 필요 글이에요. 집 PC의 Claude 데스크톱 앱 내장 브라우저로 열어 확인해 주세요.',
       '확인한 글은 프로젝트 파일 원자료/정기수집/known_excluded.json(제외) 또는 DB(verified_m.json)에 글 번호가 들어가면 다음 수집 때 이 목록에서 자동으로 빠져요.', '',
@@ -383,7 +431,7 @@ if NOTIFY:
         body = (f"{TODAY} {due_slot} 회차 요약 ({acc['since'][5:16].replace('T', ' ')} 이후 매시간 수집)\n새 글 {acc['new']}건. 제목 기준 상위:\n" + ('\n'.join('- ' + x for x in acc['rows'][:5]) or '- 없음') +
                 (f"\n\nClaude가 본문·이미지로 확인 중 {len(queue)}건(결과는 따로 알림)." if queue else '') +
                 (f"\n\n직접 확인 필요(본문 막힘) 새 {len(newman)}건, 전체 {len(manual)}건: {LIST_URL}\n" + '\n'.join(f"- {m.get('why','')} | {float(m.get('price') or 0):.1f}만 | {str(m.get('title',''))[:50]} | {m['link']}" for m in newman[:10]) if newman else '') +
-                (lambda E: f"\n\n오류: {'; '.join(E)}" if E else '')(sorted(set(acc['errs'])) + [f"{u} 수집 {acc.get('runs', 0)}번 중 {n}번 실패" for u, n in acc.get('fail', {}).items() if n * 2 > acc.get('runs', 0)]) + (f"\n빈틈 경고: {'; '.join(sorted(set(acc['gaps'])))}" if acc['gaps'] else '') +
+                (lambda E: f"\n\n오류: {'; '.join(E)}" if E else '')(sorted(set(acc['errs'])) + [f"{u} 수집 {acc.get('runs', 0)}번 중 {n}번 실패" for u, n in acc.get('fail', {}).items() if n * 2 > acc.get('runs', 0)]) + (f"\n빈틈 경고: {'; '.join(sorted(set(acc['gaps'])))}" if acc['gaps'] else '') + ''.join(f"\n경고: {w}" for w in acc.get('warns', [])) +
                 "\n\n출처: 핫구사 조립PC·키워드 검색, 뽐뿌·루리웹 RSS. 점수는 score_v5.py(v6) 기준 제목 대략 점수(부품 미확인 -8).")
         subj = f"[PC 핫딜] {due_slot} 요약" + (' · 확인 필요 있음' if queue or newman else ' · 75점+ 없음')
         note = push(subj, body) + (mail(subj, body) if due_slot == '저녁' else '')
@@ -391,6 +439,6 @@ if NOTIFY:
         jsave('slots.json', slots)
         with open(REC, 'a', encoding='utf-8') as f:
             f.write(f"\n## {TODAY} {due_slot} 회차 (스크립트)\n" + body.split('\n\n출처')[0] + f"\n알림: {note}\n")
-        acc = {'since': NOW.isoformat(timespec='minutes'), 'new': 0, 'rows': [], 'errs': [], 'gaps': [], 'runs': 0, 'fail': {}}
+        acc = {'since': NOW.isoformat(timespec='minutes'), 'new': 0, 'rows': [], 'errs': [], 'gaps': [], 'warns': [], 'runs': 0, 'fail': {}}
     print('알림:', note or '안 함(중간 수집)')
 jsave('acc.json', acc)
