@@ -100,3 +100,11 @@
 직접 확인 필요(본문 막힘) 새 1건, 전체 2건: https://jihune.github.io/pc-hotdeal-watch/#manual
 - CPU·GPU가 제목에 없음 | 259.9만 | 라데온 9070XT 가성비 완본체 | https://arca.live/b/hotdeal/190985375
 알림: ntfy 성공, 이슈(GitHub 알림 메일) 준비
+
+## 2026-12-04 낮 회차 (스크립트)
+2026-12-04 낮 회차 요약 (12-03 17:15 이후 매시간 수집)
+새 글 171건. 제목 기준 상위:
+- 없음
+
+오류: https://www.hotgusa.com/search/%EC%99%84%EB%B3%B8 수집 11번 중 11번 실패
+알림: ntfy 성공
