@@ -83,6 +83,37 @@ def rss(url, src, enc='utf-8'):
         except Exception: at = ''
         items.append(dict(link=link, price=int(m.group(1).replace(',', '')) / 1e4, title=title, date=at[:10] or TODAY.isoformat(), at=at, src=src, age='', list=url))
     if not re.search(r'<item>', s): raise RuntimeError(f'{url} RSS 0건')
+# 지름알림(jirum-alarm.com, 2026-12-04 사용자 승인으로 추가): 커뮤니티 15곳(아카·펨코·퀘존·뽐뿌·쿨엔·루리웹·이토랜드·딜바다 등) 핫딜 모음.
+# 검색 화면 HTML 안의 데이터(Next.js)에 원 글 주소·가격·판매처·올린 시각이 있어요. 로그인·API 키 없음, robots.txt가 /search·/products 허용.
+# 상품 화면에는 원 글 본문 글(이미지 제외)과 지름알림이 만든 구성 요약이 있어, 원 글이 막혔을 때 대신 읽는 데 써요(collect 참고).
+JA = 'https://jirum-alarm.com'
+def flight(s):   # Next.js 페이지에 조각으로 들어 있는 데이터(self.__next_f.push)를 이어 붙임
+    return ''.join(json.loads(m) for m in re.findall(r'self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)', s))
+def jirum(url):
+    fl, dec, n0, got = flight(get(url)), json.JSONDecoder(), len(items), set()
+    for m in re.finditer(r'"products":\[', fl):
+        try: arr, _ = dec.raw_decode(fl, m.end() - 1)
+        except ValueError: continue
+        for p in arr:
+            if not isinstance(p, dict) or not p.get('url') or not p.get('id') or p['id'] in got: continue
+            got.add(p['id'])
+            pm = re.search(r'\d[\d,]{3,}', p.get('price') or '')     # '3,144,900원'·'￦ 1,990,000 (KRW)'. '가격별상이'는 0
+            try: at = dt.datetime.fromisoformat(p['postedAt'].replace('Z', '+00:00')).astimezone(KST).isoformat(timespec='seconds')
+            except Exception: at = ''
+            items.append(dict(link=p['url'], price=int(pm.group().replace(',', '')) / 1e4 if pm else 0, title=p.get('title') or '', date=at[:10] or TODAY.isoformat(), at=at,
+                              src='지름알림 ' + ((p.get('provider') or {}).get('nameKr') or ''), age='', ended=bool(p.get('isEnd')), list=url, jid=p['id'], mall=p.get('mallName') or ''))
+    if len(items) == n0 and '%EC%99%84%EB%B3%B8%EC%B2%B4' in url: raise RuntimeError(f'{url} 목록 0건(페이지 형식이 바뀌었을 수 있음)')
+def jirum_detail(jid):   # 상품 화면: 원 글 주소, 본문 글(content), 구성 요약(productGuides), 판매처
+    fl, dec, info, guides = flight(get(f'{JA}/products/{jid}')), json.JSONDecoder(), {}, []
+    m = re.search(r'\{"id":"%s","categoryId"' % re.escape(str(jid)), fl)
+    if m:
+        try: info, _ = dec.raw_decode(fl, m.start())
+        except ValueError: pass
+    g = re.search(r'"productGuides":\[', fl)
+    if g:
+        try: guides, _ = dec.raw_decode(fl, g.end() - 1)
+        except ValueError: pass
+    return info, [(x.get('title') or '', x.get('content') or '') for x in guides if isinstance(x, dict)]
 # 핫구사 조립PC 목록은 아카 완본체 글의 약 94%만 담아요(2026-11-29 대조: 아카 데스크톱 PC 글 200건 중 12건 없음).
 # 그래서 키워드 검색(각 최근 10건)을 매시간 2개씩 돌아가며 더 봐요. 한 회차 요청: 핫구사 3~4번, 뽐뿌·루리웹 RSS 각 1번.
 KW = ['본체', '조립', '게이밍', 'x3d', '9070', '5070', '5060', '14400f', '7500f']
@@ -109,9 +140,18 @@ if hb:
     due_probe = (NOW - lt).total_seconds() / 3600 >= PROBE_H - 0.2 or '--probe' in args
     if not due_probe: run_blocked.add('hotgusa.com')
     use_pt = False   # 막혀 있으면 시험 요청 1번만(열리면 아래에서 큰 목록 추가)
+for h_, b_ in blocks.items():   # 다른 사이트(지름알림 등)도 막힌 동안은 3시간마다 시험 요청 1번만
+    if h_ == 'hotgusa.com': continue
+    lt = dt.datetime.fromisoformat(b_.get('last_try', b_['since'])); lt = lt if lt.tzinfo else lt.replace(tzinfo=KST)
+    if (NOW - lt).total_seconds() / 3600 < PROBE_H - 0.2 and '--probe' not in args: run_blocked.add(h_)
+# 지름알림 검색: '완본체'는 매시간, 제목에 '완본체'가 없는 글용 키워드 1개는 돌아가며(한 회차 2번 요청)
+JKW = ['게이밍 PC', '조립PC', '본체', 'X3D', '9070', '5070', '5060', '14400F', '7500F']
+jkw = JKW[(NOW.timetuple().tm_yday * 24 + NOW.hour) % len(JKW)]
+JQ = lambda k: JA + '/search?keyword=' + __import__('urllib.parse').parse.quote(k)
 jobs = [*([(hotgusa, (PT,))] if use_pt else []),
         (hotgusa, (HG0,)),   # '완본' 검색(완본체·완본 모두 잡힘). 막힌 동안의 시험 요청도 이것
         *[(hotgusa, ('https://www.hotgusa.com/search/' + __import__('urllib.parse').parse.quote(k),)) for k in kws],
+        (jirum, (JQ('완본체'),)), (jirum, (JQ(jkw),)),
         (rss, ('https://www.ppomppu.co.kr/rss.php?id=ppomppu', '뽐뿌')),
         (rss, ('https://bbs.ruliweb.com/market/board/1020/rss', '루리웹'))]
 reopened = False
@@ -137,7 +177,8 @@ while jobs:
         errs.append(str(e)[:120])
 for h_, b_ in blocks.items():
     warns.append(f"{h_} 접속 차단 중({b_['since'][5:16].replace('T', ' ')}부터, {b_.get('last', '')}). {PROBE_H}시간마다 1번만 다시 시험"
-                 + (". 아카·펨코·퀘존·쿨엔·조드 글은 자동 수집이 안 돼 집 PC 앱 브라우저로 직접 확인 필요" if h_ == 'hotgusa.com' else ''))
+                 + ((". 지름알림이 아카·펨코·퀘존·쿨엔 글을 대신 모으는 중(조드 글은 빠짐)" if any(it['src'].startswith('지름알림') for it in items)
+                     else ". 아카·펨코·퀘존·쿨엔·조드 글은 자동 수집이 안 돼 집 PC 앱 브라우저로 직접 확인 필요") if h_ == 'hotgusa.com' else ''))
 if json.dumps(blocks, sort_keys=True) != blocks0 and not DRY:
     json.dump(blocks, open(BLK_F, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
@@ -154,7 +195,7 @@ def norm(u):
 seen = {norm('https://' + k) for k in seen} | seen
 uniq = {}
 for it in items: uniq.setdefault(norm(it['link']), it)
-LBL = lambda L: '핫구사 조립PC' if 'price-trend' in L else ('핫구사 검색 ' + __import__('urllib.parse').parse.unquote(L.rsplit('/', 1)[1])) if 'search' in L else '뽐뿌 RSS' if 'ppomppu' in L else '루리웹 RSS'
+LBL = lambda L: ('지름알림 검색 ' + __import__('urllib.parse').parse.unquote(L.split('keyword=', 1)[1])) if 'jirum-alarm' in L else '핫구사 조립PC' if 'price-trend' in L else ('핫구사 검색 ' + __import__('urllib.parse').parse.unquote(L.rsplit('/', 1)[1])) if 'search' in L else '뽐뿌 RSS' if 'ppomppu' in L else '루리웹 RSS'
 gaps, newcur = [], {}
 for L in sorted({it['list'] for it in items}):
     ats = sorted(it['at'] for it in items if it['list'] == L and it.get('at'))
@@ -170,6 +211,9 @@ def is_new(k, it):
     p = cursor.get(it['list'], {}).get('newest')
     return not (p and it.get('at') and it['at'] < (dt.datetime.fromisoformat(p) - dt.timedelta(days=3)).isoformat())
 new = [it for k, it in uniq.items() if is_new(k, it)]
+JIDS = {norm(it['link']): it['jid'] for it in items if it.get('jid')}   # 핫구사·RSS로 먼저 잡힌 글도 지름알림 상품 번호를 붙여 둠(본문 대신 읽기용)
+for it in new:
+    if norm(it['link']) in JIDS: it['jid'] = JIDS[norm(it['link'])]
 
 # ---- 3. 제목으로 구성 읽기·필터 ----
 # 채점 기준: 검증/chk/score_v5.py 앞부분(G6·pi, 지금 v6)을 그대로 불러와 써요. 기준이 바뀌어도 그 파일만 고치면 돼요.
@@ -231,6 +275,8 @@ for it in new:
     if MULTI.search(t) or ngpu(t) > 1 or ncpu(t) > 1: it['multi'] = True; multis.append(it); continue
     if isinstance(ram, int) and ram < 32: skipped.append(it); continue
     if LOWGPU.search(t.upper().replace(' ', '')) and not gpu: skipped.append(it); continue   # 5060·3050·9060(비XT) 등 기준 미달 GPU
+    if not it['price'] and it.get('jid') and pc:   # 지름알림 목록에 가격이 없음('가격별상이' 등) → 확인 필요
+        it['why'] = '목록에 가격 없음(가격별 상이 등)'; unclear.append(it); continue
     if not cpu or not gpu:
         if 80 <= it['price'] <= 450: it['why'] = 'CPU·GPU가 제목에 없음'; unclear.append(it)
         else: skipped.append(it)
@@ -275,6 +321,36 @@ for r in cand:
 for r in rows:
     if r['ramgb'] in ('unk', None) and r['score'] >= 60: r['why'] = '램 용량이 제목에 없음'; unclear.append(r)
 for m in multis: m['why'] = '모음글(구성별 가격 확인 필요)'
+# 같은 딜 묶기(2026-12-04 사용자 승인): 같은 딜이 여러 커뮤니티(아카·펨코·퀘존 등)에 올라오면 한 줄로 묶고 나머지 링크는 dups에 둬요.
+# 기준: 올린 시각 48시간 이내 + 가격 ±1% 이내 + (CPU·GPU가 제목에 있으면 둘 다 같음, 없으면 제목이 75% 이상 비슷). 판매처가 둘 다 있으면 같아야 함.
+import difflib
+def _t(x):
+    try: return dt.datetime.fromisoformat(str(x)).replace(tzinfo=None) if x else None
+    except Exception: return None
+_tn = lambda t: re.sub(r'[\s\[\]()/+,._-]|[\d,]+원', '', str(t).upper())
+def same_deal(a, b):
+    if norm(a['link']) == norm(b['link']): return True
+    ta, tb = _t(a.get('at') or a.get('added')), _t(b.get('at') or b.get('added'))
+    if ta and tb and abs((ta - tb).total_seconds()) > 48 * 3600: return False
+    pa, pb = float(a.get('price') or 0), float(b.get('price') or 0)
+    if not pa or not pb or abs(pa - pb) > 0.01 * max(pa, pb): return False
+    if a.get('mall') and b.get('mall') and a['mall'] != b['mall']: return False
+    (ca, ga), (cb, gb) = parse(a.get('title') or '')[:2], parse(b.get('title') or '')[:2]
+    if ca and ga and cb and gb: return (ca, ga) == (cb, gb)
+    return difflib.SequenceMatcher(None, _tn(a.get('title')), _tn(b.get('title'))).ratio() >= 0.75
+def add_dup(keepr, other):
+    d = keepr.setdefault('dups', [])
+    for u in [other['link']] + list(other.get('dups') or []):
+        if norm(u) != norm(keepr['link']) and norm(u) not in {norm(x) for x in d}: d.append(u)
+def fold(lst, kept):   # lst에서 kept(이미 남긴 글)나 앞 글과 같은 딜은 빼고 그 글의 dups에 붙임
+    out = []
+    for it in lst:
+        k = next((x for x in kept + out if same_deal(x, it)), None)
+        if k is not None: add_dup(k, it)
+        else: out.append(it)
+    return out
+rows = fold(rows, []); multis = fold(multis, rows); unclear = fold(unclear, rows + multis)
+rows.sort(key=lambda r: -r['score']); cand = [r for r in rows if r['score'] >= 70]
 review = [dict(r, why=r.get('why', '제목 기준 70점 이상')) for r in cand] + multis + [u for u in unclear if u not in cand]
 
 # ---- 5. 확인 대기열·Claude 호출 시점 ----
@@ -288,9 +364,12 @@ def jsave(f, v): json.dump(v, open(os.path.join(STD, f), 'w', encoding='utf-8'),
 pending, manual, slots = jload('pending.json', []), jload('manual_check.json', []), jload('slots.json', {})
 acc = jload('acc.json', {'since': NOW.isoformat(timespec='minutes'), 'new': 0, 'rows': [], 'errs': [], 'gaps': []})
 had = {norm(q['link']) for q in pending + manual}
-keep = lambda q: {k: q.get(k) for k in ('link', 'title', 'price', 'why', 'score', 'cpu', 'gpu', 'src', 'date', 'at', 'base')}
+keep = lambda q: {k: q.get(k) for k in ('link', 'title', 'price', 'why', 'score', 'cpu', 'gpu', 'src', 'date', 'at', 'base', 'jid', 'mall', 'dups') if q.get(k) is not None}
 for q in review:
-    if norm(q['link']) not in had: pending.append(dict(keep(q), added=NOW.isoformat(timespec='minutes')))
+    if norm(q['link']) in had: continue
+    old = next((x for x in pending + manual if same_deal(x, q)), None)   # 이미 대기열·직접 확인 목록에 있는 같은 딜이면 링크만 붙임
+    if old is not None: add_dup(old, q); continue
+    pending.append(dict(keep(q), added=NOW.isoformat(timespec='minutes')))
 SLOT_AT = {'낮': (11, 15), '저녁': (17, 15)}     # 매시간 41분 실행 기준 11:41·17:41쯤 처리(Actions 지연 감안)
 due = [n for n, (h, m) in SLOT_AT.items() if NOW >= NOW.replace(hour=h, minute=m, second=0) and slots.get(n) != str(TODAY)]
 if '--slot-now' in args: due = [SLOT]
@@ -307,11 +386,11 @@ def collect(q):
     from bs4 import BeautifulSoup
     no = postno(q['link']) or str(abs(hash(q['link'])))[:10]; d = os.path.join(OUT, 'review', no); os.makedirs(d, exist_ok=True)
     site = next((x for x in SEL if x[0] in q['link']), None); info = dict(q, dir=os.path.relpath(d, OUT), body='', images=[], fetch='')
-    if not site: info['fetch'] = '본문을 읽을 수 없는 출처'; return info
-    if site[0] in BLOCKED: info['fetch'] = f'못 읽음: 이번 회차에 {site[0]}가 차단 응답을 줘서 더 요청 안 함'; return info
-    if PER_SITE.get(site[0], 0) >= 5: info['fetch'] = '못 읽음: 사이트당 회차 한도(5글) 넘어 다음 회차로'; return info
-    PER_SITE[site[0]] = PER_SITE.get(site[0], 0) + 1
+    if site and site[0] not in BLOCKED and PER_SITE.get(site[0], 0) >= 5: info['fetch'] = '못 읽음: 사이트당 회차 한도(5글) 넘어 다음 회차로'; return info
     try:
+        if not site: raise RuntimeError('본문을 읽을 수 없는 출처')   # 아래 except로 가서 같은 딜·지름알림으로 대신 읽기 시도
+        if site[0] in BLOCKED: raise RuntimeError(f'이번 회차에 {site[0]}가 차단 응답을 줘서 더 요청 안 함')
+        PER_SITE[site[0]] = PER_SITE.get(site[0], 0) + 1
         time.sleep(random.uniform(6, 12))     # 글 사이 6~12초
         r = subprocess.run(['curl', '-s', '-L', '-A', UA, '--max-time', '30', '-w', '\n%{http_code}', q['link']], capture_output=True)
         body, _, code = r.stdout.rpartition(b'\n')
@@ -332,6 +411,27 @@ def collect(q):
         info['fetch'] = f"본문 {len(info['body'])}자, 이미지 {len(info['images'])}/{len(imgs)}장"
     except Exception as e:
         info['fetch'] = '못 읽음: ' + str(e)[:80]
+    # 원 글이 막혔을 때(2026-12-04 추가): ① 같은 딜이 다른 커뮤니티에도 있으면 열리는 곳(지금은 루리웹)에서 읽고,
+    # ② 그래도 없으면 지름알림 상품 화면의 본문 글·구성 요약을 대신 넣어요(원 글 이미지는 없어 부품은 미확인으로 둠).
+    if not info['body'] and not q.get('_alt'):
+        for alt in q.get('dups') or []:
+            st = next((x for x in SEL if x[0] in alt), None)
+            if not st or st[0] in BLOCKED or st[0] in ('arca.live', 'fmkorea.com', 'quasarzone.com', 'coolenjoy.net'): continue   # 러너에서 막히는 곳은 안 감
+            sub = collect(dict(q, link=alt, _alt=True))
+            if sub.get('body'):
+                sub.update(link=q['link'], alt_link=alt, fetch=f"같은 딜의 다른 글({alt})에서 읽음: " + sub['fetch']); return sub
+        if q.get('jid') and 'jirum-alarm.com' not in BLOCKED:
+            try:
+                ji, gd = jirum_detail(q['jid'])
+                txt = (ji.get('content') or '').strip()
+                if txt or gd:
+                    info['body'] = ('[지름알림 요약: 원 글이 아니라 지름알림(jirum-alarm.com)이 모은 본문 글과 구성 요약이에요. 사양 이미지는 없어요.'
+                                    f" 판매처 {ji.get('mallName') or '-'}, 가격 {ji.get('price') or '-'}, 종료 {'예' if ji.get('isEnd') else '아니오'}]\n"
+                                    + txt[:6000] + ''.join(f"\n- {a}: {b}" for a, b in gd))
+                    info['fetch'] = f"원 글 {info['fetch']} → 지름알림 요약으로 대신 읽음(본문 {len(txt)}자, 이미지 없음, 부품 미확인)"; info['jirum'] = True
+            except Exception as e:
+                if any(c in str(e) for c in BLOCK_CODES + ('HTTP 000',)): BLOCKED.add('jirum-alarm.com')
+                info['fetch'] += f" / 지름알림도 못 읽음: {str(e)[:60]}"
     open(os.path.join(d, 'body.txt'), 'w', encoding='utf-8').write(f"{q['title']}\n{q['link']}\n가격 {q['price']}만, 사유: {q['why']}\n\n{info['body']}")
     return info
 queue, blocked = [], []
@@ -389,17 +489,21 @@ ml = ['# 직접 확인이 필요한 글', '', '본문이 사이트에서 막혀(
       '확인한 글은 프로젝트 파일 원자료/정기수집/known_excluded.json(제외) 또는 DB(verified_m.json)에 글 번호가 들어가면 다음 수집 때 이 목록에서 자동으로 빠져요.', '',
       f'갱신: {NOW.isoformat(timespec="minutes")} · {len(manual)}건', '', '| 올라온 목록 시각 | 사유 | 가격 | 제목 | 대략 점수 | 링크 |', '|---|---|---|---|---|---|']
 for m in sorted(manual, key=lambda m: m.get('added', ''), reverse=True):
-    ml.append(f"| {str(m.get('added',''))[:16]} | {m.get('why','')} | {float(m.get('price') or 0):.1f}만 | {str(m.get('title','')).replace('|','/')[:60]} | {m.get('score') or '-'} | {m['link']} |")
+    ml.append(f"| {str(m.get('added',''))[:16]} | {m.get('why','')} | {float(m.get('price') or 0):.1f}만 | {str(m.get('title','')).replace('|','/')[:60]} | {m.get('score') or '-'} | {m['link']}"
+              + (' (같은 딜: ' + ' '.join(m['dups']) + ')' if m.get('dups') else '') + " |")
 open(os.path.join(STD, '직접확인-목록.md'), 'w', encoding='utf-8').write('\n'.join(ml) + '\n')
 # 요약 페이지(GitHub Pages, tools/make_page.py)용 최근 글 기록: 새로 본 완본체 글(채점 행·모음글·사양 불명) 60일치
 rec = jload('recent.json', []); have = {r['link'] for r in rec}
 for it in rows + multis + unclear:
     if it['link'] in have: continue
     have.add(it['link'])
+    old = next((r for r in rec if same_deal(dict(r, added=r.get('got')), it)), None)   # 다른 커뮤니티에 먼저 올라온 같은 딜이면 링크만 붙임
+    if old is not None: add_dup(old, it); continue
     rec.append({'at': str(it.get('at') or '')[:16], 'got': NOW.isoformat(timespec='minutes'), 'src': it.get('src', ''), 'title': it['title'], 'price': it['price'],
                 'score': it.get('score'), 'base': it.get('base', ''), 'cfg': f"{it['cpu']}+{it['gpu']}{' DDR4' if it.get('ram') == 'D4' else ''}" if it.get('cpu') and it.get('gpu') else '',
                 'kind': 'multi' if it.get('multi') else 'row' if 'score' in it else 'unclear', 'why': it.get('why', ''), 'link': it['link'],
-                'cpu': it.get('cpu'), 'gpu': it.get('gpu'), 'ram': it.get('ram'), 'pi': round(it['pi'], 1) if it.get('pi') else None})
+                'cpu': it.get('cpu'), 'gpu': it.get('gpu'), 'ram': it.get('ram'), 'pi': round(it['pi'], 1) if it.get('pi') else None,
+                **({'dups': it['dups']} if it.get('dups') else {})})
 cut = (NOW - dt.timedelta(days=60)).isoformat(timespec='minutes'); rec = [r for r in rec if r['got'] >= cut][-500:]
 jsave('recent.json', rec)
 
@@ -432,7 +536,7 @@ if NOTIFY:
                 (f"\n\nClaude가 본문·이미지로 확인 중 {len(queue)}건(결과는 따로 알림)." if queue else '') +
                 (f"\n\n직접 확인 필요(본문 막힘) 새 {len(newman)}건, 전체 {len(manual)}건: {LIST_URL}\n" + '\n'.join(f"- {m.get('why','')} | {float(m.get('price') or 0):.1f}만 | {str(m.get('title',''))[:50]} | {m['link']}" for m in newman[:10]) if newman else '') +
                 (lambda E: f"\n\n오류: {'; '.join(E)}" if E else '')(sorted(set(acc['errs'])) + [f"{u} 수집 {acc.get('runs', 0)}번 중 {n}번 실패" for u, n in acc.get('fail', {}).items() if n * 2 > acc.get('runs', 0)]) + (f"\n빈틈 경고: {'; '.join(sorted(set(acc['gaps'])))}" if acc['gaps'] else '') + ''.join(f"\n경고: {w}" for w in acc.get('warns', [])) +
-                "\n\n출처: 핫구사 조립PC·키워드 검색, 뽐뿌·루리웹 RSS. 점수는 score_v5.py(v6) 기준 제목 대략 점수(부품 미확인 -8).")
+                "\n\n출처: 핫구사 조립PC·키워드 검색, 지름알림 검색, 뽐뿌·루리웹 RSS. 점수는 score_v5.py(v6) 기준 제목 대략 점수(부품 미확인 -8).")
         subj = f"[PC 핫딜] {due_slot} 요약" + (' · 확인 필요 있음' if queue or newman else ' · 75점+ 없음')
         note = push(subj, body) + (mail(subj, body) if due_slot == '저녁' else '')
         for n in due: slots[n] = str(TODAY)
