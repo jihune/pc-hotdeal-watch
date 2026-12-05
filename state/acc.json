@@ -1,12 +1,12 @@
 {
  "since": "2026-12-04T17:23+09:00",
- "new": 90,
+ "new": 99,
  "rows": [],
  "errs": [],
  "gaps": [
   "루리웹 RSS: 목록이 2026-12-03T18:20까지만 있어 지난번(2026-12-03T13:33) 이후 글 일부를 못 봤을 수 있음"
  ],
- "runs": 9,
+ "runs": 10,
  "fail": {
   "https://www.hotgusa.com/price-trend/%EC%A1%B0%EB%A6%BDPC": 1,
   "https://www.hotgusa.com/search/%EC%99%84%EB%B3%B8": 1,
