@@ -56,6 +56,9 @@ jobs:
           FLAG=--notify; [ "${{ github.event_name }}" = push ] && FLAG=
           python3 check.py $FLAG | tee out.txt
           echo "status=$(grep -m1 '^STATUS' out.txt | awk '{print $2}')" >> "$GITHUB_OUTPUT"
+      - name: 성능 지수 갱신 후보 확인 (주 1회, 후보만 쌓고 반영은 안 함)
+        if: steps.chk.outputs.status != 'SKIP'
+        run: python3 tools/index_watch.py . || true
       - name: 본문 읽기 시험 (설정을 바꿔 올렸을 때만)
         if: github.event_name == 'push'
         run: python3 tools/fetch_test.py > state/fetch_test.txt; cat state/fetch_test.txt

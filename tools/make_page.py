@@ -92,6 +92,12 @@ up = sorted(jl(os.path.join(ST, 'unknown_parts.json'), []), key=lambda u: u.get(
 up_html = ''.join(f'<tr><td class="nw">{E(u.get("kind"))}</td><td class="title">{E(u.get("name"))}</td><td class="nw">{E(u.get("how"))}</td><td class="num">{u.get("n", 1)}</td>'
                   f'<td class="num nw">{d16(u.get("last"))}</td><td class="nw">{" · ".join(A(x) for x in (u.get("links") or [])[-3:])}</td></tr>' for u in up[:100]) \
           or '<tr class="empty"><td colspan="6">기준표에 없는 부품이 아직 없어요.</td></tr>'
+iw = jl(os.path.join(ST, 'index_watch.json'), {})
+ic = sorted(iw.get('cand') or [], key=lambda c: c.get('first', ''), reverse=True)
+ic_html = ''.join(f'<tr><td class="nw">{E(c.get("kind"))}</td><td class="title">{E(c.get("name"))}</td><td class="nw">{E(c.get("code", ""))}</td><td class="num">{E(c.get("value", ""))}</td>'
+                  f'<td class="nw">{E(c.get("why"))}</td><td class="num nw">{d16(c.get("first"))}</td></tr>' for c in ic[:100]) \
+          or '<tr class="empty"><td colspan="6">' + ('아직 확인 전이에요.' if not iw.get('last') else '갱신 후보가 없어요.') + '</td></tr>'
+iw_note = f"마지막 확인 {d16(iw.get('last'))}" + (f" · 오류: {E(iw.get('error'))}" if iw.get('error') else '')
 
 # 4. 구성별 12개월 최저 체감가(DB)
 D_ = lambda s: dt.date.fromisoformat(s)
@@ -189,6 +195,11 @@ page = f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name
       <h2>기준표에 없는 부품 <span class="muted" style="font-size:.8em;font-weight:400">{len(up)}개</span></h2>
       <p class="muted" style="margin-bottom:10px">새 CPU·GPU·칩셋이나 목록에 없는 SSD·파워예요. 임시 점수(추정)로 채점했거나 Claude 확인으로 보냈어요. 저장소 data/parts_rules.json(성능 지수는 data/verify.py)에 넣으면 다음부터 정식 점수로 매겨요.</p>
       <div class="tbl"><table><thead><tr><th>종류</th><th>부품</th><th>처리</th><th>횟수</th><th>마지막</th><th>글</th></tr></thead><tbody>{up_html}</tbody></table></div>
+    </section>
+    <section>
+      <h2>성능 지수 갱신 후보 <span class="muted" style="font-size:.8em;font-weight:400">{len(ic)}개 · {iw_note}</span></h2>
+      <p class="muted" style="margin-bottom:10px">주 1회 Tom's Hardware GPU(1440p 래스터 fps)·CPU(1080p 게임 점수) 표를 읽어, 새로 올라온 것·값이 바뀐 것·딜에 나왔는데 지수 표에 없는 것을 모아요. 자동 반영은 안 하고, 필요할 때 Claude에게 검토를 요청하면 기존 방식(여러 벤치마크·가이드·과거 핫딜 비교)으로 지수를 정해 반영해요.</p>
+      <div class="tbl"><table><thead><tr><th>종류</th><th>Tom's 이름</th><th>코드</th><th>Tom's 값</th><th>사유</th><th>처음</th></tr></thead><tbody>{ic_html}</tbody></table></div>
     </section>
   </div>
 
