@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       only:
-        description: '시험할 것(쉼표로): feeds=핫딜시트·텔레그램, naverfresh=네이버 최신순, naver, jina, mcp, all'
+        description: '시험할 것(쉼표로): feeds=핫딜시트·텔레그램, naverfresh=네이버 최신순, navercafe=네이버 핫딜 카페 검토, naver, jina, mcp, all'
         default: feeds
 permissions:
   contents: write
