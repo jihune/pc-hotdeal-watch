@@ -114,6 +114,30 @@ def jirum_detail(jid):   # 상품 화면: 원 글 주소, 본문 글(content), �
         try: guides, _ = dec.raw_decode(fl, g.end() - 1)
         except ValueError: pass
     return info, [(x.get('title') or '', x.get('content') or '') for x in guides if isinstance(x, dict)]
+# 핫딜시트(hotdealsheet.com, 2026-12-08 사용자 승인으로 추가): 아카·퀘존·뽐뿌·루리웹·클리앙·다모앙·어미새 핫딜을 몇 분마다 모아 RSS로 공개(가입·키 없음,
+# robots.txt 허용). RSS는 최근 50건(약 1~1.5시간치)이라 매시간 1번 받아요. 러너에서 막힌 아카·퀘존 새 글 목록을 여기서 받아요(펨코·쿨엔·조드는 없음).
+# 글 주소 끝(…-arcalive-191564491)에 원 커뮤니티와 글 번호가 있어 원 글 주소로 바꿔 씀(모르는 곳은 핫딜시트 상세 주소 그대로).
+# API(/api/deals?…)는 robots.txt가 쿼리 붙은 주소를 막아 안 써요.
+HDS = 'https://hotdealsheet.com/rss.xml'
+HDS_URL = {'arcalive': ('아카', 'https://arca.live/b/hotdeal/{}'), 'quasarzone': ('퀘존', 'https://quasarzone.com/bbs/qb_saleinfo/views/{}'),
+           'ppomppu': ('뽐뿌', 'https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no={}'), 'ruliweb': ('루리웹', 'https://bbs.ruliweb.com/market/board/1020/read/{}'),
+           'clien': ('클리앙', 'https://www.clien.net/service/board/jirum/{}'), 'damoang': ('다모앙', None), 'eomisae': ('어미새', None)}
+def hds(url):
+    s = get(url)
+    its = re.findall(r'<item>(.*?)</item>', s, re.S)
+    if not its: raise RuntimeError(f'{url} RSS 0건')
+    for it in its:
+        g = lambda tag: html.unescape(re.sub(r'<!\[CDATA\[|\]\]>', '', (re.search(rf'<{tag}[^>]*>(.*?)</{tag}>', it, re.S) or [None, ''])[1])).strip()
+        title, link, desc = g('title'), g('link'), g('description')
+        m = re.search(r'-([a-z]+)-(\d{4,})/?$', link)
+        name, fmt = HDS_URL.get(m.group(1), (m.group(1), None)) if m else ('?', None)
+        orig = fmt.format(m.group(2)) if m and fmt else link
+        pm = re.search(r'([\d,]{4,})\s*원', desc) or re.search(r'([\d,]{6,})\s*원', title)
+        mall = desc.split(' · ')[0] if ' · ' in desc and '원' not in desc.split(' · ')[0] else ''
+        try: at = __import__('email.utils').utils.parsedate_to_datetime(g('pubDate')).astimezone(KST).isoformat(timespec='seconds')
+        except Exception: at = ''
+        items.append(dict(link=orig, price=int(pm.group(1).replace(',', '')) / 1e4 if pm else 0, title=title, date=at[:10] or TODAY.isoformat(), at=at,
+                          src='핫딜시트 ' + name, age='', list=url, mall=mall))
 # 핫구사 조립PC 목록은 아카 완본체 글의 약 94%만 담아요(2026-11-29 대조: 아카 데스크톱 PC 글 200건 중 12건 없음).
 # 그래서 키워드 검색(각 최근 10건)을 매시간 2개씩 돌아가며 더 봐요. 한 회차 요청: 핫구사 3~4번, 뽐뿌·루리웹 RSS 각 1번.
 KW = ['본체', '조립', '게이밍', 'x3d', '9070', '5070', '5060', '14400f', '7500f']
@@ -153,7 +177,8 @@ jobs = [*([(hotgusa, (PT,))] if use_pt else []),
         *[(hotgusa, ('https://www.hotgusa.com/search/' + __import__('urllib.parse').parse.quote(k),)) for k in kws],
         (jirum, (JQ('완본체'),)), (jirum, (JQ(jkw),)),
         (rss, ('https://www.ppomppu.co.kr/rss.php?id=ppomppu', '뽐뿌')),
-        (rss, ('https://bbs.ruliweb.com/market/board/1020/rss', '루리웹'))]
+        (rss, ('https://bbs.ruliweb.com/market/board/1020/rss', '루리웹')),
+        (hds, (HDS,))]   # 뽐뿌·루리웹 RSS 뒤에 둬서 같은 글이면 원 RSS 쪽 항목을 씀
 reopened = False
 while jobs:
     f, a = jobs.pop(0); h_ = host(a[0])
@@ -178,6 +203,7 @@ while jobs:
 for h_, b_ in blocks.items():
     warns.append(f"{h_} 접속 차단 중({b_['since'][5:16].replace('T', ' ')}부터, {b_.get('last', '')}). {PROBE_H}시간마다 1번만 다시 시험"
                  + ((". 지름알림이 아카·펨코·퀘존·쿨엔 글을 대신 모으는 중(조드 글은 빠짐)" if any(it['src'].startswith('지름알림') for it in items)
+                     else ". 핫딜시트가 아카·퀘존 글을 대신 모으는 중(펨코·쿨엔·조드 글은 집 PC 앱 브라우저로 직접 확인 필요)" if any(it['src'].startswith('핫딜시트') for it in items)
                      else ". 아카·펨코·퀘존·쿨엔·조드 글은 자동 수집이 안 돼 집 PC 앱 브라우저로 직접 확인 필요") if h_ == 'hotgusa.com' else ''))
 if json.dumps(blocks, sort_keys=True) != blocks0 and not DRY:
     json.dump(blocks, open(BLK_F, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
@@ -195,7 +221,7 @@ def norm(u):
 seen = {norm('https://' + k) for k in seen} | seen
 uniq = {}
 for it in items: uniq.setdefault(norm(it['link']), it)
-LBL = lambda L: ('지름알림 검색 ' + __import__('urllib.parse').parse.unquote(L.split('keyword=', 1)[1])) if 'jirum-alarm' in L else '핫구사 조립PC' if 'price-trend' in L else ('핫구사 검색 ' + __import__('urllib.parse').parse.unquote(L.rsplit('/', 1)[1])) if 'search' in L else '뽐뿌 RSS' if 'ppomppu' in L else '루리웹 RSS'
+LBL = lambda L: '핫딜시트 RSS' if 'hotdealsheet' in L else ('지름알림 검색 ' + __import__('urllib.parse').parse.unquote(L.split('keyword=', 1)[1])) if 'jirum-alarm' in L else '핫구사 조립PC' if 'price-trend' in L else ('핫구사 검색 ' + __import__('urllib.parse').parse.unquote(L.rsplit('/', 1)[1])) if 'search' in L else '뽐뿌 RSS' if 'ppomppu' in L else '루리웹 RSS'
 gaps, newcur = [], {}
 for L in sorted({it['list'] for it in items}):
     ats = sorted(it['at'] for it in items if it['list'] == L and it.get('at'))
