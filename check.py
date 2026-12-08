@@ -390,7 +390,7 @@ def jsave(f, v): json.dump(v, open(os.path.join(STD, f), 'w', encoding='utf-8'),
 pending, manual, slots = jload('pending.json', []), jload('manual_check.json', []), jload('slots.json', {})
 acc = jload('acc.json', {'since': NOW.isoformat(timespec='minutes'), 'new': 0, 'rows': [], 'errs': [], 'gaps': []})
 had = {norm(q['link']) for q in pending + manual}
-keep = lambda q: {k: q.get(k) for k in ('link', 'title', 'price', 'why', 'score', 'cpu', 'gpu', 'src', 'date', 'at', 'base', 'jid', 'mall', 'dups') if q.get(k) is not None}
+keep = lambda q: {k: q.get(k) for k in ('link', 'title', 'price', 'why', 'score', 'cpu', 'gpu', 'src', 'date', 'at', 'base', 'jid', 'mall', 'dups', 'gtry', 'gnext', 'ctry') if q.get(k) is not None}   # gtry·gnext: Gemini 재시도, ctry: Claude 재요청 횟수
 for q in review:
     if norm(q['link']) in had: continue
     old = next((x for x in pending + manual if same_deal(x, q)), None)   # 이미 대기열·직접 확인 목록에 있는 같은 딜이면 링크만 붙임
@@ -403,6 +403,7 @@ due_slot = due[-1] if due else None
 if not NOTIFY or DRY or SEED: due_slot = None          # 시험 실행(push)·dry·seed에서는 회차 처리 안 함
 urgent = [q for q in pending if (q.get('score') or 0) >= 75]
 process = (pending if due_slot else urgent) if NOTIFY and not DRY and not SEED else []   # 시험 실행에서는 대기열을 건드리지 않음
+process = [q for q in process if not q.get('gnext') or q['gnext'] <= NOW.isoformat(timespec='minutes')]   # Gemini 재시도는 정한 시각 뒤에만
 
 # ---- 6. 본문·이미지 모으기(Claude가 읽을 수 있게 review/글번호/ 아래에 저장) ----
 SEL = [('arca.live', 'utf-8', '.article-content'), ('fmkorea.com', 'utf-8', '.rd_body'), ('quasarzone.com', 'utf-8', '.view-content'),
@@ -444,7 +445,7 @@ def collect(q):
             rr = subprocess.run(['curl', '-s', '-L', '-A', UA, '-e', q['link'], '--max-time', '30', '-o', fn, '-w', '%{http_code}', u], capture_output=True, text=True)
             if rr.stdout == '200' and os.path.getsize(fn) > 2000: info['images'].append(os.path.basename(fn))
             elif os.path.exists(fn): os.remove(fn)
-        info['fetch'] = f"본문 {len(info['body'])}자, 이미지 {len(info['images'])}/{len(imgs)}장"
+        info['fetch'] = f"본문 {len(info['body'])}자, 이미지 {len(info['images'])}/{len(imgs)}장"; info['img_total'] = len(imgs)
         if OCRM and info['images']:   # 받은 이미지의 글자를 읽어 ocr.txt로 남겨요(Claude도 이걸 먼저 읽어 토큰 절약)
             txt, note = OCRM.ocr([os.path.join(d, f) for f in info['images']])
             info['ocr_note'] = note
@@ -565,7 +566,8 @@ def ocr_decide(q):
                             ('VRAM', not (VBASE.get(ref['gpu'] or '', ref['gpu']) in ('5060TI', '9060XT')) or ref['vram'] or f.get('vram'))) if not ok]
     multi = bool(MULTI.search(q['title'])) or '모음' in q.get('why', '') or len(f['cpus']) > 1 or len(f['gpus']) > 1 or f.get('ram_multi')
     gnote = ''
-    if (bad or need) and not multi and OCRM:
+    grv_on = bool(os.environ.get('GEMINI_API_KEY') and globals().get('GRV'))   # Gemini 1차 검토가 있으면 거기서 이미지까지 다 읽으니 여기선 따로 안 부름
+    if (bad or need) and not multi and OCRM and not grv_on:
         imgs = [os.path.join(d, x) for x in q.get('images', [])]
         g, gnote = OCRM.gemini(imgs, q['title'])
         if g is not None:
@@ -576,7 +578,9 @@ def ocr_decide(q):
                 f = dict(f, **gf); src = 'Gemini'; bad = diff(ref, f)
                 need = [k for k in need if not ({'CPU': gf.get('cpus'), 'GPU': gf.get('gpus'), '램': gf.get('ram'), 'VRAM': gf.get('vram')}[k])]
     q['ocr'] = f"{src}: {summ(f) or '사양 글자 못 찾음'}" + (f" / 제목과 다름: {'; '.join(bad)}" if bad else '') + (f" / {gnote}" if gnote else '')
-    if multi or bad or need: return False
+    if multi or bad or need:
+        if grv_on and (bad or need): q['ocr'] += ' / ' + ('제목과 다름' if bad else '필요한 값(' + ','.join(need) + ') 못 읽음') + ' → Gemini 검토로'
+        return False
     cpu = ref['cpu'] or f['cpus'][0]; gpu = ref['gpu'] or f['gpus'][0]; ram = ref['ram'] or f.get('ram')
     if gpu in ('5060TI', '9060XT', '5060TI16', '9060XT8'):
         v = ref['vram'] or f.get('vram'); g0 = VBASE.get(gpu, gpu); gpu = {('5060TI', 16): '5060TI16', ('9060XT', 8): '9060XT8'}.get((g0, v), g0)
@@ -587,10 +591,68 @@ def ocr_decide(q):
         r = dict(cpu=cpu, gpu=gpu, ram=f.get('ddr') or crt, price=q['price'], date=q.get('date') or str(TODAY), parts='')
         sc, base = v5(r)
         if sc >= 65: q['ocr'] += f' / 대략 {sc}점이라 Claude 확인'; return False
+        # 사용자 의견(2026-12-08): 보드·SSD·파워처럼 채점에 필요한 부품은 OCR 요약에 없으니, Gemini를 쓸 수 있으면 넘겨서 부품까지 읽고 정식 채점해요.
+        if os.environ.get('GEMINI_API_KEY') and 'GRV' in globals() and GRV: q['ocr'] += f' / 제목·OCR 기준 대략 {sc}점, 부품은 Gemini 검토로'; return False
         res = dict(why=f'이미지 사양 확인 후 대략 {sc}점(Claude 확인 생략)', score=sc, base=base + ' · 부품 미확인', cfg=f"{cpu}+{gpu}{' DDR4' if r['ram'] == 'D4' else ''}",
                    cpu=cpu, gpu=gpu, ram=r['ram'], pi=round(pi(r), 1))
     res['ocr'] = q['ocr']; OCR_UPD[norm(q['link'])] = res; ocr_done.append(dict(q, **res))
     return True
+# ---- 6-2. Gemini 1차 검토(2026-12-08 사용자 방향: Claude 의존 줄이기, Claude를 몇 주 못 써도 돌게) ----
+# 본문을 읽은 확인 필요 글은 Gemini가 구성·부품·가격을 뽑고 스크립트가 v6 정식 채점(tools/gemini_review.py).
+#  - 제외 조건이거나 모든 구성이 67점 미만이면 Gemini 결과로 끝내고 state/reviewed.json에 by=Gemini로 남겨요(요약 페이지 전체 순위에 'Gemini 검토').
+#  - 67점 이상(DB 비교에서 Gemini가 최대 약 2점 낮게 나와 여유)이거나 OCR과 Gemini가 다르게 읽으면 Claude 확인으로. 75점 이상이면 Claude를 기다리지 않고 바로 알림.
+#  - Gemini 실패·한도 소진이나 이미지를 못 받았으면 대기열(pending)에 다시 넣어 5시간 뒤 다음 회차에 재시도(최대 6번), 그래도 안 되면 Claude로.
+#  - Claude로 보낸 글은 state/claude_wait.json에 쌓고, reviewed.json에 결과가 없으면 저녁 회차마다 다시 보내요(최대 14번 ≈ 2주, 그 뒤엔 직접 확인 목록).
+try:
+    import gemini_review as GRV
+    SCORER, INTEL_SET = GRV.load_scorer(VER); RULES = GRV.load_rules(VER)   # 기준표: data/parts_rules.json(프로젝트 파일에선 github/data/)
+except Exception as e:
+    GRV = None; print('경고: Gemini 검토 모듈 못 불러옴', str(e)[:80])
+retry, gdone, galert, unk_seen = [], [], [], []
+GLINE = 67   # 이 점수 이상이면 Gemini 결과로 끝내지 않고 Claude 확인
+def gemini_stage(qs):
+    out = []
+    for q in qs:
+        if q.get('ctry'): q['why'] = f"Claude 확인 다시 요청({q['ctry']}번째): {q.get('why', '')}"; out.append(q); continue   # 이미 Gemini가 본 글
+        if not (GRV and OCRM and os.environ.get('GEMINI_API_KEY')): out.append(q); continue
+        d = os.path.join(OUT, q['dir'])
+        res, note = GRV.review(q, d, OCRM.call, OCRM.img_parts, parse, SCORER, INTEL_SET, TODAY, RULES, LOWGPU)
+        n = (q.get('gtry') or 0) + 1
+        later = lambda why: retry.append(dict(keep(q), gtry=n, gnext=(NOW + dt.timedelta(hours=5)).isoformat(timespec='minutes'), why=why, added=NOW.isoformat(timespec='minutes')))
+        if res is None:
+            if n < 6: later(f"Gemini 재시도 {n}번째({note}): {q.get('why', '')[:60]}"); continue
+            q['why'] = f"Gemini {n}번 실패({note}) → Claude: {q.get('why', '')}"; out.append(q); continue
+        rows = [r for r in res['rows'] if r.get('score') is not None and not r.get('skip')]
+        best = max(rows, key=lambda r: r['score']) if rows else None
+        for r in res['rows']:
+            for kind, name, how in r.get('unknown') or []: unk_seen.append(dict(kind=kind, name=name, how=how, link=q['link']))
+        need_claude = any(r.get('need_claude') for r in res['rows'])
+        opt = max([r.get('opt', r['score']) for r in rows] or [0])   # 기준표에 없는 부품을 가장 좋게 봤을 때
+        img_miss = (q.get('img_total') or 0) > 0 and not q.get('images')
+        if img_miss and n < 4 and (best is None or best['score'] >= 60): later(f"이미지 못 받음, {n}번째 재시도(Gemini 글자 기준 {best['score'] if best else '-'}점)"); continue
+        conflict = ''
+        if best and len(res['rows']) == 1 and os.path.exists(os.path.join(d, 'ocr.txt')):
+            f = facts(open(os.path.join(d, 'ocr.txt'), encoding='utf-8').read())
+            conflict = '; '.join(diff({'cpu': best['cpu'], 'gpu': best['gpu'], 'ram': int(best['ramgb']) if best.get('ramgb') else None,
+                                       'vram': 16 if best['gpu'] in ('5060TI16', '9060XT') else 8 if best['gpu'] in ('5060TI', '9060XT8') else None}, f))
+        q['gres'] = (f"{note}: " + (f"제외({res['excluded']})" if res['excluded'] else ' / '.join(f"{r.get('name') or ''} " + (f"{r['cpu']}+{r['gpu']} {r['price']}만 → " if r.get('cpu') else '') + (r.get('skip') or f"{r['score']}점" + (f"(모르는 부품 포함, 최대 {r['opt']}점)" if r.get('opt', r['score']) > r['score'] else ''))
+                     for r in res['rows']) or '구성 못 읽음') + (f" / OCR과 다름: {conflict}" if conflict else ''))[:600]
+        # Claude 기준선 67점: DB 딜 6건 비교(2026-12-08)에서 Gemini 추출 점수가 Claude보다 최대 약 2점 낮게 나와서 3점 여유를 둬요.
+        if (best and best['score'] >= GLINE) or opt >= GLINE or conflict or need_claude or (not res['excluded'] and not res['rows']):
+            if best and best['score'] >= 75 and not conflict: galert.append(dict(q, gbest=best))
+            q['why'] = (f"Gemini 1차 {best['score']}점 → Claude 최종 확인" if best and best['score'] >= GLINE else f"모르는 부품 포함 최대 {opt}점 → Claude 확인" if opt >= GLINE
+                        else 'Gemini·OCR이 다르게 읽음' if conflict else '성능 지수 표에 없는 CPU·GPU' if need_claude else 'Gemini가 구성을 못 읽음') + f" ({q.get('why', '')[:40]})"
+            out.append(q); continue
+        r = best or {}
+        ent = {'checked': NOW.isoformat(timespec='minutes'), 'by': 'Gemini', 'link': q['link'], 'title': q['title'], 'cpu': r.get('cpu'), 'gpu': r.get('gpu'),
+               'ram': {'D4': 'DDR4'}.get(r.get('ram'), 'DDR5') if r else None, 'pi': round(r['pi'], 1) if r.get('pi') else None, 'shop': r.get('shop') or q.get('mall') or '',
+               'price': r.get('price'), 'score': r.get('score'),
+               'note': ('제외: ' + res['excluded'] if res['excluded'] else f"{r.get('base', '')} · 체감가 {r.get('basis', '')} · {r.get('tags', '')}" + (' · 기준표에 없는 부품 포함(추정)' if r.get('unknown') else '')) + ' · Gemini 1차 검토(Claude 확인 안 함)',
+               'parts': r.get('parts', '')[:300], 'cmts': '', 'all': q['gres']}
+        if not rows and not res['excluded']: ent['note'] = '조건 미달: ' + '; '.join(x.get('skip', '') for x in res['rows'])[:200] + ' · Gemini 1차 검토'
+        gdone.append(ent)
+        OCR_UPD[norm(q['link'])] = dict(why=ent['note'][:120], score=ent['score'], ocr=q['gres'][:200], **({'base': r.get('base', ''), 'cfg': f"{r['cpu']}+{r['gpu']}"} if r else {}))
+    return out
 queue, blocked = [], []
 if process and not DRY and not SEED:
     import shutil; shutil.rmtree(os.path.join(OUT, 'review'), ignore_errors=True)
@@ -605,8 +667,40 @@ if process and not DRY and not SEED:
     for b in blocked:
         manual.append(dict(keep(b), added=NOW.isoformat(timespec='minutes'), fetch=b['fetch']))
     queue = [q for q in queue if not ocr_decide(q)]   # 이미지로 사양이 확실히 정해져 낮은 글은 Claude 확인 생략
+    queue = gemini_stage(queue)                         # Gemini 1차 검토로 끝낼 수 있는 글은 Claude 확인 생략
+    pending += retry
     if queue: json.dump(queue, open(os.path.join(OUT, 'review', 'queue.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1, default=str)
 manual = [m for m in manual if postno(m['link']) not in KNOWN]   # 본문 확인 후 제외·DB 반영된 글은 목록에서 빠짐
+# Claude 확인 대기(state/claude_wait.json): Claude가 결과(reviewed.json)를 남기면 빠지고, 안 남기면 저녁 회차마다 다시 요청(최대 14번), 그 뒤엔 직접 확인 목록으로.
+reviewed = jload('reviewed.json', []) if not DRY and not SEED else []
+rv_links = {norm(r.get('link', '')) for r in reviewed if r.get('by') != 'Gemini'}
+cwait = jload('claude_wait.json', [])
+cwait = [c for c in cwait if norm(c['link']) not in rv_links and postno(c['link']) not in KNOWN]
+for q in queue:
+    if not any(norm(c['link']) == norm(q['link']) for c in cwait):
+        cwait.append(dict(keep(q), sent=NOW.isoformat(timespec='minutes'), gres=q.get('gres', ''), ctry=q.get('ctry') or 0))
+    else:
+        for c in cwait:
+            if norm(c['link']) == norm(q['link']): c['sent'] = NOW.isoformat(timespec='minutes')
+if due_slot == '저녁' and NOTIFY and not DRY and not SEED:
+    old = (NOW - dt.timedelta(hours=20)).isoformat(timespec='minutes'); inq = {norm(x['link']) for x in pending}
+    for c in list(cwait):
+        if c.get('sent', '') > old or norm(c['link']) in inq: continue
+        if (c.get('ctry') or 0) >= 14:
+            manual.append(dict(keep(c), why='Claude 확인 2주 대기: ' + str(c.get('why', ''))[:60], added=NOW.isoformat(timespec='minutes'))); cwait.remove(c)
+        else:
+            pending.append(dict(keep(c), ctry=(c.get('ctry') or 0) + 1, added=NOW.isoformat(timespec='minutes')))   # 다음 회차(낮)에 본문 다시 받아 Claude에게
+if not DRY and not SEED:
+    reviewed += [g_ for g_ in gdone if norm(g_['link']) not in {norm(r.get('link', '')) for r in reviewed}]
+    jsave('reviewed.json', reviewed); jsave('claude_wait.json', cwait)
+    if unk_seen:   # 기준표에 없는 부품(요약 페이지 직접 확인 탭). data/parts_rules.json이나 verify.py에 넣으면 다음부터 정식 점수
+        up = jload('unknown_parts.json', [])
+        for u in unk_seen:
+            o = next((x for x in up if x['kind'] == u['kind'] and x['name'] == u['name']), None)
+            if o is None: o = dict(kind=u['kind'], name=u['name'], how=u['how'], n=0, first=NOW.isoformat(timespec='minutes'), links=[]); up.append(o)
+            o['n'] += 1; o['last'] = NOW.isoformat(timespec='minutes'); o['how'] = u['how']
+            if u['link'] not in o['links']: o['links'] = (o['links'] + [u['link']])[-5:]
+        jsave('unknown_parts.json', up[-300:])
 
 # ---- 7. 출력 ----
 fmt = lambda r: f"{r['score']}점 {r['cpu']}+{r['gpu']}{' DDR4' if r['ram']=='D4' else ''}{' (램 용량 제목에 없음)' if r['ramgb'] in ('unk', None) else ''} {r['price']:.1f}만 | {r['title'][:60]} | {r['base']} | 부품 미확인 | {r['link']}"
@@ -615,7 +709,9 @@ print('STATUS', status)
 print(f"회차 {TODAY} {due_slot or SLOT}{'' if due_slot else '(중간 수집)'}, 목록 {len(items)}건(중복 제거 {len(uniq)}), 새 글 {len(new)}건, 새 32GB 완본체 {len(rows)}건, 70점+ 후보 {len(cand)}건, 확인 대기 {len(pending)}건, 직접 확인 목록 {len(manual)}건")
 for r in rows[:8]: print(' -', fmt(r))
 for q in review: print(' - 확인 필요(대기열에 추가):', q['why'], '|', f"{q['price']:.1f}만", '|', q['title'][:60], '|', q['link'])
-for q in queue: print(' - Claude 확인:', q['why'], '|', f"{q['price']:.1f}만", '|', q['title'][:60], '|', q['link'], '|', q['fetch'] + (' | ' + q['ocr'] if q.get('ocr') else ''))
+for q in queue: print(' - Claude 확인:', q['why'], '|', f"{q['price']:.1f}만", '|', q['title'][:60], '|', q['link'], '|', q['fetch'] + (' | ' + q['ocr'] if q.get('ocr') else '') + (' | ' + q['gres'] if q.get('gres') else ''))
+for q in gdone: print(' - Gemini 검토로 끝냄(Claude 생략):', q['score'], '|', f"{q['price'] or 0:.1f}만" if q.get('price') else '-', '|', q['title'][:60], '|', q['link'], '|', q['note'][:120])
+for q in retry: print(' - 나중에 다시(Gemini):', q['why'][:100], '|', q['title'][:60], '|', q['link'])
 for q in ocr_done: print(' - 이미지 OCR로 확인(Claude 생략):', q['why'], '|', f"{q['price']:.1f}만", '|', q['title'][:60], '|', q['link'], '|', q['ocr'])
 for q in blocked: print(' - 직접 확인 필요(본문 막힘):', q['why'], '|', f"{q['price']:.1f}만", '|', q['title'][:60], '|', q['link'])
 if errs: print('오류:', '; '.join(errs))
@@ -692,10 +788,15 @@ if NOTIFY:
     if ub and not due_slot:      # 제목 기준 75점+인데 본문이 막힘 → 바로 알림
         body = '제목 기준 75점 이상인데 본문을 못 열어 직접 확인이 필요해요(부품 미확인).\n' + '\n'.join(f"- {q.get('score')}점 {q['price']:.1f}만 | {q['title'][:60]} | {q.get('base','')} | {q['link']}" for q in ub)
         note = push('[PC 핫딜] 제목 기준 75점+ 직접 확인', body, True) + mail('[PC 핫딜] 제목 기준 75점+ 직접 확인 필요', body)
+    if galert:   # Gemini 1차 75점+ → Claude를 기다리지 않고 바로 알림(Claude를 오래 못 쓸 때 대비)
+        body = 'Gemini 1차 검토에서 75점 이상이에요. Claude 최종 확인은 따로 진행돼요(못 하면 직접 확인).\n' + '\n'.join(
+            f"- {q['gbest']['score']}점 {q['gbest']['cpu']}+{q['gbest']['gpu']} 체감 {q['gbest']['price']}만 ({q['gbest'].get('basis', '')}) | {q['title'][:60]} | {q['gbest'].get('base', '')} | {q['link']}" for q in galert)
+        note = push('[PC 핫딜] Gemini 1차 75점+', body, True) + mail('[PC 핫딜] Gemini 1차 75점+ 딜', body) + ' / ' + note
     if due_slot:
         newman = [m for m in manual if m.get('added', '') >= acc['since']]
         body = (f"{TODAY} {due_slot} 회차 요약 ({acc['since'][5:16].replace('T', ' ')} 이후 매시간 수집)\n새 글 {acc['new']}건. 제목 기준 상위:\n" + ('\n'.join('- ' + x for x in acc['rows'][:5]) or '- 없음') +
                 (f"\n\nClaude가 본문·이미지로 확인 중 {len(queue)}건(결과는 따로 알림)." if queue else '') +
+                (f"\nGemini 1차 검토로 끝낸 글 {len(gdone)}건(67점 미만·조건 미달), Gemini 재시도 대기 {len([x for x in pending if x.get('gtry')])}건, Claude 확인 대기 {len(cwait)}건." if gdone or cwait or any(x.get('gtry') for x in pending) else '') +
                 (f"\n\n직접 확인 필요(본문 막힘) 새 {len(newman)}건, 전체 {len(manual)}건: {LIST_URL}\n" + '\n'.join(f"- {m.get('why','')} | {float(m.get('price') or 0):.1f}만 | {str(m.get('title',''))[:50]} | {m['link']}" for m in newman[:10]) if newman else '') +
                 (lambda E: f"\n\n오류: {'; '.join(E)}" if E else '')(sorted(set(acc['errs'])) + [f"{u} 수집 {acc.get('runs', 0)}번 중 {n}번 실패" for u, n in acc.get('fail', {}).items() if n * 2 > acc.get('runs', 0)]) + (f"\n빈틈 경고: {'; '.join(sorted(set(acc['gaps'])))}" if acc['gaps'] else '') + ''.join(f"\n경고: {w}" for w in acc.get('warns', [])) +
                 "\n\n출처: 핫구사 조립PC·키워드 검색, 지름알림 검색, 뽐뿌·루리웹 RSS. 점수는 score_v5.py(v6) 기준 제목 대략 점수(부품 미확인 -8).")

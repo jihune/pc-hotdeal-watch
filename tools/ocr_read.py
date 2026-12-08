@@ -7,7 +7,7 @@
 import base64, io, json, os, re, subprocess, sys, time, urllib.error, urllib.request
 
 _ENG = [None, None]   # [엔진, 실패 사유]
-BUDGET = {'ocr_s': 240.0, 'gemini_n': 5, 'gemini_s': 180.0}   # 한 번 실행에 OCR 4분, Gemini 5글·3분까지
+BUDGET = {'ocr_s': 240.0, 'gemini_n': 25, 'gemini_s': 420.0}   # 한 번 실행에 OCR 4분, Gemini 25번·7분까지(1차 검토 포함)
 _T0 = [None]
 
 def _engine():
@@ -70,25 +70,30 @@ MODELS = lambda: [m.strip() for m in os.environ.get('GEMINI_MODELS', '').split('
 _DEAD = set()
 _G0 = [None]
 
-def gemini(paths, title):
-    """Secrets GEMINI_API_KEY가 있을 때만 이미지(최대 4장)를 Gemini로 다시 읽어 dict를 돌려줘요. 없거나 실패하면 (None, 사유)."""
+def img_parts(paths, most=4, width=1200, total_mb=12):
+    """이미지 파일들을 Gemini inline_data 조각으로(가로 1200px JPEG, 합계 12MB까지)."""
+    from PIL import Image
+    out, size = [], 0
+    for p in paths:
+        if len(out) >= most: break
+        try:
+            im = Image.open(p); im.seek(0); im = im.convert('RGB')
+            if min(im.size) < 200: continue
+            if im.width > width: im = im.resize((width, int(im.height * width / im.width)))
+            buf = io.BytesIO(); im.save(buf, 'JPEG', quality=85); b = buf.getvalue()
+            if size + len(b) > total_mb * 1e6: break
+            size += len(b); out.append({'inline_data': {'mime_type': 'image/jpeg', 'data': base64.b64encode(b).decode()}})
+        except Exception:
+            continue
+    return out
+
+def call(parts, tag='Gemini'):
+    """Gemini에 parts(글자·이미지 조각)를 보내 JSON(dict)을 받아요. 모델별 한도 오류(429 등)면 다음 모델. 실패하면 (None, 사유)."""
     key = os.environ.get('GEMINI_API_KEY', '').strip()
     if not key: return None, 'Gemini 키 없음'
     if BUDGET['gemini_n'] <= 0: return None, 'Gemini 회차 한도'
     BUDGET['gemini_n'] -= 1
     if _G0[0] is None: _G0[0] = time.time()
-    from PIL import Image
-    parts = [{'text': PROMPT.format(title=title.replace('"', "'"))}]
-    for p in paths[:4]:
-        try:
-            im = Image.open(p); im.seek(0); im = im.convert('RGB')
-            if min(im.size) < 200: continue
-            if im.width > 1200: im = im.resize((1200, int(im.height * 1200 / im.width)))
-            buf = io.BytesIO(); im.save(buf, 'JPEG', quality=85)
-            parts.append({'inline_data': {'mime_type': 'image/jpeg', 'data': base64.b64encode(buf.getvalue()).decode()}})
-        except Exception:
-            continue
-    if len(parts) == 1: return None, 'Gemini에 보낼 이미지 없음'
     last = []
     for model in MODELS():
         if model in _DEAD: continue
@@ -98,14 +103,21 @@ def gemini(paths, title):
         req = urllib.request.Request(f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent', data=body,
                                      headers={'Content-Type': 'application/json', 'x-goog-api-key': key})
         try:
-            with urllib.request.urlopen(req, timeout=60) as r:
+            with urllib.request.urlopen(req, timeout=90) as r:
                 d = json.load(r)
             txt = ''.join(x.get('text', '') for x in d['candidates'][0]['content']['parts'])
             m = re.search(r'\{.*\}', txt, re.S)
-            return json.loads(m.group(0) if m else txt), f'Gemini({model})로 다시 읽음'
+            return json.loads(m.group(0) if m else txt), f'{tag}({model})'
         except urllib.error.HTTPError as e:
             # 키를 다른 프로젝트와 같이 써서 한도가 찼을 수 있어요(사용자 안내 2026-12-08). 한도는 모델마다 따로라 오류(429 한도·404 없는 모델 등)가 나면 다음 모델로.
             last.append(f'{model} {e.code}'); _DEAD.add(model); continue
         except Exception as e:
             last.append(f'{model} {str(e)[:40]}'); _DEAD.add(model); continue
     return None, 'Gemini 실패(' + ', '.join(last[-4:]) + ')'
+
+def gemini(paths, title):
+    """OCR이 제목과 다를 때 이미지(최대 4장)만 Gemini로 다시 읽어요. (dict 또는 None, 메모)"""
+    ims = img_parts(paths)
+    if not ims: return None, 'Gemini에 보낼 이미지 없음'
+    g, note = call([{'text': PROMPT.format(title=title.replace('"', "'"))}] + ims)
+    return g, (note + '로 다시 읽음' if g is not None else note)

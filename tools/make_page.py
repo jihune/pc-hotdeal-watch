@@ -62,7 +62,7 @@ for r in reviewed:
     cfg = r.get('cfg') or ''
     add[norm(r.get('link'))] = dict(a, s=r.get('score'), v4=None, d=str(r.get('checked', ''))[:10], shop=r.get('shop', a.get('shop', '')),
                                     cpu=r.get('cpu') or a.get('cpu') or cfg.split('+')[0], gpu=GN.get(r.get('gpu'), r.get('gpu')) or a.get('gpu') or (cfg.split('+')[1].split()[0] if '+' in cfg else ''),
-                                    ram=r.get('ram') or a.get('ram') or ('DDR4' if 'DDR4' in cfg else 'DDR5'), p=r.get('price'), b=r.get('note', ''), c='본문 확인(정기 수집)',
+                                    ram=r.get('ram') or a.get('ram') or ('DDR4' if 'DDR4' in cfg else 'DDR5'), p=r.get('price'), b=r.get('note', ''), c='Gemini 검토(정기 수집)' if r.get('by') == 'Gemini' else '본문 확인(정기 수집)',
                                     st='new', l=r.get('link'), src=site(r.get('link')), n=False, g=True, pi=r.get('pi', a.get('pi')), pt=r.get('parts') or r.get('title', ''), cm=r.get('cmts', ''))
 allrows = [d for d in deals] + [v for v in add.values() if v.get('s') is not None]
 allrows.sort(key=lambda r: -(r.get('s') or 0))
@@ -83,6 +83,15 @@ mn = sorted(manual, key=lambda m: m.get('added', ''), reverse=True)
 mn_html = ''.join(f'<tr><td class="num nw">{d16(m.get("added"))}</td><td class="nw">{E(m.get("why"))}</td><td class="num">{num(m.get("price"))}만</td><td class="num">{num(m.get("score"))}</td>'
                   f'<td class="title">{E(m.get("title"))}</td><td class="nw">{" · ".join(A(u) for u in [m.get("link")] + list(m.get("dups") or []))}</td></tr>' for m in mn) \
           or '<tr class="empty"><td colspan="6">직접 확인할 글이 없어요.</td></tr>'
+# Claude 확인 대기(Gemini 1차 70점+·판단 어려움, Claude가 결과를 남기면 빠짐)와 기준표에 없는 부품(data/parts_rules.json에 넣으면 다음부터 정식 점수)
+cw = jl(os.path.join(ST, 'claude_wait.json'), [])
+cw_html = ''.join(f'<tr><td class="num nw">{d16(c.get("sent"))}</td><td class="nw">{E(str(c.get("why", ""))[:80])}</td><td class="num">{num(c.get("price"))}만</td>'
+                  f'<td class="title">{E(c.get("title"))}<br><span class="muted">{E(str(c.get("gres", ""))[:200])}</span></td><td class="nw">{A(c.get("link"))}</td></tr>' for c in cw) \
+          or '<tr class="empty"><td colspan="5">Claude 확인을 기다리는 글이 없어요.</td></tr>'
+up = sorted(jl(os.path.join(ST, 'unknown_parts.json'), []), key=lambda u: u.get('last', ''), reverse=True)
+up_html = ''.join(f'<tr><td class="nw">{E(u.get("kind"))}</td><td class="title">{E(u.get("name"))}</td><td class="nw">{E(u.get("how"))}</td><td class="num">{u.get("n", 1)}</td>'
+                  f'<td class="num nw">{d16(u.get("last"))}</td><td class="nw">{" · ".join(A(x) for x in (u.get("links") or [])[-3:])}</td></tr>' for u in up[:100]) \
+          or '<tr class="empty"><td colspan="6">기준표에 없는 부품이 아직 없어요.</td></tr>'
 
 # 4. 구성별 12개월 최저 체감가(DB)
 D_ = lambda s: dt.date.fromisoformat(s)
@@ -170,6 +179,16 @@ page = f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name
       <h2>직접 확인 필요</h2>
       <p class="muted" style="margin-bottom:10px">사이트가 막아서 본문을 자동으로 못 읽은 글이에요. 집 PC의 Claude 데스크톱 앱에서 확인하면 다음 수집 때 목록에서 빠져요.</p>
       <div class="tbl"><table><thead><tr><th>추가</th><th>사유</th><th>가격</th><th>대략 점수</th><th>제목</th><th>링크</th></tr></thead><tbody>{mn_html}</tbody></table></div>
+    </section>
+    <section>
+      <h2>Claude 확인 대기 <span class="muted" style="font-size:.8em;font-weight:400">{len(cw)}건</span></h2>
+      <p class="muted" style="margin-bottom:10px">Gemini 1차 검토에서 70점 이상이거나 판단이 어려운 글이에요. Claude가 확인하면 빠지고, 못 하면 저녁마다 다시 요청하다 2주 뒤 위 직접 확인 목록으로 옮겨요.</p>
+      <div class="tbl"><table><thead><tr><th>보낸 시각</th><th>사유</th><th>가격</th><th>제목 · Gemini 결과</th><th>링크</th></tr></thead><tbody>{cw_html}</tbody></table></div>
+    </section>
+    <section>
+      <h2>기준표에 없는 부품 <span class="muted" style="font-size:.8em;font-weight:400">{len(up)}개</span></h2>
+      <p class="muted" style="margin-bottom:10px">새 CPU·GPU·칩셋이나 목록에 없는 SSD·파워예요. 임시 점수(추정)로 채점했거나 Claude 확인으로 보냈어요. 저장소 data/parts_rules.json(성능 지수는 data/verify.py)에 넣으면 다음부터 정식 점수로 매겨요.</p>
+      <div class="tbl"><table><thead><tr><th>종류</th><th>부품</th><th>처리</th><th>횟수</th><th>마지막</th><th>글</th></tr></thead><tbody>{up_html}</tbody></table></div>
     </section>
   </div>
 
