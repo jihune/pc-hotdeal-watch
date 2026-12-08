@@ -1,0 +1,56 @@
+{
+ "_설명": "부품 점수 기준표(채점 기준 v6, https://claude.ai/artifact/YZBHpdwLdzXUV425atu1tf). Gemini 1차 검토(tools/gemini_review.py)가 읽어요. 코드를 고치지 않고 이 파일만 고치면 돼요. pat은 대문자·띄어쓰기 무시 정규식. 표에 없는 부품은 '기준표에 없는 부품'(state/unknown_parts.json, 요약 페이지 직접 확인 탭)에 쌓여요. CPU·GPU 성능 지수는 data/verify.py(C·G 표)에 있어요.",
+ "updated": "2026-12-08",
+ "board": {
+  "rules": [
+   {"pat": "ASROCK|애즈락", "amd_only": true, "pt": 2, "tag": "ASRock AM5"},
+   {"pat": "H610|H810", "pt": 1, "tag": "H610·H810"},
+   {"pat": "B650E|B850|X870|X670", "pt": 7, "tag": "B650E·B850·X870"},
+   {"pat": "B650", "pt": 6, "tag": "B650"},
+   {"pat": "B860", "pt": 6, "tag": "B860(기준 문서에 없음, DB 기존 값 6)"},
+   {"pat": "A620|B760", "pt": 4, "tag": "A620·B760"}
+  ],
+  "chipset_pat": "[ABHXZ][0-9]{3}E?",
+  "unknown_pt": 5,
+  "best_pt": 7
+ },
+ "hard_exclude": [
+  {"board": "ASROCK|애즈락", "cpu": "9[0-9]{3}X3D", "why": "ASRock AM5 보드 + 9000번대 X3D(하드 제외)"}
+ ],
+ "ssd": {
+  "lists": [
+   {"pat": "E100|EXCERIABASIC|EXCERIAPLUSG3|P3PLUS", "pt": -3, "tag": "QLC DRAM리스"},
+   {"pat": "AS2280P4X|CN600|CN700|4000E|990EVO|P310|P410|SN770|AS2280Q4", "pt": -1, "tag": "TLC DRAM리스"},
+   {"pat": "T500|M480PRO|EXCERIA.*(히트싱크|HEATSINK)|990PRO|SN850X|P41|P31|KC3000|9100PRO", "pt": 0, "tag": "DRAM 있음"}
+  ],
+  "type_pts": {"DRAM": 0, "TLC_DRAMLESS": -1, "QLC_DRAMLESS": -3},
+  "unknown_pt": -2,
+  "best_pt": 0
+ },
+ "psu": {
+  "lists": [
+   {"pat": "ZILLION", "pt": -3, "tag": "슈퍼플라워 Zillion"},
+   {"pat": "세고텍|SEGOTEP", "pt": -3, "tag": "세고텍(댓글 경고 많음)"},
+   {"pat": "FOCUSGX|RM[0-9]{3,4}[EX]|RME|RMX|LEADEXVII|LEADEXIII|CLASSICII.*(골드|GOLD)", "pt": 0, "tag": "티어 A·B"},
+   {"pat": "MEGAMAX|DECAMAX|몬스타|맥스엘리트|스탠다드|STANDARD", "pt": -3, "tag": "스탠다드·평판 없는 브론즈"},
+   {"pat": "CLASSICII.*(브론즈|BRONZE)|PK[0-9]{3}|AK[0-9]{3}|MAGA[0-9]{3}BN|GIGAMAX", "pt": -1, "tag": "평판 있는 브론즈(C)"}
+  ],
+  "tier_pts": {"A": 0, "B": 0, "C": -1, "D": -3, "E": -5, "F": -5},
+  "unknown_pt": -5,
+  "best_pt": 0
+ },
+ "gpu": {
+  "bad_model_pat": "VENTUS|벤투스|SHADOW|섀도우|GAMINGPRO-?S|PHOENIX-?S|피닉스-?S|INNO3D.*(X3|TWINX2)",
+  "bad_model_pt": -2,
+  "gigabyte_pat": "GIGABYTE|기가바이트",
+  "gigabyte_as": 2
+ },
+ "as_default": 3,
+ "cooler_stock": {"pt": -2, "x3d9_pt": -3},
+ "spec": {"FULL": 3, "IMAGE": 1, "NONE": 0},
+ "prompt": {
+  "psu": "A·B(시소닉 Focus GX, 커세어 RMe/RMx, 마이크로닉스 Classic II 골드, Leadex VII·III 골드), C(평판 있는 브론즈: 마이크로닉스 Classic II 브론즈, 딥쿨 PK, 3RSYS AK, MSI MAG BN, 잘만 GigaMax), D(80PLUS 스탠다드·평판 없는 브론즈: 잘만 MegaMax·DecaMax, 몬스타, 맥스엘리트 브론즈, 슈퍼플라워 Zillion, 세고텍), E(아주 저가·무명), UNKNOWN(모델이 안 보이거나 이 목록으로 판단이 안 됨)",
+  "ssd": "DRAM(DRAM 캐시 있음: 삼성 990 PRO, SN850X, 크루셜 T500, 키오시아 EXCERIA 히트싱크, MSI M480 PRO, SK하이닉스 P41·P31, 킹스톤 KC3000), TLC_DRAMLESS(Apacer AS2280P4X, COLORFUL CN600/CN700 Pro, GIGABYTE 4000E, 990 EVO, 크루셜 P310·P410, SN770), QLC_DRAMLESS(크루셜 E100·P3 Plus, 키오시아 EXCERIA BASIC·PLUS G3), UNKNOWN(모델이 안 보이거나 확실하지 않음)",
+  "gpu": "BAD_MODEL(MSI 벤투스·섀도우, 팰릿 GAMINGPRO-S, 게인워드 PHOENIX-S, INNO3D 비OC X3·TWIN X2), GIGABYTE(기가바이트 그래픽카드), NONE"
+ }
+}
