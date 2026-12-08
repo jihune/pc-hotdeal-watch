@@ -1,8 +1,8 @@
-본문 읽기 시험 2026-12-08T14:36+09:00
-arca.live 못 읽음: HTTP 403
+본문 읽기 시험 2026-12-08T14:44+09:00
+arca.live 본문 3501자, 이미지 10/10장
 www.fmkorea.com 못 읽음: HTTP 430
 quasarzone.com 못 읽음: HTTP 403
 coolenjoy.net 못 읽음: HTTP 000
 www.ppomppu.co.kr 못 읽음: HTTP 403
-bbs.ruliweb.com 본문 1343자, 이미지 9/9장
-jirum-alarm.com 검색 HTTP 403 / 상품 화면 본문 없음
+bbs.ruliweb.com 못 읽음: HTTP 000
+jirum-alarm.com 검색 HTTP 200 / 상품 화면 본문 있음
