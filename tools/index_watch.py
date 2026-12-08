@@ -2,7 +2,7 @@
 #  자동화는 '감지와 후보 목록 쌓기'까지만 해요(Claude 자동 호출 없음, 검토는 사용자가 필요할 때 요청). 지수를 정하고 반영하는 건 Claude가 기존 방식대로(가이드·사용자 요구·벤치마크 여러 출처·과거 핫딜 비교) 검토해서 해요.
 #  - Tom's Hardware GPU 계층표(래스터 1440p Ultra)와 CPU 계층표(1080p 게임 점수)를 읽어 지난주 사본과 비교해요.
 #  - 후보: 표에 새로 올라온 GPU·CPU, 값이 바뀐 것, 우리 지수 표(verify.py C·G)에 없는데 딜에 나온 것(state/unknown_parts.json의 CPU·GPU).
-#  - 결과: state/index_watch.json(사본·후보), 요약 페이지 직접 확인 탭. 새 후보가 생기면 푸시 한 번.
+#  - 결과: state/index_watch.json(사본·후보), 요약 페이지 직접 확인 탭. 새 후보가 생기면 푸시 한 번, 메일은 check.py 저녁 회차 요약에 한 줄(mailed로 중복 방지).
 #  사용: python3 tools/index_watch.py <저장소>   (7일 안에 이미 돌았으면 아무것도 안 함, --force로 강제)
 import datetime as dt, json, os, re, subprocess, sys, urllib.parse
 from bs4 import BeautifulSoup

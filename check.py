@@ -794,9 +794,18 @@ if NOTIFY:
         note = push('[PC 핫딜] Gemini 1차 75점+', body, True) + mail('[PC 핫딜] Gemini 1차 75점+ 딜', body) + ' / ' + note
     if due_slot:
         newman = [m for m in manual if m.get('added', '') >= acc['since']]
+        # 성능 지수 갱신 후보(tools/index_watch.py, 주 1회): 메일이 가는 저녁 회차 요약에 지난 메일 뒤 새로 생긴 후보를 한 줄로(사용자 요청 2026-12-08)
+        iw_f = os.path.join(STD, 'index_watch.json'); iw = jload('index_watch.json', {}); iw_line = ''
+        if due_slot == '저녁' and iw.get('cand'):
+            iw_new = [c for c in iw['cand'] if c.get('first', '') > iw.get('mailed', '')]
+            if iw_new:
+                iw_line = (f"\n\n성능 지수 갱신 후보 새 {len(iw_new)}개(전체 {len(iw['cand'])}개, 자동 반영 안 함, 필요하면 Claude에게 검토 요청): "
+                           + ', '.join(f"{c['kind']} {c['name']}({c['why'][:30]})" for c in iw_new[:5]) + f" {PAGE_URL}#manual")
+                iw['mailed'] = NOW.isoformat(timespec='minutes'); json.dump(iw, open(iw_f, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         body = (f"{TODAY} {due_slot} 회차 요약 ({acc['since'][5:16].replace('T', ' ')} 이후 매시간 수집)\n새 글 {acc['new']}건. 제목 기준 상위:\n" + ('\n'.join('- ' + x for x in acc['rows'][:5]) or '- 없음') +
                 (f"\n\nClaude가 본문·이미지로 확인 중 {len(queue)}건(결과는 따로 알림)." if queue else '') +
                 (f"\nGemini 1차 검토로 끝낸 글 {len(gdone)}건(67점 미만·조건 미달), Gemini 재시도 대기 {len([x for x in pending if x.get('gtry')])}건, Claude 확인 대기 {len(cwait)}건." if gdone or cwait or any(x.get('gtry') for x in pending) else '') +
+                iw_line +
                 (f"\n\n직접 확인 필요(본문 막힘) 새 {len(newman)}건, 전체 {len(manual)}건: {LIST_URL}\n" + '\n'.join(f"- {m.get('why','')} | {float(m.get('price') or 0):.1f}만 | {str(m.get('title',''))[:50]} | {m['link']}" for m in newman[:10]) if newman else '') +
                 (lambda E: f"\n\n오류: {'; '.join(E)}" if E else '')(sorted(set(acc['errs'])) + [f"{u} 수집 {acc.get('runs', 0)}번 중 {n}번 실패" for u, n in acc.get('fail', {}).items() if n * 2 > acc.get('runs', 0)]) + (f"\n빈틈 경고: {'; '.join(sorted(set(acc['gaps'])))}" if acc['gaps'] else '') + ''.join(f"\n경고: {w}" for w in acc.get('warns', [])) +
                 "\n\n출처: 핫구사 조립PC·키워드 검색, 지름알림 검색, 뽐뿌·루리웹 RSS. 점수는 score_v5.py(v6) 기준 제목 대략 점수(부품 미확인 -8).")
