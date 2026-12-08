@@ -1,6 +1,6 @@
 # 수집 보강 시험: 네이버 검색 · Jina Reader · Parallel · Exa
 
-일회성 수동 실행(Actions → source-test → Run workflow). 같은 기록에 실행할 때마다 쌓임. 마지막 갱신 2026-12-08 15:09 KST.
+일회성 수동 실행(Actions → source-test → Run workflow). 같은 기록에 실행할 때마다 쌓임. 마지막 갱신 2026-12-08 15:22 KST.
 
 ## 네이버 API HUB (웹문서·카페·블로그)
 
@@ -78,3 +78,15 @@
   - 수집에 없던 글: quasarzone.com/2169825
   - 수집에 없던 글: quasarzone.com/51035033
   - 수집에 없던 글: quasarzone.com/bbs/qb_saleinfo?page=186
+
+## 공개 핫딜 모음 피드 (핫딜시트 RSS · 텔레그램 @hotdeal_kr)
+
+- 12-08 15:22 핫딜시트 RSS: 50건, 1.3시간치, 출처 {'eomisae': 12, 'ppomppu': 18, 'arcalive': 16, 'quasarzone': 4}, PC 글 3건(완본체로 보임 0), PC 글 중 우리 수집에 없던 것 3건
+  - arca.live/191564774
+  - arca.live/191564459
+  - quasarzone.com/2007213
+- 12-08 15:22 텔레그램 @hotdeal_kr: 20건, 12.68시간치, 출처 {'루리웹': 9, '퀘존': 11}, PC 글 4건, PC 글 중 우리 수집에 없던 것 4건
+  - quasarzone.com/2007138
+  - quasarzone.com/2007147
+  - quasarzone.com/2007180
+  - quasarzone.com/2007213

@@ -5151,8 +5151,8 @@
    }
   ]
  },
- "rot": 4,
- "last": "2026-12-08T15:09:27+09:00",
+ "rot": 5,
+ "last": "2026-12-08T15:22:50+09:00",
  "mcp": {
   "Parallel": {
    "runs": 3,
@@ -5285,5 +5285,47 @@
    ],
    "tools": "agent_run, agent_run_status, web_fetch_exa, web_search_exa"
   }
- }
+ },
+ "feeds": [
+  {
+   "at": "2026-12-08T15:22+09:00",
+   "name": "핫딜시트 RSS",
+   "http": 200,
+   "ok": true,
+   "items": 50,
+   "span_h": 1.3,
+   "by_src": {
+    "eomisae": 12,
+    "ppomppu": 18,
+    "arcalive": 16,
+    "quasarzone": 4
+   },
+   "pc": 3,
+   "full": 0,
+   "pc_new": [
+    "arca.live/191564774",
+    "arca.live/191564459",
+    "quasarzone.com/2007213"
+   ]
+  },
+  {
+   "at": "2026-12-08T15:22+09:00",
+   "name": "텔레그램 @hotdeal_kr",
+   "http": 200,
+   "ok": true,
+   "items": 20,
+   "span_h": 12.68,
+   "by_src": {
+    "루리웹": 9,
+    "퀘존": 11
+   },
+   "pc": 4,
+   "pc_new": [
+    "quasarzone.com/2007138",
+    "quasarzone.com/2007147",
+    "quasarzone.com/2007180",
+    "quasarzone.com/2007213"
+   ]
+  }
+ ]
 }
