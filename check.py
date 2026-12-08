@@ -382,6 +382,12 @@ process = (pending if due_slot else urgent) if NOTIFY and not DRY and not SEED e
 SEL = [('arca.live', 'utf-8', '.article-content'), ('fmkorea.com', 'utf-8', '.rd_body'), ('quasarzone.com', 'utf-8', '.view-content'),
        ('ppomppu.co.kr', 'euc-kr', '.board-contents'), ('ruliweb.com', 'utf-8', '.view_content'), ('coolenjoy.net', 'utf-8', '#bo_v_con')]
 BLOCKED, PER_SITE = set(), {}
+MCP_N = [0, time.time()]
+try:   # 막힌 본문 대신 읽기 도구(tools/mcp_read.py). 프로젝트 파일에선 github/tools/ 아래에 있음
+    sys.path.insert(0, os.path.join(REPO, 'tools') if REPO else os.path.join(HERE, 'github', 'tools'))
+    from mcp_read import read as MCP_READ
+except Exception:
+    MCP_READ = None
 def collect(q):
     from bs4 import BeautifulSoup
     no = postno(q['link']) or str(abs(hash(q['link'])))[:10]; d = os.path.join(OUT, 'review', no); os.makedirs(d, exist_ok=True)
@@ -420,6 +426,17 @@ def collect(q):
             sub = collect(dict(q, link=alt, _alt=True))
             if sub.get('body'):
                 sub.update(link=q['link'], alt_link=alt, fetch=f"같은 딜의 다른 글({alt})에서 읽음: " + sub['fetch']); return sub
+        # ③ 2026-12-08 사용자 승인: Parallel Search(web_fetch) → 안 되면 Exa(web_fetch_exa)로 원 글 글자를 대신 읽어요(회차당 4글·8분까지, 이미지 없음).
+        if MCP_READ and MCP_N[0] < 4 and time.time() - MCP_N[1] < 480:
+            MCP_N[0] += 1
+            try:
+                svc, txt = MCP_READ(q['link'])
+                info['body'] = (f'[{svc} 대신 읽기: 러너에서 원 글이 막혀 {svc} 서버가 읽은 글자예요. 사양 이미지는 없어서 부품은 글자로 확인되는 만큼만 봐요.]\n' + txt[:8000])
+                info['fetch'] = f"원 글 {info['fetch']} → {svc}로 대신 읽음(본문 {len(txt)}자, 이미지 없음)"; info['via'] = svc
+                open(os.path.join(d, 'body.txt'), 'w', encoding='utf-8').write(f"{q['title']}\n{q['link']}\n가격 {q['price']}만, 사유: {q['why']}\n\n{info['body']}")
+                return info
+            except Exception as e:
+                info['fetch'] += f" / Parallel·Exa도 못 읽음: {str(e)[:80]}"
         if q.get('jid') and 'jirum-alarm.com' not in BLOCKED:
             try:
                 ji, gd = jirum_detail(q['jid'])
