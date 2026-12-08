@@ -6,7 +6,7 @@
   "found": {}
  },
  "jina": {
-  "runs": 1,
+  "runs": 2,
   "results": [
    {
     "at": "2026-12-08T14:25+09:00",
@@ -52,9 +52,99 @@
     "links": 0,
     "chars": 972,
     "note": "Target URL returned error"
+   },
+   {
+    "at": "2026-12-08T14:32+09:00",
+    "site": "펨코",
+    "kind": "목록",
+    "url": "https://www.fmkorea.com/search.php?mid=hotdeal&search_target=title&search_keyword=%EC%99%84%EB%B3%B8%EC%B2%B4",
+    "http": 200,
+    "ok": false,
+    "links": 0,
+    "chars": 480,
+    "note": "CAPTCHA"
+   },
+   {
+    "at": "2026-12-08T14:32+09:00",
+    "site": "퀘존",
+    "kind": "목록",
+    "url": "https://quasarzone.com/bbs/qb_saleinfo",
+    "http": 200,
+    "ok": false,
+    "links": 0,
+    "chars": 973,
+    "note": "Target URL returned error"
+   },
+   {
+    "at": "2026-12-08T14:32+09:00",
+    "site": "쿨엔",
+    "kind": "목록",
+    "url": "https://coolenjoy.net/bbs/jirum?sfl=wr_subject&stx=%EC%99%84%EB%B3%B8%EC%B2%B4",
+    "http": 422,
+    "ok": false,
+    "links": 0,
+    "chars": 769,
+    "note": "{\"data\":null,\"cause\":{\"log\":[\"  - navigating to \\\"https://coolenjoy.net/bbs/jirum?sfl=wr_subject&stx=%EC%99%84%EB%B3%B8%"
    }
   ]
  },
- "rot": 1,
- "last": "2026-12-08T14:25:32+09:00"
+ "rot": 2,
+ "last": "2026-12-08T14:32:07+09:00",
+ "mcp": {
+  "Parallel": {
+   "runs": 1,
+   "search": [
+    {
+     "at": "2026-12-08T14:32+09:00",
+     "q": "완본체 핫딜 펨코",
+     "ok": true,
+     "links": 10,
+     "new": [
+      "arca.live/187817881",
+      "arca.live/188549283",
+      "fmkorea.com/10538398358",
+      "fmkorea.com/10550212057"
+     ],
+     "note": ""
+    }
+   ],
+   "fetch": [
+    {
+     "at": "2026-12-08T14:32+09:00",
+     "url": "https://coolenjoy.net/bbs/jirum/3596901",
+     "site": "쿨엔",
+     "ok": true,
+     "chars": 26228,
+     "parts": true,
+     "note": "{   \"extract_id\": \"extract_52216f59a6dbe25ca88aecea37cbc629\",   \"results\": [     {       \"url\": \"https://coolenjoy.net/b"
+    }
+   ],
+   "tools": "send_feedback, web_fetch, web_search"
+  },
+  "Exa": {
+   "runs": 1,
+   "search": [
+    {
+     "at": "2026-12-08T14:32+09:00",
+     "q": "완본체 핫딜 펨코",
+     "ok": true,
+     "links": 1,
+     "new": [],
+     "note": ""
+    }
+   ],
+   "fetch": [
+    {
+     "at": "2026-12-08T14:32+09:00",
+     "url": "https://coolenjoy.net/bbs/jirum/3596901",
+     "site": "쿨엔",
+     "ok": false,
+     "chars": 87,
+     "parts": false,
+     "note": "Error fetching URL(s): https://coolenjoy.net/bbs/jirum/3596901: CRAWL_LIVECRAWL_TIMEOUT"
+    }
+   ],
+   "tools": "web_fetch_exa, web_search_exa"
+  }
+ }
 }
