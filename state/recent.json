@@ -256,5 +256,39 @@
   "gpu": "5060TI16",
   "ram": "D4",
   "pi": 61.7
+ },
+ {
+  "at": "2026-12-08T20:36",
+  "got": "2026-12-08T21:23+09:00",
+  "src": "핫딜시트 퀘존",
+  "title": "[지마켓] 7800x3d + 5060ti + d5 32gb + 1tb",
+  "price": 183.879,
+  "score": 66.0,
+  "base": "12개월 최저 229.2만 대비 -19.8% (VRAM 제목에 없음: 16GB면 66.0점, 8GB면 51.5점)",
+  "cfg": "7800X3D+5060TI16",
+  "kind": "row",
+  "why": "",
+  "link": "https://quasarzone.com/bbs/qb_saleinfo/views/2007285",
+  "cpu": "7800X3D",
+  "gpu": "5060TI16",
+  "ram": "D5",
+  "pi": 71.5
+ },
+ {
+  "at": "2026-12-08T21:08",
+  "got": "2026-12-08T21:23+09:00",
+  "src": "핫딜시트 퀘존",
+  "title": "[지마켓] 9800X3D 9070XT  완본체",
+  "price": 287.927,
+  "score": 41.3,
+  "base": "12개월 최저 218.5만 대비 +31.8%",
+  "cfg": "9800X3D+9070XT",
+  "kind": "row",
+  "why": "",
+  "link": "https://quasarzone.com/bbs/qb_saleinfo/views/2007291",
+  "cpu": "9800X3D",
+  "gpu": "9070XT",
+  "ram": "D5",
+  "pi": 102.5
  }
 ]
