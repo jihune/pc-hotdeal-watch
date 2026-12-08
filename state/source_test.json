@@ -1,0 +1,60 @@
+{
+ "naver": {
+  "runs": 0,
+  "calls": 0,
+  "errors": [],
+  "found": {}
+ },
+ "jina": {
+  "runs": 1,
+  "results": [
+   {
+    "at": "2026-12-08T14:25+09:00",
+    "site": "아카",
+    "kind": "목록",
+    "url": "https://arca.live/b/hotdeal?category=pc",
+    "http": 200,
+    "ok": true,
+    "links": 32,
+    "chars": 23678,
+    "note": "Title: 핫딜 채널  URL Source: https://arca.live/b/hotdeal?category=pc  Markdown Content: [](https://arca.live/ \"Arcalive\") *"
+   },
+   {
+    "at": "2026-12-08T14:25+09:00",
+    "site": "아카",
+    "kind": "본문",
+    "url": "https://arca.live/b/hotdeal/191174704",
+    "http": 401,
+    "ok": false,
+    "chars": 341,
+    "images": 0,
+    "alt": 0,
+    "note": "{\"data\":null,\"code\":401,\"name\":\"AuthenticationRequiredError\",\"status\":40103,\"message\":\"Authentication is required to use"
+   },
+   {
+    "at": "2026-12-08T14:25+09:00",
+    "site": "펨코",
+    "kind": "목록",
+    "url": "https://www.fmkorea.com/search.php?mid=hotdeal&search_target=title&search_keyword=%EC%99%84%EB%B3%B8%EC%B2%B4",
+    "http": 200,
+    "ok": false,
+    "links": 0,
+    "chars": 479,
+    "note": "CAPTCHA"
+   },
+   {
+    "at": "2026-12-08T14:25+09:00",
+    "site": "퀘존",
+    "kind": "목록",
+    "url": "https://quasarzone.com/bbs/qb_saleinfo",
+    "http": 200,
+    "ok": false,
+    "links": 0,
+    "chars": 972,
+    "note": "Target URL returned error"
+   }
+  ]
+ },
+ "rot": 1,
+ "last": "2026-12-08T14:25:32+09:00"
+}
