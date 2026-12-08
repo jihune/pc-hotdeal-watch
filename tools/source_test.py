@@ -6,6 +6,7 @@
 # 차단 주의 규칙 유지: 사이트당 회차 목록 1·본문 1, 요청 사이 6~12초, 차단 응답이면 그 회차엔 그 사이트 중단.
 # - Parallel Search·Exa(검색 MCP, 키 없는 무료 등급): 검색으로 커뮤니티 글이 잡히는지, 막힌 본문을 읽는지(2026-12-08 사용자 추가).
 # 결과: state/source_test.json(기록), state/시험-네이버-Jina.md(요약).
+# - 공개 핫딜 모음 피드(2026-12-08 추가, --only=feeds): 핫딜시트 RSS(hotdealsheet.com)·텔레그램 @hotdeal_kr 공개 미리보기가 러너에서 열리는지, PC 글이 얼마나 잡히는지.
 import os, sys, re, json, time, random, urllib.request, urllib.parse, urllib.error, datetime as dt
 
 REPO = os.environ.get('PCDEAL_REPO') or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -211,6 +212,69 @@ def mcp_run():
     return ' / '.join(out)
 
 
+# ---------- 4. 공개 핫딜 모음 피드(2026-12-08 추가): 핫딜시트 RSS·텔레그램 공개 채널 미리보기 ----------
+# 핫딜시트(hotdealsheet.com): 아카·퀘존·뽐뿌·루리웹·클리앙·다모앙·어미새를 몇 분마다 모아 RSS(최근 50건)·API로 공개(인증 없음, llms.txt 안내).
+# 텔레그램 @hotdeal_kr: 루리웹·뽐뿌·클리앙·쿨엔·퀘존·아카·조드를 약 1분마다 옮기는 공개 채널. t.me/s/ 는 누구나 보는 웹 미리보기.
+# 러너에서 열리는지, 몇 시간치가 담기는지, PC 글이 우리 수집(seen.json)에 없던 것이 있는지만 봄. 한 번씩만 요청.
+HDS_SRC = {'arcalive': 'arca.live', 'quasarzone': 'quasarzone.com', 'ppomppu': 'ppomppu.co.kr', 'ruliweb': 'bbs.ruliweb.com',
+           'clien': 'clien.net', 'damoang': 'damoang.net', 'eomisae': 'eomisae.co.kr'}
+PCW = re.compile(r'(완본|본체|조립\s*PC|게이밍\s*PC|데스크탑|데스크톱)', re.I)
+
+
+def feeds_run():
+    seen = set(json.load(open(os.path.join(ST, 'seen.json')))) if os.path.exists(os.path.join(ST, 'seen.json')) else set()
+    R = S.setdefault('feeds', [])
+    out = []
+    # 1) 핫딜시트 RSS
+    code, body = http('https://hotdealsheet.com/rss.xml', {'User-Agent': UA}, timeout=40)
+    r = dict(at=NOW.isoformat(timespec='minutes'), name='핫딜시트 RSS', http=code, ok=code == 200 and '<item>' in body)
+    if r['ok']:
+        items = re.findall(r'<item>(.*?)</item>', body, re.S)
+        g = lambda t, x: (re.search(rf'<{t}>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</{t}>', x, re.S) or [None, ''])[1].strip()
+        rows = []
+        for it in items:
+            link, title, pub, cat = g('link', it), g('title', it), g('pubDate', it), g('category', it)
+            m = re.search(r'-([a-z]+)-(\d{5,})/?$', link); src, no = (m.group(1), m.group(2)) if m else ('?', '')
+            key = f'{HDS_SRC.get(src, src)}/{no}'
+            pc = bool(cat == '컴퓨터' or PCW.search(title) or PART.search(title))
+            rows.append(dict(src=src, key=key, pc=pc, full=bool(PCW.search(title) and PART.search(title)), new=key not in seen, pub=pub))
+        from collections import Counter
+        ts = [dt.datetime.strptime(x['pub'][:25].strip(), '%a, %d %b %Y %H:%M:%S') for x in rows if x['pub']]
+        span = (max(ts) - min(ts)).total_seconds() / 3600 if len(ts) > 1 else 0
+        r.update(items=len(rows), span_h=round(span, 2), by_src=dict(Counter(x['src'] for x in rows)),
+                 pc=sum(x['pc'] for x in rows), full=sum(x['full'] for x in rows),
+                 pc_new=[x['key'] for x in rows if x['pc'] and x['new']][:15])
+        out.append(f'핫딜시트 RSS: {len(rows)}건, {span:.1f}시간치, PC {r["pc"]}건(완본체로 보임 {r["full"]})')
+    else:
+        r['note'] = body[:150]; out.append(f'핫딜시트 RSS: HTTP {code}')
+    R.append(r)
+    time.sleep(random.uniform(6, 12))
+    # 2) 텔레그램 공개 채널 미리보기
+    code, body = http('https://t.me/s/hotdeal_kr', {'User-Agent': UA}, timeout=40)
+    r = dict(at=NOW.isoformat(timespec='minutes'), name='텔레그램 @hotdeal_kr', http=code, ok=code == 200 and 'tgme_widget_message' in body)
+    if r['ok']:
+        msgs = body.split('tgme_widget_message_wrap')[1:]
+        from collections import Counter
+        rows = []
+        for mm in msgs:
+            links = re.findall(r'href="(https?://[^"]+)"', mm)
+            orig = next((u for u in links if any(d in u for d in ('arca.live', 'quasarzone', 'coolenjoy', 'zod.kr', 'ppomppu', 'ruliweb', 'clien'))), '')
+            tm = re.search(r'<time datetime="([^"]+)"', mm)
+            txt = re.sub(r'<[^>]+>', ' ', mm)
+            rows.append(dict(key=norm(orig) if orig else '', site=site(orig) if orig else '?', t=tm.group(1) if tm else '',
+                             pc=bool(PCW.search(txt) or 'PC/하드웨어' in txt), new=bool(orig) and norm(orig) not in seen))
+        ts = [dt.datetime.fromisoformat(x['t']) for x in rows if x['t']]
+        span = (max(ts) - min(ts)).total_seconds() / 3600 if len(ts) > 1 else 0
+        r.update(items=len(rows), span_h=round(span, 2), by_src=dict(Counter(x['site'] for x in rows)),
+                 pc=sum(x['pc'] for x in rows), pc_new=[x['key'] for x in rows if x['pc'] and x['new']][:15])
+        out.append(f'텔레그램: {len(rows)}건, {span:.1f}시간치, PC {r["pc"]}건')
+    else:
+        r['note'] = body[:150]; out.append(f'텔레그램: HTTP {code}')
+    R.append(r)
+    S['feeds'] = R[-20:]
+    return ' / '.join(out)
+
+
 def report():
     N, J = S['naver'], S['jina']
     L = [f'# 수집 보강 시험: 네이버 검색 · Jina Reader · Parallel · Exa', '',
@@ -251,6 +315,12 @@ def report():
         for x in fe[-3:]: L.append(f'  - {x["at"][5:16].replace("T", " ")} {x["site"]} {"성공" if x["ok"] else "실패"} {x["chars"]}자 {str(x["note"])[:60]}')
         for x in se[-3:]:
             for u in x.get('new', [])[:5]: L.append(f'  - 수집에 없던 글: {u}')
+    L += ['', '## 공개 핫딜 모음 피드 (핫딜시트 RSS · 텔레그램 @hotdeal_kr)', '']
+    for x in S.get('feeds', [])[-6:]:
+        if not x['ok']: L.append(f'- {x["at"][5:16].replace("T", " ")} {x["name"]}: 실패 HTTP {x["http"]} {str(x.get("note", ""))[:80]}'); continue
+        L.append(f'- {x["at"][5:16].replace("T", " ")} {x["name"]}: {x["items"]}건, {x["span_h"]}시간치, 출처 {x["by_src"]}, PC 글 {x["pc"]}건'
+                 + (f'(완본체로 보임 {x["full"]})' if 'full' in x else '') + f', PC 글 중 우리 수집에 없던 것 {len(x["pc_new"])}건')
+        for u in x['pc_new'][:8]: L.append(f'  - {u}')
     open(MD, 'w', encoding='utf-8').write('\n'.join(L) + '\n')
 
 
@@ -262,7 +332,9 @@ if __name__ == '__main__':
         if 1 <= NOW.hour < 9: print('새벽 쉼'); raise SystemExit
         if last and S.get('mcp') and (NOW - dt.datetime.fromisoformat(last)).total_seconds() < EVERY_H * 3600 - 600: print('3시간 안 됨, 건너뜀'); raise SystemExit   # 검색 MCP를 처음 붙인 뒤 첫 실행은 바로
     out = []
-    for f in (naver, jina_run, mcp_run):
+    only = next((a.split('=', 1)[1] for a in sys.argv if a.startswith('--only=')), 'all')
+    FN = {'naver': naver, 'jina': jina_run, 'mcp': mcp_run, 'feeds': feeds_run}
+    for f in ([FN[k] for k in only.split(',') if k in FN] if only != 'all' else (naver, jina_run, mcp_run, feeds_run)):
         try: out.append(f())
         except Exception as e: out.append(f'{f.__name__} 오류: {e}')
     S['last'] = NOW.isoformat(timespec='seconds'); S['rot'] += 1
