@@ -4,6 +4,7 @@
 # - Jina Reader: 러너에서 막힌 사이트(아카·펨코·퀘존·쿨엔·핫구사·지름알림)의 목록·본문을 Jina 서버로 읽을 수 있는지 봐요(사용자 허용).
 #   키 없이도 되고(분당 20회), Secrets에 JINA_API_KEY가 있으면 씀. 사양 이미지 설명(X-With-Generated-Alt)이 붙는지도 봐요.
 # 차단 주의 규칙 유지: 3시간에 한 번, 사이트당 회차 목록 1·본문 1, 요청 사이 6~12초, 차단 응답이면 그 회차엔 그 사이트 중단.
+# - Parallel Search·Exa(검색 MCP, 키 없는 무료 등급): 검색으로 커뮤니티 글이 잡히는지, 막힌 본문을 읽는지(2026-12-08 사용자 추가).
 # 결과: state/source_test.json(기록), state/시험-네이버-Jina.md(요약). 시험 기간이 지나면 아무것도 안 해요.
 import os, sys, re, json, time, random, urllib.request, urllib.parse, urllib.error, datetime as dt
 
@@ -131,9 +132,88 @@ def jina_run():
     return 'Jina: ' + ', '.join(msgs)
 
 
+# ---------- 3. 검색 MCP(Parallel Search·Exa, 키 없는 무료 등급, 2026-12-08 사용자 추가) ----------
+# 둘 다 MCP(HTTP) 서버라 initialize → tools/list → tools/call 순서로 불러요. 키가 있으면(PARALLEL_API_KEY·EXA_API_KEY) 헤더로 붙임.
+# 회차당 검색 1번 + 막힌 본문 읽기 1번만(무료 등급은 '가벼운 개인 사용' 기준).
+MCPS = {'Parallel': dict(url='https://search.parallel.ai/mcp', key='PARALLEL_API_KEY', hk='Authorization', hv='Bearer {}', search='web_search', fetch='web_fetch'),
+        'Exa': dict(url='https://mcp.exa.ai/mcp', key='EXA_API_KEY', hk='x-api-key', hv='{}', search='web_search_exa', fetch='web_fetch_exa')}
+
+
+def mcp_post(url, msg, hd, sid=None):
+    h = dict(hd, **{'Content-Type': 'application/json', 'Accept': 'application/json, text/event-stream', 'MCP-Protocol-Version': '2025-06-18'})
+    if sid: h['Mcp-Session-Id'] = sid
+    req = urllib.request.Request(url, data=json.dumps(msg).encode(), headers=h, method='POST')
+    try:
+        with urllib.request.urlopen(req, timeout=90) as r:
+            sid = r.headers.get('Mcp-Session-Id') or sid; raw = r.read().decode('utf-8', 'replace'); code = r.status
+    except urllib.error.HTTPError as e:
+        return e.code, {'error': e.read().decode('utf-8', 'replace')[:300]}, sid
+    if 'id' not in msg: return code, {}, sid
+    if raw.lstrip().startswith('{'): return code, json.loads(raw), sid
+    for line in raw.splitlines():   # SSE 응답
+        if line.startswith('data:'):
+            try:
+                d = json.loads(line[5:].strip())
+                if d.get('id') == msg['id']: return code, d, sid
+            except Exception: pass
+    return code, {'error': raw[:300]}, sid
+
+
+def fill(schema, text, q=None, url=None):   # 도구 입력 이름이 서버마다 달라서 스키마를 보고 채움
+    props = (schema or {}).get('properties', {}); a = {}
+    for k, v in props.items():
+        t = v.get('type')
+        if k in ('objective', 'query', 'prompt') and q is not None: a[k] = q if k == 'query' else text
+        elif k in ('search_queries', 'queries') and q is not None: a[k] = [q]
+        elif k in ('urls',) and url: a[k] = [url]
+        elif k in ('url',) and url: a[k] = url
+        elif k in ('numResults', 'num_results', 'max_results') : a[k] = 10
+    return a
+
+
+def mcp_run():
+    bt = body_targets(); r = S['rot']; out = []
+    blist = [u for s_, u in sorted(bt.items())]
+    for name, c in MCPS.items():
+        M = S.setdefault('mcp', {}).setdefault(name, {'runs': 0, 'search': [], 'fetch': [], 'tools': ''})
+        hd = {'User-Agent': UA}; k = os.environ.get(c['key'], '').strip()
+        if k: hd[c['hk']] = c['hv'].format(k)
+        try:
+            code, d, sid = mcp_post(c['url'], {'jsonrpc': '2.0', 'id': 1, 'method': 'initialize', 'params': {'protocolVersion': '2025-06-18', 'capabilities': {}, 'clientInfo': {'name': 'pc-hotdeal-watch', 'version': '1'}}}, hd)
+            if code != 200 or 'result' not in d:
+                out.append(f'{name}: 연결 실패 HTTP {code} {str(d.get("error", ""))[:80]}'); M['search'].append(dict(at=NOW.isoformat(timespec='minutes'), ok=False, note=f'연결 HTTP {code}')); continue
+            mcp_post(c['url'], {'jsonrpc': '2.0', 'method': 'notifications/initialized'}, hd, sid)
+            _, d, sid = mcp_post(c['url'], {'jsonrpc': '2.0', 'id': 2, 'method': 'tools/list'}, hd, sid)
+            tools = {t['name']: t.get('inputSchema') for t in d.get('result', {}).get('tools', [])}
+            M['tools'] = ', '.join(sorted(tools))
+            q = ['완본체 핫딜 아카라이브', '완본체 핫딜 펨코', '완본체 퀘이사존 핫딜', '7800X3D 9070 완본체 핫딜'][r % 4]
+            if c['search'] in tools:
+                code, d, sid = mcp_post(c['url'], {'jsonrpc': '2.0', 'id': 3, 'method': 'tools/call', 'params': {'name': c['search'], 'arguments': fill(tools[c['search']], '한국 커뮤니티 핫딜 게시판의 최근 게이밍 완본체 PC 특가 글 찾기', q=q)}}, hd, sid)
+                txt = json.dumps(d.get('result', d), ensure_ascii=False)
+                links = sorted({norm(u) for u in re.findall(r'https?://[^\s"\\)\]]+', txt) if site(u) in ('아카', '펨코', '퀘존', '쿨엔', '뽐뿌', '루리웹', '조드')})
+                seen = set(json.load(open(os.path.join(ST, 'seen.json')))) if os.path.exists(os.path.join(ST, 'seen.json')) else set()
+                newl = [x for x in links if x not in seen]
+                M['search'].append(dict(at=NOW.isoformat(timespec='minutes'), q=q, ok=code == 200 and 'result' in d, links=len(links), new=newl[:20],
+                                        note='' if 'result' in d else str(d.get('error', ''))[:120]))
+                out.append(f'{name} 검색: 커뮤니티 글 {len(links)}개(수집에 없던 것 {len(newl)}개)')
+                time.sleep(random.uniform(3, 6))
+            if c['fetch'] in tools and blist:
+                u = blist[r % len(blist)]
+                code, d, sid = mcp_post(c['url'], {'jsonrpc': '2.0', 'id': 4, 'method': 'tools/call', 'params': {'name': c['fetch'], 'arguments': fill(tools[c['fetch']], '게이밍 PC 사양(CPU·그래픽카드·메모리·SSD·파워·메인보드)과 가격', url=u)}}, hd, sid)
+                res = d.get('result', {}); txt = '\n'.join(x.get('text', '') for x in res.get('content', []) if isinstance(x, dict))
+                blk = BLOCKW.search(txt[:5000]); ok = code == 200 and not res.get('isError') and len(txt) > 600 and not blk
+                M['fetch'].append(dict(at=NOW.isoformat(timespec='minutes'), url=u, site=site(u), ok=ok, chars=len(txt), parts=bool(PART.search(txt)),
+                                       note=(blk.group(0) if blk else '') or txt[:120].replace('\n', ' ') or str(d.get('error', ''))[:120]))
+                out.append(f'{name} 본문({site(u)}): {"성공" if ok else "실패"}({len(txt)}자)')
+        except Exception as e:
+            out.append(f'{name} 오류: {e}'); M['search'].append(dict(at=NOW.isoformat(timespec='minutes'), ok=False, note=str(e)[:120]))
+        M['runs'] += 1; M['search'] = M['search'][-60:]; M['fetch'] = M['fetch'][-60:]
+    return ' / '.join(out)
+
+
 def report():
     N, J = S['naver'], S['jina']
-    L = [f'# 수집 보강 1주 시험: 네이버 검색 · Jina Reader', '',
+    L = [f'# 수집 보강 1주 시험: 네이버 검색 · Jina Reader · Parallel · Exa', '',
          f'기간 2026-12-08 ~ {END:%Y-%m-%d}, 3시간마다(새벽 1~8시 쉼). 마지막 갱신 {NOW:%Y-%m-%d %H:%M} KST.', '',
          '## 네이버 API HUB (웹문서·카페·블로그)', '']
     if not N['runs']:
@@ -161,6 +241,16 @@ def report():
             last = (bs or ls)[-1] if (bs or ls) else None
             L.append(f'| {name} | {sum(x["ok"] for x in ls)}/{len(ls)} | {sum(x["ok"] for x in bs)}/{len(bs)} | {sum(1 for x in bs if x.get("alt"))} | '
                      + (f'{last["at"][5:16].replace("T", " ")} {last["kind"]} HTTP {last["http"]} {str(last["note"])[:60].replace("|", "/")}' if last else '-') + ' |')
+    L += ['', '## 검색 MCP (Parallel Search · Exa, 키 없는 무료 등급)', '']
+    for name in MCPS:
+        M = S.get('mcp', {}).get(name)
+        if not M: L.append(f'- {name}: 아직 실행 안 됨'); continue
+        se, fe = M['search'], M['fetch']
+        L.append(f'- {name}: 실행 {M["runs"]}회, 검색 성공 {sum(x["ok"] for x in se)}/{len(se)}, 검색에서 찾은 커뮤니티 글 {sum(x.get("links", 0) for x in se)}개(수집에 없던 것 {sum(len(x.get("new", [])) for x in se)}개), '
+                 f'본문 읽기 성공 {sum(x["ok"] for x in fe)}/{len(fe)}(부품명 보임 {sum(x.get("parts", False) for x in fe)}). 도구: {M["tools"] or "-"}')
+        for x in fe[-3:]: L.append(f'  - {x["at"][5:16].replace("T", " ")} {x["site"]} {"성공" if x["ok"] else "실패"} {x["chars"]}자 {str(x["note"])[:60]}')
+        for x in se[-3:]:
+            for u in x.get('new', [])[:5]: L.append(f'  - 수집에 없던 글: {u}')
     open(MD, 'w', encoding='utf-8').write('\n'.join(L) + '\n')
 
 
@@ -172,7 +262,7 @@ if __name__ == '__main__':
         if 1 <= NOW.hour < 9: print('새벽 쉼'); raise SystemExit
         if last and (NOW - dt.datetime.fromisoformat(last)).total_seconds() < EVERY_H * 3600 - 600: print('3시간 안 됨, 건너뜀'); raise SystemExit
     out = []
-    for f in (naver, jina_run):
+    for f in (naver, jina_run, mcp_run):
         try: out.append(f())
         except Exception as e: out.append(f'{f.__name__} 오류: {e}')
     S['last'] = NOW.isoformat(timespec='seconds'); S['rot'] += 1

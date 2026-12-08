@@ -53,15 +53,17 @@ jobs:
           FLAG=--notify; [ "${{ github.event_name }}" = push ] && FLAG=
           python3 check.py $FLAG | tee out.txt
           echo "status=$(grep -m1 '^STATUS' out.txt | awk '{print $2}')" >> "$GITHUB_OUTPUT"
-      - name: 수집 보강 1주 시험(네이버 검색·Jina Reader, 2026-12-15까지 3시간마다)
+      - name: 수집 보강 1주 시험(네이버 검색·Jina Reader·Parallel·Exa, 2026-12-15까지 3시간마다)
         if: steps.chk.outputs.status != 'SKIP'
         continue-on-error: true
-        timeout-minutes: 8
+        timeout-minutes: 12
         env:
           PCDEAL_REPO: ${{ github.workspace }}
           NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
           NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
           JINA_API_KEY: ${{ secrets.JINA_API_KEY }}
+          PARALLEL_API_KEY: ${{ secrets.PARALLEL_API_KEY }}
+          EXA_API_KEY: ${{ secrets.EXA_API_KEY }}
         run: python3 tools/source_test.py
       - name: 본문 읽기 시험 (설정을 바꿔 올렸을 때만)
         if: github.event_name == 'push'
