@@ -1,0 +1,25 @@
+# 일회성 시험(이 브랜치 push만, 병합 전 삭제)
+name: ocr-selftest
+on:
+  push:
+    branches: [claude/project-thread-wggb1b]
+    paths: ['ocr_test/run2.sh']
+permissions:
+  contents: read
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - run: pip install --quiet beautifulsoup4==4.12.3
+      - name: 시험
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: bash ocr_test/run2.sh
+      - name: 결과 보이기
+        if: always()
+        run: |
+          python3 -c "
+          t=open('/tmp/res2.txt',encoding='utf-8').read()
+          for i in range(0, min(len(t), 16000), 3800): print('::notice title=part%d::'%i + t[i:i+3800].replace('%','%25').replace('\r','').replace('\n','%0A'))"
