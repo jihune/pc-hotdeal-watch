@@ -260,7 +260,7 @@ if __name__ == '__main__':
     if not force:
         if NOW > END: print('시험 기간 끝'); raise SystemExit
         if 1 <= NOW.hour < 9: print('새벽 쉼'); raise SystemExit
-        if last and (NOW - dt.datetime.fromisoformat(last)).total_seconds() < EVERY_H * 3600 - 600: print('3시간 안 됨, 건너뜀'); raise SystemExit
+        if last and S.get('mcp') and (NOW - dt.datetime.fromisoformat(last)).total_seconds() < EVERY_H * 3600 - 600: print('3시간 안 됨, 건너뜀'); raise SystemExit   # 검색 MCP를 처음 붙인 뒤 첫 실행은 바로
     out = []
     for f in (naver, jina_run, mcp_run):
         try: out.append(f())
