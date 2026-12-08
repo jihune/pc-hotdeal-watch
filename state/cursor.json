@@ -1,9 +1,9 @@
 {
  "https://bbs.ruliweb.com/market/board/1020/rss": {
   "newest": "2026-12-08T18:52:59+09:00",
-  "oldest_on_page": "2026-12-07T15:46:30+09:00",
-  "count": 10,
-  "checked": "2026-12-08T23:23:16+09:00"
+  "oldest_on_page": "2026-12-07T16:01:30+09:00",
+  "count": 8,
+  "checked": "2026-12-09T00:23:15+09:00"
  },
  "https://www.hotgusa.com/price-trend/%EC%A1%B0%EB%A6%BDPC": {
   "newest": "2026-12-02T19:21:07+09:00",
@@ -18,10 +18,10 @@
   "checked": "2026-12-03T15:23:14+09:00"
  },
  "https://www.ppomppu.co.kr/rss.php?id=ppomppu": {
-  "newest": "2026-12-08T23:00:41+09:00",
-  "oldest_on_page": "2026-12-08T21:27:36+09:00",
-  "count": 12,
-  "checked": "2026-12-08T23:23:16+09:00"
+  "newest": "2026-12-09T00:19:02+09:00",
+  "oldest_on_page": "2026-12-09T00:00:59+09:00",
+  "count": 11,
+  "checked": "2026-12-09T00:23:15+09:00"
  },
  "https://www.hotgusa.com/search/%EC%A1%B0%EB%A6%BD": {
   "newest": "2026-12-02T22:46:11+09:00",
@@ -90,9 +90,9 @@
   "checked": "2026-12-07T12:23:19+09:00"
  },
  "https://hotdealsheet.com/rss.xml": {
-  "newest": "2026-12-08T22:18:00+09:00",
-  "oldest_on_page": "2026-12-08T20:06:58+09:00",
+  "newest": "2026-12-09T00:19:07+09:00",
+  "oldest_on_page": "2026-12-08T22:47:48+09:00",
   "count": 50,
-  "checked": "2026-12-08T23:23:16+09:00"
+  "checked": "2026-12-09T00:23:15+09:00"
  }
 }
