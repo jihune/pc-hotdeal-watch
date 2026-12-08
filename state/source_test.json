@@ -5151,8 +5151,8 @@
    }
   ]
  },
- "rot": 5,
- "last": "2026-12-08T15:22:50+09:00",
+ "rot": 6,
+ "last": "2026-12-08T15:31:41+09:00",
  "mcp": {
   "Parallel": {
    "runs": 3,
@@ -5325,6 +5325,1188 @@
     "quasarzone.com/2007147",
     "quasarzone.com/2007180",
     "quasarzone.com/2007213"
+   ]
+  }
+ ],
+ "naver_fresh": [
+  {
+   "at": "2026-12-08T15:31+09:00",
+   "api": "cafearticle",
+   "q": "완본체",
+   "http": 200,
+   "n": 100,
+   "fresh": 0,
+   "pc": 46,
+   "fresh_pc": [
+    {
+     "link": "https://cafe.naver.com/joonggonara/1139313131",
+     "d": "",
+     "who": "중고나라",
+     "pc": true,
+     "new": true,
+     "title": "i5-13400F 4060 DDR5 32GB 게이밍 PC 컴퓨터 데스크탑 완본체"
+    },
+    {
+     "link": "https://cafe.naver.com/joonggonara/1139310306",
+     "d": "",
+     "who": "중고나라",
+     "pc": true,
+     "new": true,
+     "title": "5060완본체+모니터+키보드마우스 일괄판매"
+    },
+    {
+     "link": "https://cafe.naver.com/joonggonara/1139307656",
+     "d": "",
+     "who": "중고나라",
+     "pc": true,
+     "new": true,
+     "title": "MSI 인텔 i9-14900HX RTX5070 소드 GF76 HX B14WGK-i9 QHD 게이밍 작업용 32GB"
+    },
+    {
+     "link": "https://cafe.naver.com/joonggonara/1139306421",
+     "d": "",
+     "who": "중고나라",
+     "pc": true,
+     "new": true,
+     "title": "983d, 아스트랄 5080, 커세어 도미 티타늄64g 구성 완본체"
+    },
+    {
+     "link": "https://cafe.naver.com/joonggonara/1139303153",
+     "d": "",
+     "who": "중고나라",
+     "pc": true,
+     "new": true,
+     "title": "9800x3d, 5080 완본체"
+    },
+    {
+     "link": "https://cafe.naver.com/joonggonara/1139296715",
+     "d": "",
+     "who": "중고나라",
+     "pc": true,
+     "new": true,
+     "title": "기가바이트 RTX 5050 WF 8G 그래픽카드"
+    },
+    {
+     "link": "https://cafe.naver.com/joonggonara/1139295170",
+     "d": "",
+     "who": "중고나라",
+     "pc": true,
+     "new": true,
+     "title": "9800X3D 5070Ti , 5080 완본체"
+    },
+    {
+     "link": "https://cafe.naver.com/joonggonara/1139293280",
+     "d": "",
+     "who": "중고나라",
+     "pc": true,
+     "new": true,
+     "title": "델 XPS 데스크탑 본체 + 모니터 +키보드"
+    },
+    {
+     "link": "https://cafe.naver.com/fx8300/1168279",
+     "d": "",
+     "who": "AMD 비쉐라 라이젠 컴퓨터 사용자 모임",
+     "pc": true,
+     "new": true,
+     "title": "983d 5080 이 정도면 어떤가요??"
+    },
+    {
+     "link": "https://cafe.naver.com/joonggonara/1139281875",
+     "d": "",
+     "who": "중고나라",
+     "pc": true,
+     "new": true,
+     "title": "레노버 ThinkCentre M70t Gen6 효도컴 꿀매 삼성 모니터 보너스 인텔225 DDR5 32GB"
+    },
+    {
+     "link": "https://cafe.naver.com/joonggonara/1139279418",
+     "d": "",
+     "who": "중고나라",
+     "pc": true,
+     "new": true,
+     "title": "MSI RTX4080 SUPRIM X 16GB 슈프림X 그래픽카드 직거래"
+    },
+    {
+     "link": "https://cafe.naver.com/joonggonara/1139272520",
+     "d": "",
+     "who": "중고나라",
+     "pc": true,
+     "new": true,
+     "title": "9800x3d rx9070xt 32gb 1tb 완본체 새상품"
+    }
+   ],
+   "who": [
+    [
+     "중고나라",
+     65
+    ],
+    [
+     "AMD 비쉐라 라이젠 컴퓨터 사용자 모임",
+     13
+    ],
+    [
+     "PC방 손님만땅 동호회 ㆍ개인 창업부터 운영 노하우까지 !",
+     4
+    ],
+    [
+     "조립PC 연구소",
+     3
+    ],
+    [
+     "눈쟁전자",
+     3
+    ],
+    [
+     "배틀그라운드 공식카페 - PUBG: BATTLEGROUNDS",
+     2
+    ],
+    [
+     "벤쿠버 레지오 마리애",
+     1
+    ],
+    [
+     "칸타타 : 한동숙 공식 팬카페",
+     1
+    ]
+   ]
+  },
+  {
+   "at": "2026-12-08T15:31+09:00",
+   "api": "blog",
+   "q": "완본체",
+   "http": 200,
+   "n": 100,
+   "fresh": 20,
+   "pc": 51,
+   "fresh_pc": [
+    {
+     "link": "https://blog.naver.com/ryzenstore/224508429511",
+     "d": "20261208",
+     "who": "라이젠스토어 XPC 구미점",
+     "pc": true,
+     "new": true,
+     "title": "구미 컴퓨터 판매 및 조립 출고 | 라파엘 7500F &amp; 지포스 RTX 3060 12GB 실...."
+    },
+    {
+     "link": "https://blog.naver.com/snc11/224507816480",
+     "d": "20261207",
+     "who": "造化",
+     "pc": true,
+     "new": true,
+     "title": "단순개봉 미사용화이트 게이밍 PC 라이젠 7500F RTX 5060TI 백사만 반값 ...."
+    },
+    {
+     "link": "https://blog.naver.com/cgit_26/224507527218",
+     "d": "20261207",
+     "who": "니즈컴 PC LAB",
+     "pc": true,
+     "new": true,
+     "title": "⭐라이젠 7500F vs 7600 비교, 게이밍PC 구매할 때 더 유리한 CPU는?"
+    },
+    {
+     "link": "https://blog.naver.com/taya4289/224506332570",
+     "d": "20261206",
+     "who": "딸하나아들하나",
+     "pc": true,
+     "new": true,
+     "title": "3,300,000원 오늘만 할인 완본체983D솔리드OC 508032gb ram6000Cl302tb dramO1250w ...."
+    },
+    {
+     "link": "https://blog.naver.com/cjs920205/224506047759",
+     "d": "20261206",
+     "who": "최팀장의 똑똑한 가전쇼핑",
+     "pc": true,
+     "new": true,
+     "title": "대구 조립PC AMD R7 7800X3D + RTX5060Ti 200만원대! 대구 수성구 역대 최저가...."
+    },
+    {
+     "link": "https://blog.naver.com/ethan423/224505260714",
+     "d": "20261205",
+     "who": "ethan423님의블로그",
+     "pc": true,
+     "new": true,
+     "title": "Ryzen 7700 Rtx3070ti 32gb ram 완본체 980,000원 사진은 보정 없이 그대로 올...."
+    },
+    {
+     "link": "https://blog.naver.com/cgit_26/224505162893",
+     "d": "20261205",
+     "who": "니즈컴 PC LAB",
+     "pc": true,
+     "new": true,
+     "title": "라이젠 7800X3D RTX 5060 Ti 게이밍PC, 지난달 최다 판매 상품을 23% 할인하...."
+    },
+    {
+     "link": "https://blog.naver.com/78dlals/224505156793",
+     "d": "20261205",
+     "who": "78dlals님의 블로그",
+     "pc": true,
+     "new": true,
+     "title": "5070 Ti 9600X ddr5 16gb 512gb 완본체 1,680,000원 사용감 있는 부분 미리 안내...."
+    },
+    {
+     "link": "https://blog.naver.com/tkdsh1359/224505081424",
+     "d": "20261205",
+     "who": "tkdsh1359님의블로그",
+     "pc": true,
+     "new": true,
+     "title": "9800x3d5080아스트랄64gb 리안리 신상 화이트 완본체 시스템 5,250,000원 ...."
+    },
+    {
+     "link": "https://blog.naver.com/cgit_26/224504901035",
+     "d": "20261205",
+     "who": "니즈컴 PC LAB",
+     "pc": true,
+     "new": true,
+     "title": "RTX 5060 게이밍PC 추천, 지난달 판매 1위 제품을 27% 할인하는 이유"
+    }
+   ],
+   "who": [
+    [
+     "니즈컴 PC LAB",
+     15
+    ],
+    [
+     "STCOM 네이버블로그",
+     2
+    ],
+    [
+     "(주)서린씨앤아이 공식 블로그",
+     2
+    ],
+    [
+     "arvigoes",
+     2
+    ],
+    [
+     "엉뚱한큐브",
+     2
+    ],
+    [
+     "지음피씨 JEPC",
+     2
+    ],
+    [
+     "유튜브 컴샵",
+     2
+    ],
+    [
+     "NOITSU!",
+     2
+    ]
+   ]
+  },
+  {
+   "at": "2026-12-08T15:31+09:00",
+   "api": "news",
+   "q": "완본체",
+   "http": 200,
+   "n": 100,
+   "fresh": 0,
+   "pc": 27,
+   "fresh_pc": [],
+   "who": [
+    [
+     "기타",
+     100
+    ]
+   ]
+  },
+  {
+   "at": "2026-12-08T15:31+09:00",
+   "api": "cafearticle",
+   "q": "7800X3D 9070",
+   "http": 200,
+   "n": 100,
+   "fresh": 0,
+   "pc": 30,
+   "fresh_pc": [
+    {
+     "link": "https://cafe.naver.com/eyejoker7/179432",
+     "d": "",
+     "who": "눈쟁전자",
+     "pc": true,
+     "new": true,
+     "title": "7800x3d 5060ti 8gb"
+    },
+    {
+     "link": "https://cafe.naver.com/teamwatch/7904",
+     "d": "",
+     "who": "열컴 - 열이형과 컴퓨터",
+     "pc": true,
+     "new": true,
+     "title": "[230만원 ]7800X3D + RX 9070 XT 24g 1T 특가컴퓨터"
+    },
+    {
+     "link": "https://cafe.naver.com/joonggonara/1138890306",
+     "d": "",
+     "who": "중고나라",
+     "pc": true,
+     "new": true,
+     "title": "7800X3D 9070XT 화이트 게이밍 PC 판매합니다."
+    },
+    {
+     "link": "https://cafe.naver.com/fx8300/1167448",
+     "d": "",
+     "who": "AMD 비쉐라 라이젠 컴퓨터 사용자 모임",
+     "pc": true,
+     "new": true,
+     "title": "본체 부품 바꾼후 모니터 화면이 안나옵니다"
+    },
+    {
+     "link": "https://cafe.naver.com/lolhardware/511",
+     "d": "",
+     "who": "LOL 컴퓨터 tech",
+     "pc": true,
+     "new": true,
+     "title": "가장 큰 할인율로 선정한 최고의 블랙 프라이데이 게이밍 PC 리스트"
+    },
+    {
+     "link": "https://cafe.naver.com/joonggonara/1138655161",
+     "d": "",
+     "who": "중고나라",
+     "pc": true,
+     "new": true,
+     "title": "데스크탑"
+    },
+    {
+     "link": "https://cafe.naver.com/joonggonara/1138530570",
+     "d": "",
+     "who": "중고나라",
+     "pc": true,
+     "new": true,
+     "title": "게이밍 컴퓨터 본체 2대 화이트, 블랙 (7800X3D, 9070xt,16x2,2tb)"
+    },
+    {
+     "link": "https://cafe.naver.com/joonggonara/1138381360",
+     "d": "",
+     "who": "중고나라",
+     "pc": true,
+     "new": true,
+     "title": "게이밍 데스크탑 본체 (7800X3D / RX 9070 XT 16GB / 32GB / 1TB / 윈도우11)"
+    },
+    {
+     "link": "https://cafe.naver.com/dowajo/1616581",
+     "d": "",
+     "who": "PC초보 컴퓨터 문제해결 카페-이젠 부르지말고 직접고치자!",
+     "pc": true,
+     "new": true,
+     "title": "GTA 6 게이밍 PC 가이드, FHD QHD 4K 해상도별 추천 PC"
+    },
+    {
+     "link": "https://cafe.naver.com/jungorocom/315",
+     "d": "",
+     "who": "중고전자(중고로)",
+     "pc": true,
+     "new": true,
+     "title": "[신품] 고사양 게이밍·작업용 컴퓨터 라이젠7 라파엘 7800X3D / RX 9070 XT / DDR5 1...."
+    },
+    {
+     "link": "https://cafe.naver.com/jungorocom/218",
+     "d": "",
+     "who": "중고전자(중고로)",
+     "pc": true,
+     "new": true,
+     "title": "[신품] 고사양 게이밍·작업용 컴퓨터 라이젠7 라파엘 7800X3D / RX 9070 XT / DDR5 1...."
+    },
+    {
+     "link": "https://cafe.naver.com/fx8300/1165481",
+     "d": "",
+     "who": "AMD 비쉐라 라이젠 컴퓨터 사용자 모임",
+     "pc": true,
+     "new": true,
+     "title": "완본체 평가부탁드립니다."
+    }
+   ],
+   "who": [
+    [
+     "중고나라",
+     26
+    ],
+    [
+     "피씨서브 / 부품보유 즉시조립 / 최신 가성비 추천 세팅 10%할인",
+     14
+    ],
+    [
+     "AMD 비쉐라 라이젠 컴퓨터 사용자 모임",
+     13
+    ],
+    [
+     "이젠괘나차는",
+     8
+    ],
+    [
+     "PC초보 컴퓨터 문제해결 카페-이젠 부르지말고 직접고치자!",
+     6
+    ],
+    [
+     "눈쟁전자",
+     4
+    ],
+    [
+     "중고전자(중고로)",
+     3
+    ],
+    [
+     "장인컴퓨터",
+     3
+    ]
+   ]
+  },
+  {
+   "at": "2026-12-08T15:31+09:00",
+   "api": "blog",
+   "q": "7800X3D 9070",
+   "http": 200,
+   "n": 100,
+   "fresh": 10,
+   "pc": 40,
+   "fresh_pc": [
+    {
+     "link": "https://blog.naver.com/lottehimart_cheomdan/224508335140",
+     "d": "20261208",
+     "who": "롯데하이마트 첨단점",
+     "pc": true,
+     "new": true,
+     "title": "[광주첨단하이마트] 12월 PLUX조립PC 연말특가!"
+    },
+    {
+     "link": "https://blog.naver.com/dnangel21c/224506784635",
+     "d": "20261207",
+     "who": "남자의 놀이터",
+     "pc": true,
+     "new": true,
+     "title": "지포스 가격이 폭등한 지금, 라데온 RX 9070 GRE가 뜨는 이유 – 6개월 ...."
+    },
+    {
+     "link": "https://blog.naver.com/hortae/224506310771",
+     "d": "20261206",
+     "who": "☆ Move move ☆",
+     "pc": true,
+     "new": true,
+     "title": "백만년 만의 가성비 조립PC(7800X3D-9700 XT) 구매후기 with 컴퓨존(내돈내...."
+    },
+    {
+     "link": "https://blog.naver.com/silverfwa/224505248472",
+     "d": "20261205",
+     "who": "피씨포맨",
+     "pc": true,
+     "new": true,
+     "title": "[조립컴퓨터 피씨포맨] 7800X3D &amp; RX 9070 GRE 라라랜드 조립PC 출고 입니...."
+    }
+   ],
+   "who": [
+    [
+     "피씨포맨",
+     3
+    ],
+    [
+     "컴퓨존 스토리",
+     3
+    ],
+    [
+     "한대표 아지트",
+     3
+    ],
+    [
+     "화성 마루컴",
+     2
+    ],
+    [
+     "지음피씨 JEPC",
+     2
+    ],
+    [
+     "스펙미터 (SpecMeter)",
+     2
+    ],
+    [
+     "umg0942님의 블로그",
+     2
+    ],
+    [
+     "primeRA",
+     2
+    ]
+   ]
+  },
+  {
+   "at": "2026-12-08T15:31+09:00",
+   "api": "news",
+   "q": "7800X3D 9070",
+   "http": 200,
+   "n": 38,
+   "fresh": 0,
+   "pc": 9,
+   "fresh_pc": [],
+   "who": [
+    [
+     "기타",
+     38
+    ]
+   ]
+  },
+  {
+   "at": "2026-12-08T15:31+09:00",
+   "api": "cafearticle",
+   "q": "9070 GRE 완본체",
+   "http": 200,
+   "n": 9,
+   "fresh": 0,
+   "pc": 7,
+   "fresh_pc": [
+    {
+     "link": "https://cafe.naver.com/joonggonara/1138562746",
+     "d": "",
+     "who": "중고나라",
+     "pc": true,
+     "new": true,
+     "title": "ASUS 라데온 RX9070GRE 12GB"
+    },
+    {
+     "link": "https://cafe.naver.com/joonggonara/1135599140",
+     "d": "",
+     "who": "중고나라",
+     "pc": true,
+     "new": true,
+     "title": "라데온 RX 9070 GRE 그래픽카드"
+    },
+    {
+     "link": "https://cafe.naver.com/fx8300/1160098",
+     "d": "",
+     "who": "AMD 비쉐라 라이젠 컴퓨터 사용자 모임",
+     "pc": true,
+     "new": true,
+     "title": "민티저 완본체 괜찮네요."
+    },
+    {
+     "link": "https://cafe.naver.com/alarmi/6944",
+     "d": "",
+     "who": "알 람",
+     "pc": true,
+     "new": true,
+     "title": "7500F + 9070 GRE 12GB + 32GB + 1TB 완본체 (카드1,990,000원)"
+    },
+    {
+     "link": "https://cafe.naver.com/stcomputer/33499",
+     "d": "",
+     "who": "STCOM 네이버카페",
+     "pc": true,
+     "new": true,
+     "title": "[연장] XFX 라데온 RX 9070 그래픽카드, 탑재 PC 구매하시고 귀무자 게임 번들 ...."
+    },
+    {
+     "link": "https://cafe.naver.com/fx8300/1157950",
+     "d": "",
+     "who": "AMD 비쉐라 라이젠 컴퓨터 사용자 모임",
+     "pc": true,
+     "new": true,
+     "title": "[이벤트] XFX 라데온 RX 9070 그래픽카드, 탑재 PC 구매하시고 귀무자 게임 받으...."
+    },
+    {
+     "link": "https://cafe.naver.com/joonggonara/1121614218",
+     "d": "",
+     "who": "중고나라",
+     "pc": true,
+     "new": true,
+     "title": "30.5만원 택배무료 인텔 12900K 12700K 12700F 12700 12400 12400F 12100 12100F 게임용 작업...."
+    }
+   ],
+   "who": [
+    [
+     "중고나라",
+     5
+    ],
+    [
+     "AMD 비쉐라 라이젠 컴퓨터 사용자 모임",
+     2
+    ],
+    [
+     "알 람",
+     1
+    ],
+    [
+     "STCOM 네이버카페",
+     1
+    ]
+   ]
+  },
+  {
+   "at": "2026-12-08T15:31+09:00",
+   "api": "blog",
+   "q": "9070 GRE 완본체",
+   "http": 200,
+   "n": 10,
+   "fresh": 0,
+   "pc": 10,
+   "fresh_pc": [],
+   "who": [
+    [
+     "피씨포맨",
+     2
+    ],
+    [
+     "■ 고고싱 컴퓨터 ■",
+     2
+    ],
+    [
+     "lons 의 오늘 이슈노트",
+     1
+    ],
+    [
+     "지음피씨 JEPC",
+     1
+    ],
+    [
+     "중고나라 잡담 블로그",
+     1
+    ],
+    [
+     "피씨맨 (PCMAN)",
+     1
+    ],
+    [
+     "풀옵매니아",
+     1
+    ],
+    [
+     "등짝스매시의 투데이 IT슈",
+     1
+    ]
+   ]
+  },
+  {
+   "at": "2026-12-08T15:31+09:00",
+   "api": "news",
+   "q": "9070 GRE 완본체",
+   "http": 200,
+   "n": 0,
+   "fresh": 0,
+   "pc": 0,
+   "fresh_pc": [],
+   "who": []
+  },
+  {
+   "at": "2026-12-08T15:31+09:00",
+   "api": "cafearticle",
+   "q": "14400F 5060",
+   "http": 200,
+   "n": 100,
+   "fresh": 0,
+   "pc": 44,
+   "fresh_pc": [
+    {
+     "link": "https://cafe.naver.com/happy213/27994",
+     "d": "",
+     "who": "부산 조립컴퓨터,가야컴퓨터도매상가,부산컴퓨터도매상가 해피컴",
+     "pc": true,
+     "new": true,
+     "title": "DDR4 가성비 끝판왕! i5-14400F RTX 5060 화이트 게이밍 PC"
+    },
+    {
+     "link": "https://cafe.naver.com/joonggonara/1139307590",
+     "d": "",
+     "who": "중고나라",
+     "pc": true,
+     "new": true,
+     "title": "i5-14400F rtx5060 32GB 게이밍 PC"
+    },
+    {
+     "link": "https://cafe.naver.com/k5hev/179866",
+     "d": "",
+     "who": "핫딜톡 - 쿠팡 지마켓 토스 실시간 사이트 특가 채널 모음 펨코",
+     "pc": true,
+     "new": true,
+     "title": "에스티컴퓨터 2026 게임용 조립PC 코어i5 인텔 14세대 지포스 RTX 5060, 512GB, 16GB,...."
+    },
+    {
+     "link": "https://cafe.naver.com/hdmonster/11305",
+     "d": "",
+     "who": "핫딜몬 - 매일 업데이트되는 신선한 핫딜 최저가 정보",
+     "pc": true,
+     "new": true,
+     "title": "[핫딜/117.7만]파이온 2026 게임용 조립PC 코어i5 인텔 14세대 지포스 RTX 5060 코...."
+    },
+    {
+     "link": "https://cafe.naver.com/joonggonara/1139133448",
+     "d": "",
+     "who": "중고나라",
+     "pc": true,
+     "new": true,
+     "title": "게이밍 컴퓨터 본체 판매합니다 (i5-14400F / RTX 5060)"
+    },
+    {
+     "link": "https://cafe.naver.com/cgit294/109",
+     "d": "",
+     "who": "조립PC 연구소",
+     "pc": true,
+     "new": true,
+     "title": "인텔 차세대 CPU 노바레이크 출시 전망, 조립PC 지금 사도 될까?"
+    },
+    {
+     "link": "https://cafe.naver.com/cgit294/108",
+     "d": "",
+     "who": "조립PC 연구소",
+     "pc": true,
+     "new": true,
+     "title": "블랙프라이데이 게이밍PC 30% 할인! i5-14400F RTX 3050 완본체 99만원대"
+    },
+    {
+     "link": "https://cafe.naver.com/joonggonara/1139037657",
+     "d": "",
+     "who": "중고나라",
+     "pc": true,
+     "new": true,
+     "title": "인텔i5-14400F + RTX5060Ti 게이밍컴퓨터 본체"
+    },
+    {
+     "link": "https://cafe.naver.com/cgit294/104",
+     "d": "",
+     "who": "조립PC 연구소",
+     "pc": true,
+     "new": true,
+     "title": "2026년 12월 조립PC 가격 전망, CPU·그래픽카드·DDR5 RAM 지금 사도 될까?"
+    },
+    {
+     "link": "https://cafe.naver.com/joonggonara/1138866846",
+     "d": "",
+     "who": "중고나라",
+     "pc": true,
+     "new": true,
+     "title": "게이밍PC"
+    },
+    {
+     "link": "https://cafe.naver.com/lolhardware/454",
+     "d": "",
+     "who": "LOL 컴퓨터 tech",
+     "pc": true,
+     "new": true,
+     "title": "RTX 5060 게이밍 PC, 750달러에 – 블랙 프라이데이가 드디어 실력을 보여줍니...."
+    },
+    {
+     "link": "https://cafe.naver.com/costcoshortping/84",
+     "d": "",
+     "who": "코숏(코스트코 숏핑정보 카페)",
+     "pc": true,
+     "new": true,
+     "title": "(상품후기) 코스트코 MSI 게이밍 PC 2종, 가격보다 SKU와 윈도우부터 확인해요"
+    }
+   ],
+   "who": [
+    [
+     "중고나라",
+     38
+    ],
+    [
+     "PC초보 컴퓨터 문제해결 카페-이젠 부르지말고 직접고치자!",
+     6
+    ],
+    [
+     "AMD 비쉐라 라이젠 컴퓨터 사용자 모임",
+     5
+    ],
+    [
+     "파주컴퓨터",
+     4
+    ],
+    [
+     "조립PC 연구소",
+     4
+    ],
+    [
+     "부산 조립컴퓨터,가야컴퓨터도매상가,부산컴퓨터도매상가 해피컴",
+     3
+    ],
+    [
+     "핫딜톡 - 쿠팡 지마켓 토스 실시간 사이트 특가 채널 모음 펨코",
+     3
+    ],
+    [
+     "배틀그라운드 공식카페 - PUBG: BATTLEGROUNDS",
+     3
+    ]
+   ]
+  },
+  {
+   "at": "2026-12-08T15:31+09:00",
+   "api": "blog",
+   "q": "14400F 5060",
+   "http": 200,
+   "n": 100,
+   "fresh": 33,
+   "pc": 32,
+   "fresh_pc": [
+    {
+     "link": "https://blog.naver.com/swindtalkg/224508129632",
+     "d": "20261208",
+     "who": "나무네 등대",
+     "pc": true,
+     "new": true,
+     "title": "려독컴퓨터 11월 월간 타워형 견적 4번 밤새 켜둬도 딱 좋은 본체"
+    },
+    {
+     "link": "https://blog.naver.com/bomulcomputer/224508266708",
+     "d": "20261208",
+     "who": "부산조립컴퓨터 보물컴퓨터",
+     "pc": true,
+     "new": true,
+     "title": "부산조립컴퓨터 최신 게임 풀옵션 가능할까? 부산조립컴퓨터 i5 14400...."
+    },
+    {
+     "link": "https://blog.naver.com/s9911017/224507398987",
+     "d": "20261208",
+     "who": "부산조립컴퓨터 해피컴 가야점 부산조립PC",
+     "pc": true,
+     "new": true,
+     "title": "부산조립컴퓨터 DDR4 가성비 끝판왕! i5-14400F RTX 5060 화이트 게이밍 PC"
+    },
+    {
+     "link": "https://blog.naver.com/dogcat47589/224507850490",
+     "d": "20261207",
+     "who": "쇼핑이 막힐 때 펼치는 책",
+     "pc": true,
+     "new": true,
+     "title": "인텔 14세대 코어i5와 지포스 RTX 5060 탑재한 한성컴퓨터 2026 게임용 ...."
+    },
+    {
+     "link": "https://blog.naver.com/lifestyle_tech/224507276828",
+     "d": "20261207",
+     "who": "마케터 아빠의 스마트 라이프",
+     "pc": true,
+     "new": true,
+     "title": "코스트코 게이밍 PC 2종 스펙·가격 정리: 249만 원 라이젠 모델, 램값 ...."
+    },
+    {
+     "link": "https://blog.naver.com/playneati/224507187476",
+     "d": "20261207",
+     "who": "펀잉코",
+     "pc": true,
+     "new": true,
+     "title": "[내돈내산] 컴퓨존 조립PC 추천, 영상편집용 가성비 사양 구매후기 (i...."
+    },
+    {
+     "link": "https://blog.naver.com/dljaey/224506816412",
+     "d": "20261207",
+     "who": "0.1t 남자의 기록지",
+     "pc": true,
+     "new": true,
+     "title": "코스트코 &quot;남편들의 장난감은 200만원부터?&quot; RTX 5060 게이밍 PC"
+    },
+    {
+     "link": "https://blog.naver.com/cjswo9503/224506426086",
+     "d": "20261206",
+     "who": "dugod",
+     "pc": true,
+     "new": true,
+     "title": "한성컴퓨터 슈컴 i5-14400F RTX 5060 조립PC 구매 후기"
+    },
+    {
+     "link": "https://blog.naver.com/baewogus/224505665303",
+     "d": "20261206",
+     "who": "카디의 이런 저런 이야기 :)",
+     "pc": true,
+     "new": true,
+     "title": "코스트코 MSI 게이밍 데스크탑 본체 구경하기 (스펙, 가격 정보)"
+    },
+    {
+     "link": "https://blog.naver.com/modu_computer/224500872702",
+     "d": "20261205",
+     "who": "모두컴퓨터 | 대구 조립컴퓨터 전문",
+     "pc": true,
+     "new": true,
+     "title": "대구 게이밍 조립PC FPS와 모니터 Hz 차이 | RTX 5060~5090 게임 프레임·CPU...."
+    },
+    {
+     "link": "https://blog.naver.com/kimywbabo/224505004417",
+     "d": "20261205",
+     "who": "HUNAF",
+     "pc": true,
+     "new": true,
+     "title": "28일 조립ai 입문용 새상품 14400F RTX 5060 Ti 메인보드 B760 화이트 게이...."
+    }
+   ],
+   "who": [
+    [
+     "스타덤PC 화성 반월점",
+     5
+    ],
+    [
+     "31년 전통 착한컴퓨터",
+     4
+    ],
+    [
+     "니즈컴 PC LAB",
+     3
+    ],
+    [
+     "컴퓨터119,A3 컬러복사기 렌탈임대",
+     2
+    ],
+    [
+     "조립컴퓨터 부품 시스템 유튜브",
+     2
+    ],
+    [
+     "지음피씨 JEPC",
+     2
+    ],
+    [
+     "스펙미터 (SpecMeter)",
+     2
+    ],
+    [
+     "건축 컴퓨터 전문 스페이스홈 전자상가",
+     1
+    ]
+   ]
+  },
+  {
+   "at": "2026-12-08T15:31+09:00",
+   "api": "news",
+   "q": "14400F 5060",
+   "http": 200,
+   "n": 56,
+   "fresh": 0,
+   "pc": 8,
+   "fresh_pc": [],
+   "who": [
+    [
+     "기타",
+     56
+    ]
+   ]
+  },
+  {
+   "at": "2026-12-08T15:31+09:00",
+   "api": "cafearticle",
+   "q": "게이밍 본체 특가",
+   "http": 200,
+   "n": 100,
+   "fresh": 0,
+   "pc": 20,
+   "fresh_pc": [
+    {
+     "link": "https://cafe.naver.com/dowajo/1618804",
+     "d": "",
+     "who": "PC초보 컴퓨터 문제해결 카페-이젠 부르지말고 직접고치자!",
+     "pc": true,
+     "new": true,
+     "title": "윈도우12 아직 멀었다? 인텔 28코어 CPU와 초소형 게이밍PC 등장"
+    },
+    {
+     "link": "https://cafe.naver.com/embestc/946686",
+     "d": "",
+     "who": "EM베스트 : FPS 게이밍 장비 대표 카페",
+     "pc": true,
+     "new": true,
+     "title": "말랑공방☕[EM특가] 9800X3D / B850 / RTX5070 / 32GB / 1TB / 850W 어항형 올화이트 게이...."
+    },
+    {
+     "link": "https://cafe.naver.com/dehack/154098",
+     "d": "",
+     "who": "컴스톡 ☞ 컴퓨터 하드웨어 커뮤니티",
+     "pc": true,
+     "new": true,
+     "title": "[GOD성비]라이젠 5600 GTX1660S RTX3060 게임용컴퓨터"
+    },
+    {
+     "link": "https://cafe.naver.com/manddang88/786708",
+     "d": "",
+     "who": "PC방 손님만땅 동호회 ㆍ개인 창업부터 운영 노하우까지 !",
+     "pc": true,
+     "new": true,
+     "title": "특가!! 14400F/12400F 무상A/S 남은 제품 판매합니다! / 240Hz 게이밍 모니터 / 중고...."
+    },
+    {
+     "link": "https://cafe.naver.com/embestc/946374",
+     "d": "",
+     "who": "EM베스트 : FPS 게이밍 장비 대표 카페",
+     "pc": true,
+     "new": true,
+     "title": "말랑공방[취소특가] 9850X3D / X870E / 32GB / 1TB / 1000W HYTE Y50 RGB 화이트 미들타워 ...."
+    },
+    {
+     "link": "https://cafe.naver.com/joonggonara/1137776279",
+     "d": "",
+     "who": "중고나라",
+     "pc": true,
+     "new": true,
+     "title": "[특가]레노버 리전 프로 5 16인치 (i9-13900HX / RTX 4070 / 32GB / 1TB) 팝니다"
+    },
+    {
+     "link": "https://cafe.naver.com/coolnovo/112401",
+     "d": "",
+     "who": "핫딜은 못참지",
+     "pc": true,
+     "new": true,
+     "title": "[지마켓Live](오후9시)NVIDIA X 아싸컴 조립PC 빅스마일데 특가 라이브"
+    },
+    {
+     "link": "https://cafe.naver.com/joonggonara/1137615591",
+     "d": "",
+     "who": "중고나라",
+     "pc": true,
+     "new": true,
+     "title": "한정기획특가 i7/램16g/gtx1060 본체 게이밍 데스크탑 컴퓨터"
+    },
+    {
+     "link": "https://cafe.naver.com/azi025/278048",
+     "d": "",
+     "who": "양아지 팬카페 : 아지랜드",
+     "pc": true,
+     "new": true,
+     "title": "드디어 데스크탑을 장만했습니다!!"
+    },
+    {
+     "link": "https://cafe.naver.com/bluem7msd/3122",
+     "d": "",
+     "who": "핫딜 초특가세일",
+     "pc": true,
+     "new": true,
+     "title": "게이밍과 영상 편집을 동시에, 인텔 울트라5 225F와 RTX 5060 조합 조립PC 추천"
+    },
+    {
+     "link": "https://cafe.naver.com/joonggonara/1134629208",
+     "d": "",
+     "who": "중고나라",
+     "pc": true,
+     "new": true,
+     "title": "한정기획특가 i7/램16g/gtx1060 본체 게이밍 데스크탑 컴퓨터"
+    },
+    {
+     "link": "https://cafe.naver.com/loveno1beast/90927",
+     "d": "",
+     "who": "송산시대 ㅣ커뮤니티/부동산/신도시/그린시티",
+     "pc": true,
+     "new": true,
+     "title": "GC 게이밍 컴퓨터 모니터 풀세트 조립 PC 본체 데스크탑 1TB 32GB WIN11 Home 지포...."
+    }
+   ],
+   "who": [
+    [
+     "중고나라",
+     25
+    ],
+    [
+     "핫딜은 못참지",
+     4
+    ],
+    [
+     "마이단가 핫딜",
+     4
+    ],
+    [
+     "PC초보 컴퓨터 문제해결 카페-이젠 부르지말고 직접고치자!",
+     3
+    ],
+    [
+     "EM베스트 : FPS 게이밍 장비 대표 카페",
+     3
+    ],
+    [
+     "오늘도 달린다 ㅣ영업·창업·부업 ㅣ온네스 챗GPT 마스터",
+     3
+    ],
+    [
+     "짠테크 연구소 - 앱테크·핫딜·절약 꿀정보",
+     2
+    ],
+    [
+     "HotDeal & Review",
+     2
+    ]
+   ]
+  },
+  {
+   "at": "2026-12-08T15:31+09:00",
+   "api": "blog",
+   "q": "게이밍 본체 특가",
+   "http": 200,
+   "n": 100,
+   "fresh": 26,
+   "pc": 21,
+   "fresh_pc": [
+    {
+     "link": "https://blog.naver.com/snc11/224507816480",
+     "d": "20261207",
+     "who": "造化",
+     "pc": true,
+     "new": true,
+     "title": "단순개봉 미사용화이트 게이밍 PC 라이젠 7500F RTX 5060TI 백사만 반값 ...."
+    },
+    {
+     "link": "https://blog.naver.com/lim050623/224506866515",
+     "d": "20261207",
+     "who": "lim050623님의블로그",
+     "pc": true,
+     "new": true,
+     "title": "라이젠 7800X3D 국내외 가격 역전 — 31만 원대 지금 사도 될까? (9800X3D ...."
+    },
+    {
+     "link": "https://blog.naver.com/omagaich/224506259467",
+     "d": "20261206",
+     "who": "김해산악동호회",
+     "pc": true,
+     "new": true,
+     "title": "850,000원 급처사양 업 RTX 4060보증내 32G RAM 인텔 10세대 고사양 게이밍 ...."
+    },
+    {
+     "link": "https://blog.naver.com/cjs920205/224506047759",
+     "d": "20261206",
+     "who": "최팀장의 똑똑한 가전쇼핑",
+     "pc": true,
+     "new": true,
+     "title": "대구 조립PC AMD R7 7800X3D + RTX5060Ti 200만원대! 대구 수성구 역대 최저가...."
+    }
+   ],
+   "who": [
+    [
+     "롯데하이마트 광교롯데몰점",
+     2
+    ],
+    [
+     "가전인생",
+     2
+    ],
+    [
+     "꿀내시의 달달리뷰☆",
+     2
+    ],
+    [
+     "니즈컴 PC LAB",
+     2
+    ],
+    [
+     "가성비 가격 비교",
+     2
+    ],
+    [
+     "최저가 가격비교",
+     2
+    ],
+    [
+     "멍냥이들과사는슬기네집",
+     1
+    ],
+    [
+     "branderq",
+     1
+    ]
+   ]
+  },
+  {
+   "at": "2026-12-08T15:31+09:00",
+   "api": "news",
+   "q": "게이밍 본체 특가",
+   "http": 200,
+   "n": 100,
+   "fresh": 0,
+   "pc": 7,
+   "fresh_pc": [],
+   "who": [
+    [
+     "기타",
+     100
+    ]
    ]
   }
  ]
