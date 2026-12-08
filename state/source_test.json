@@ -5151,8 +5151,8 @@
    }
   ]
  },
- "rot": 6,
- "last": "2026-12-08T15:31:41+09:00",
+ "rot": 7,
+ "last": "2026-12-08T15:39:25+09:00",
  "mcp": {
   "Parallel": {
    "runs": 3,
@@ -6509,5 +6509,380 @@
     ]
    ]
   }
- ]
+ ],
+ "naver_cafe": {
+  "at": "2026-12-08T15:39+09:00",
+  "calls": 28,
+  "cafes": [
+   [
+    "알 람 | https://cafe.naver.com/alarmi",
+    6
+   ],
+   [
+    "핫딜컴퍼니 | https://cafe.naver.com/hotdealcompony",
+    3
+   ],
+   [
+    "초특가핫딜정보 | https://cafe.naver.com/chohotdeal2",
+    3
+   ],
+   [
+    "굿아이디어 핫딜연구소 | https://cafe.naver.com/goodideadeal",
+    3
+   ],
+   [
+    "핫딜당 | https://cafe.naver.com/v9850",
+    3
+   ],
+   [
+    "핫딜몬 - 매일 업데이트되는 신선한 핫딜 최저가 정보 | https://cafe.naver.com/hdmonster",
+    3
+   ],
+   [
+    "맘이베베 (핫딜, 육아, 놀이) | https://cafe.naver.com/skybluezw4rh",
+    2
+   ],
+   [
+    "비교의기술 - 생활정보,가격비교,정보공유,솔직후기, 할인정보 | https://cafe.naver.com/zbxl1122",
+    1
+   ],
+   [
+    "Time Saver [상품리뷰·후기·장단점·핫딜·최저가·세일] | https://cafe.naver.com/makimino",
+    1
+   ],
+   [
+    "고릴라캠핑 김포점[캠핑용품할인매장,중고캠핑용품,김포캠핑] | https://cafe.naver.com/gimpocampingshop",
+    1
+   ],
+   [
+    "살림꿀템 최저가 공구창고 | https://cafe.naver.com/salimwarehouse",
+    1
+   ],
+   [
+    "알리익스프레스 가성비 꿀템 연구소 (광군제/블프/핫딜정보) | https://cafe.naver.com/rulesfamily",
+    1
+   ],
+   [
+    "캠핑고래 구미점(산동)-초보캠핑,구미캠핑용품할인,차박캠핑 | https://cafe.naver.com/campinggoraegm",
+    1
+   ],
+   [
+    "고릴라캠핑 청주점[캠핑용품할인매장, 중고캠핑용품, 청주캠핑] | https://cafe.naver.com/gorillacheongju",
+    1
+   ],
+   [
+    "핫딜박사 와 직구과학자 | https://cafe.naver.com/gqoo",
+    1
+   ],
+   [
+    "지름 - 소비 자랑 커뮤니티 (핫딜,쇼핑,특가,세일,중고나라) | https://cafe.naver.com/zilm",
+    1
+   ],
+   [
+    "소품생활 특가 | https://cafe.naver.com/sopoomlife",
+    1
+   ],
+   [
+    "모니터/ 노트북/ TV / 디지털 핫딜 모여라!!! | https://cafe.naver.com/logencj",
+    1
+   ],
+   [
+    "핫딜톡 - 쿠팡 지마켓 토스 실시간 사이트 특가 채널 모음 펨코 | https://cafe.naver.com/k5hev",
+    1
+   ],
+   [
+    "마이단가 핫딜 | https://cafe.naver.com/mydanga",
+    1
+   ],
+   [
+    "핫딜 모음 | https://cafe.naver.com/blueyvq4v",
+    1
+   ],
+   [
+    "구리 남양주 사람들 모여라 |맛집 정보 핫딜 홍보 알바 자영업자 | https://cafe.naver.com/gunamsamo",
+    1
+   ]
+  ],
+  "rows": [
+   {
+    "link": "https://cafe.naver.com/hotdealcompony/12176",
+    "cafe": "핫딜컴퍼니",
+    "q": "완본체",
+    "title": "가격대별 완본체 모음 414,170원 핵심 포인트",
+    "desc": "가격대별 완본체 모음 [구매하러가기 링크] 필요 품목이면 확인해둘 가치가 있는 딜입니다. 결제금액 414,170 원 - 본 글에는 제휴(파트너스) 링크가 포함될 수 있습니다. - 링크를 통해 구매가 발생하면 일정 수수료를... ",
+    "pc": true,
+    "part": false
+   },
+   {
+    "link": "https://cafe.naver.com/alarmi/12546",
+    "cafe": "알 람",
+    "q": "완본체",
+    "title": "가격대별 완본체 모음 (414,170원)",
+    "desc": "[구매하러가기 링크] 가격대별 완본체 모음 결제금액 414,170 원 - 본 글에는 제휴(파트너스) 링크가 포함될 수 있습니다. - 링크를 통해 구매가 발생하면 일정 수수료를 받습니다. - 가격/재고/쿠폰은 실시간으로 변동될 수... ",
+    "pc": true,
+    "part": false
+   },
+   {
+    "link": "https://cafe.naver.com/zbxl1122/14984",
+    "cafe": "비교의기술 - 생활정보,가격비교,정보공유,솔직후기, 할인정보",
+    "q": "완본체",
+    "title": "컴퓨터 완본체 사는 곳 정보 알아보니까",
+    "desc": "컴퓨터 잘 아시는 분은 조립컴퓨터 사시거나 부품만 적정가로 사서 직접 조립해 쓰시던데 저처럼 컴퓨터 잘 모르는 사람들은 완본체 제품 파는 곳을 사게 되잖아요. 그런데 관련해서 사람들이 말하는거 들어보니 완본체... ",
+    "pc": true,
+    "part": false
+   },
+   {
+    "link": "https://cafe.naver.com/makimino/813",
+    "cafe": "Time Saver [상품리뷰·후기·장단점·핫딜·최저가·세일]",
+    "q": "본체 특가",
+    "title": "파이나밀 그라인더 2세대 대박이네요ㄷㄷㄷ 32% 할인하고 있네요!",
+    "desc": "통후추, 히말라야 핑크솔트, 통깨, 파마산 치즈나 견과류까지 각자 전용 팟에 담아두고 본체에 딸깍... 다 특가로 사는데, 나만 정가 주고 산 적 있으시죠?\" 끝나고 나서야 알게 된 기간한정 세일.. 너무 아깝잖아요?... ",
+    "pc": true,
+    "part": false
+   },
+   {
+    "link": "https://cafe.naver.com/chohotdeal2/774",
+    "cafe": "초특가핫딜정보",
+    "q": "본체 특가",
+    "title": "세면대 아기비데 스윙글 후기 정리, 19,800원에 필터 3세트",
+    "desc": "본체만 오는 게 아니라 필터 3세트가 같이 오는 구성이라 필터를 따로 구매하지 않아도 된다는 점이... 있는지 확인해 보셨나요? 카페에 다 못 올린 특가 소식은 핫딜 단톡방에 먼저 올라옵니다. 핫딜 단톡방 입장하기",
+    "pc": true,
+    "part": false
+   },
+   {
+    "link": "https://cafe.naver.com/goodideadeal/503",
+    "cafe": "굿아이디어 핫딜연구소",
+    "q": "본체 특가",
+    "title": "(ㅋㅍ) [역대급] 컴퓨터 조립 풀세트 조립PC 게이밍 사무용 고사양 게임용 본....",
+    "desc": "카페에 가입하면 이런 특가 새 글 알림을 받을 수 있어요 ▶ 쿠팡에서 가격 확인하기 컴퓨터 조립 풀세트 조립PC 게이밍 사무용 고사양 게임용 본체 롤 발로란트 오버워치 배틀그라운드 메이플 피파 로블록스... ",
+    "pc": true,
+    "part": false
+   },
+   {
+    "link": "https://cafe.naver.com/gimpocampingshop/38362",
+    "cafe": "고릴라캠핑 김포점[캠핑용품할인매장,중고캠핑용품,김포캠핑]",
+    "q": "본체 특가",
+    "title": "[특가행사제품] 지프 코멘드포스트 M / 면TC 본부스타일!! 특가로 가져가세요....",
+    "desc": "특가 가격으로 가져왔으니 필요하셨던 분들이나 장박지 하지는 분들도 본부로 좋을거에요^^ 본체 430*320*220 이너 200*300*190 TC원단 이너그라운드시트, 풀그라운드시트 모두 포함 루프플라이 포함 <고릴라캠핑... ",
+    "pc": true,
+    "part": false
+   },
+   {
+    "link": "https://cafe.naver.com/chohotdeal2/740",
+    "cafe": "초특가핫딜정보",
+    "q": "본체 특가",
+    "title": "아이폰 17 자급제 256GB 화이트 가격 141만 원대, 120Hz 구성 따져보면",
+    "desc": "구성품 이미지에는 본체와 함께 USB-C 충전 케이블이 기본으로 들어 있는 모습이 나옵니다. 색상은 블랙... 이런 특가는 하루에도 몇 번씩 바뀝니다. 올라오는 즉시 받아 보고 싶다면 핫딜 단톡방으로 오세요.... ",
+    "pc": true,
+    "part": false
+   },
+   {
+    "link": "https://cafe.naver.com/salimwarehouse/5",
+    "cafe": "살림꿀템 최저가 공구창고",
+    "q": "본체 특가",
+    "title": "[와우회원 특가] 고로고로 마루용 테이프 크리너 리필 3개입, 12,350원 → 6,760....",
+    "desc": "고로고로 마루용 테이프 크리너 리필 3개입 [와우회원 특가] 정가 12,350원에서 45% 내려가서 6,760원이에요... 팁 본체에 그려진 화살표 방향대로 굴려야 테이프가 풀리지 않고 깔끔하게 돌아가요 마루 말고 주방매트... ",
+    "pc": true,
+    "part": false
+   },
+   {
+    "link": "https://cafe.naver.com/chohotdeal2/712",
+    "cafe": "초특가핫딜정보",
+    "q": "본체 특가",
+    "title": "웰비오 파라핀 베스 후기, 25만 원에서 12만 원대 가격 정리",
+    "desc": "본체가 흰색이라 우드 톤이나 밝은 방에 자연스럽게 놓이는 연출입니다. 분홍색이나 주황색 배경 앞에서도... 이런 특가는 하루에도 몇 번씩 바뀝니다. 올라오는 즉시 받아 보고 싶다면 핫딜 단톡방으로 오세요. 핫딜... ",
+    "pc": true,
+    "part": false
+   },
+   {
+    "link": "https://cafe.naver.com/rulesfamily/22740",
+    "cafe": "알리익스프레스 가성비 꿀템 연구소 (광군제/블프/핫딜정보)",
+    "q": "본체 특가",
+    "title": "낚시 태클박스 3만 4,100원 | JOHNCOO 43cm 3단, 로드홀더 2개 포함",
+    "desc": "검정·녹색은 원가 74,938원에서 40,838원 내려온 Choice 한정 특가이고, 빨간색은 원가 82,848원에서 45,148원... 본체는 43 × 18cm에 손잡이까지 높이 26.5cm이고, 칸막이형 트레이가 17.5 × 18 × 10.5cm, 납작 트레이가 15.5... ",
+    "pc": true,
+    "part": false
+   },
+   {
+    "link": "https://cafe.naver.com/campinggoraegm/2940",
+    "cafe": "캠핑고래 구미점(산동)-초보캠핑,구미캠핑용품할인,차박캠핑",
+    "q": "본체 특가",
+    "title": "하드기어 벨 400 베이지(본체+사이드폴+카페트) 전시품 할인 특가 판매",
+    "desc": "하드기어 벨 400 베이지(본체+사이드폴+카페트) 전시품 → 현금 특가 현금특가 전시품은 교환 및 반품이 안됩니다. 신중하게 생각하시고 구매바랍니다. ^^ 가격문의는 010-****-****로 문의주세요~!!",
+    "pc": true,
+    "part": false
+   },
+   {
+    "link": "https://cafe.naver.com/gorillacheongju/17180",
+    "cafe": "고릴라캠핑 청주점[캠핑용품할인매장, 중고캠핑용품, 청주캠핑]",
+    "q": "본체 특가",
+    "title": "카즈미 역대급 시크릿 특가",
+    "desc": "초특가 할인입니다 !! 나는 아직 폴대 텐트의 낭만을 추구한다 ! 캠핑의 꽃은 폴대 텐트이다 ! 라고 생각하시는 분들 이런 기회 흔치 않습니다 ! 확장형 거실형텐트인데 80만원 이하로 구하기가 정말 힘듭니다. 본체... ",
+    "pc": true,
+    "part": false
+   },
+   {
+    "link": "https://cafe.naver.com/gqoo/240",
+    "cafe": "핫딜박사 와 직구과학자",
+    "q": "본체 특가",
+    "title": "닌텐도 코리아 정품 마리오카트8 디럭스 본체 패키지 크리스마스 특가 (네....",
+    "desc": "https://qoo.tn/A9nQoR/Q105519919 현재 판매가격은 338,670원 인데, 이 가격으로 사는것보다 할인을 더 챙길 수 있습니다. 오늘 큐텐에서 기프트카드 8% 할인행사 중입니다. 기프트카드 두장을 184달러에 사서... ",
+    "pc": true,
+    "part": false
+   },
+   {
+    "link": "https://cafe.naver.com/zilm/177",
+    "cafe": "지름 - 소비 자랑 커뮤니티 (핫딜,쇼핑,특가,세일,중고나라)",
+    "q": "게이밍PC",
+    "title": "에이서 프레데터 아틀라스 8 출시｜8인치 게이밍 PC 사양·가격·사전예약 혜....",
+    "desc": "실사용후기가 궁금해용~ https://zilm.io/ko/postGroup/d6O5b2IDmGTh #에이서 #프레데터아틀라스8 #Acer #PredatorAtlas8 #휴대용게이밍PC #게이밍UMPC #UMPC추천 #인텔ArcG3Extreme #인텔ArcB390 #게이밍PC #휴대용PC",
+    "pc": true,
+    "part": false
+   },
+   {
+    "link": "https://cafe.naver.com/skybluezw4rh/12436586",
+    "cafe": "맘이베베 (핫딜, 육아, 놀이)",
+    "q": "게이밍 컴퓨터",
+    "title": "요즘 중고딩들 집에 게이밍컴퓨터",
+    "desc": "다 있나요?? 없으면 왕따고 그러나요..? 저희아이는 초2인데 남편이랑 얘기하다가 남편회사는 중고딩키우는 부모들이 많은가보더라구요. 근데 요즘 중고딩들은 아이폰이 아니고 갤럭시이면 왕따고 구렇다는데 궁금하네용..",
+    "pc": false,
+    "part": false
+   },
+   {
+    "link": "https://cafe.naver.com/skybluezw4rh/13578139",
+    "cafe": "맘이베베 (핫딜, 육아, 놀이)",
+    "q": "게이밍 컴퓨터",
+    "title": "아들 게이밍컴퓨터 사주려고 하는데 도와주세요오오~",
+    "desc": "중2 아들 원래 있던 컴퓨터로는 게임이 잘안되더라구요 그래서 이번에 좀 새로 사주려 하는데... 견적은 150... 그것만 아는데.. 혹시 중고등학생 컴퓨터 멀로 사줘야 될지... 컴퓨터 고수님들 도와주세요~~~~~~~~~~",
+    "pc": false,
+    "part": false
+   },
+   {
+    "link": "https://cafe.naver.com/sopoomlife/1076",
+    "cafe": "소품생활 특가",
+    "q": "7800X3D",
+    "title": "26년 12월 6일 핫딜정리 역대급 32.3만 (AMD)AMD 라이젠7-5세대 7800X3D",
+    "desc": "단톡방 https://open.kakao.com/o/gR8lEIyf 인플딜 https://influencers.coupang.com/s/sopoomlife 이전딜 https://cafe.naver.com/sopoomlife 역대급 32.3만 (AMD)AMD 라이젠7-5세대 7800X3D",
+    "pc": false,
+    "part": true
+   },
+   {
+    "link": "https://cafe.naver.com/logencj/535",
+    "cafe": "모니터/ 노트북/ TV / 디지털 핫딜 모여라!!!",
+    "q": "7800X3D",
+    "title": "[G마켓]AMD 라이젠 정품 멀티팩 R7 7800X3D CPU (역대가)",
+    "desc": "일반 카드도 괜찮은 가격 같아 보입니다 (카드가이니) 아이코다 유통 제품입니다 배송비 3,000원이 붙지만, 현금가 제외핫고 역대가일 겁니다! #CPU역대가 #AMD R7 #AMD 7800X3D #CPU핫딜",
+    "pc": false,
+    "part": true
+   },
+   {
+    "link": "https://cafe.naver.com/alarmi/12373",
+    "cafe": "알 람",
+    "q": "9070XT",
+    "title": "9800x3d 9070xt 2tb 와 9950x3d 5090 64gb 2tb (가격별상이)",
+    "desc": "[구매하러가기 링크] 9800x3d 9070xt 2tb 와 9950x3d 5090 64gb 2tb 결제금액 가격별상이 - 본 글에는 제휴(파트너스) 링크가 포함될 수 있습니다. - 링크를 통해 구매가 발생하면 일정 수수료를 받습니다. - 가격/재고... ",
+    "pc": false,
+    "part": true
+   },
+   {
+    "link": "https://cafe.naver.com/v9850/47236",
+    "cafe": "핫딜당",
+    "q": "9070 GRE",
+    "title": "[G마켓(꼭)] (대박급) GIGABYTE 라데온 RX 9070 GRE GAMING OC D6 12GB 피씨디렉트 (체감....",
+    "desc": "GIGABYTE 라데온 RX 9070 GRE GAMING OC D6 12GB 피씨디렉트 ▼ 16% [ 쿠폰할인] - 월첫세일 PC 8% 쿠폰: -79,200원 - 5% 중복할인 쿠폰: -5,000원 [ 카드할인] - 스마일페이 X 삼성 / 지마켓꼭현대 / IBK나라사랑9% : 824,2",
+    "pc": false,
+    "part": true
+   },
+   {
+    "link": "https://cafe.naver.com/hotdealcompony/8364",
+    "cafe": "핫딜컴퍼니",
+    "q": "9070 GRE",
+    "title": "AMD 7500X3D / DDR5 32GB / RX 9070 GRE / SSD 1TB 가성비 게이밍 추천 PC 조건에서 2,215,300....",
+    "desc": "AMD 7500X3D / DDR5 32GB / RX 9070 GRE / SSD 1TB 가성비 게이밍 추천 PC [구매하러가기 링크] 조건만 맞으면 체감가가 괜찮게 나오는 딜입니다. 결제금액 2,215,300 원 - 본 글에는 제휴(파트너스) 링크가 포함될 수 있습니다.... ",
+    "pc": false,
+    "part": true
+   },
+   {
+    "link": "https://cafe.naver.com/alarmi/8575",
+    "cafe": "알 람",
+    "q": "9070 GRE",
+    "title": "AMD 7500X3D / DDR5 32GB / RX 9070 GRE / SSD 1TB 가성비 게이밍 추천 PC (2,215,300원)",
+    "desc": "[구매하러가기 링크] AMD 7500X3D / DDR5 32GB / RX 9070 GRE / SSD 1TB 가성비 게이밍 추천 PC 결제금액 2,215,300 원 - 본 글에는 제휴(파트너스) 링크가 포함될 수 있습니다. - 링크를 통해 구매가 발생하면 일정... ",
+    "pc": false,
+    "part": true
+   },
+   {
+    "link": "https://cafe.naver.com/alarmi/6944",
+    "cafe": "알 람",
+    "q": "9070 GRE",
+    "title": "7500F + 9070 GRE 12GB + 32GB + 1TB 완본체 (카드1,990,000원)",
+    "desc": "[구매하러가기 링크] 7500F + 9070 GRE 12GB + 32GB + 1TB 완본체 결제금액 1,990,000 원 - 본 글에는 제휴(파트너스) 링크가 포함될 수 있습니다. - 링크를 통해 구매가 발생하면 일정 수수료를 받습니다. - 가격/재고... ",
+    "pc": true,
+    "part": true
+   },
+   {
+    "link": "https://cafe.naver.com/hdmonster/11374",
+    "cafe": "핫딜몬 - 매일 업데이트되는 신선한 핫딜 최저가 정보",
+    "q": "5070",
+    "title": "[추가인하/218만]하이퍼엑스 오멘 16 라이젠9 8940HX / RTX5070 / 512GB / 24GB / 16-ap106....",
+    "desc": "====================== 하이퍼엑스 오멘 16 R9-8940HX / RTX5070 / 512GB / 24GB 16\" WQXGA / 500nit / sRGB 100% / 240Hz 2.45kg 강력한 성능의 라이젠 드래곤레인지 8940HX와 RTX5070조합으로 고사양 게",
+    "pc": false,
+    "part": true
+   },
+   {
+    "link": "https://cafe.naver.com/k5hev/179866",
+    "cafe": "핫딜톡 - 쿠팡 지마켓 토스 실시간 사이트 특가 채널 모음 펨코",
+    "q": "14400F",
+    "title": "에스티컴퓨터 2026 게임용 조립PC 코어i5 인텔 14세대 지포스 RTX 5060, 512GB, 16GB,....",
+    "desc": "에스티컴퓨터 2026 게임용 조립PC 코어i5 인텔 14세대 지포스 RTX 5060, 512GB, 16GB, Free DOS, 코어i5-14400F 가격 - 현재가: 1,221,090원 상세 스펙 및 구매 정보 확인하기 https://link.coupang.com... ",
+    "pc": true,
+    "part": true
+   },
+   {
+    "link": "https://cafe.naver.com/hdmonster/11305",
+    "cafe": "핫딜몬 - 매일 업데이트되는 신선한 핫딜 최저가 정보",
+    "q": "14400F",
+    "title": "[핫딜/117.7만]파이온 2026 게임용 조립PC 코어i5 인텔 14세대 지포스 RTX 5060 코....",
+    "desc": "구매 링크 바로가기 ------------------------------------------------------------------- 핫딜, 특가, 최저가 정보를 제공하는 카페입니다. 가입해두시면 도움이 되실거예요 :)",
+    "pc": true,
+    "part": true
+   },
+   {
+    "link": "https://cafe.naver.com/hdmonster/11257",
+    "cafe": "핫딜몬 - 매일 업데이트되는 신선한 핫딜 최저가 정보",
+    "q": "14400F",
+    "title": "[대박딜/135만]에스티컴퓨터 게이밍 PC RTX5060Ti / i5-14400F / 512GB / 16GB / STCP-S1",
+    "desc": "RTX5060Ti 모델 중에 가장 저렴한것 같네요~ 이거 비교사이트에서 견적 내려면 가격 훨씬 올라갑니다 구매 링크 바로가기 ------------------------------------------------------------------- 핫딜, 특가, 최저가 정보를 제공하는..",
+    "pc": true,
+    "part": true
+   },
+   {
+    "link": "https://cafe.naver.com/mydanga/1502",
+    "cafe": "마이단가 핫딜",
+    "q": "14400F",
+    "title": "[G마켓 7%] i5 14400F RTX5060TI 8GB+32GB+1TB 조립PC 게이밍 데스크탑 조립컴퓨터(1,439,....",
+    "desc": "상품 기본정보 상품명 i5 14400F RTX5060TI 8GB+32GB+1TB 조립PC 게이밍... i5 14400F·RTX 5060 Ti·32GB RAM·1TB SSD 구성을 갖춘 한성컴퓨터... i5 14400F RTX5060TI 8GB+32GB+1TB 조립PC 게이밍 데스크탑 조",
+    "pc": true,
+    "part": true
+   },
+   {
+    "link": "https://cafe.naver.com/blueyvq4v/4216",
+    "cafe": "핫딜 모음",
+    "q": "14400F",
+    "title": "(최종 94만)i5 14400F RTX5060TI 8GB 조립PC 게이밍 데스크탑 조립컴퓨터 인텔 4556TM",
+    "desc": "(최종 94만)i5 14400F RTX5060TI 8GB 조립PC 게이밍 데스크탑 조립컴퓨터 인텔 4556TM 강력한 성능의 게이밍... 최신 인텔 코어 i5 14400F 프로세서와 RTX 5060TI 그래픽카드가 탑재되어 고사양 게임도 부드럽게 구동할 수... ",
+    "pc": true,
+    "part": true
+   },
+   {
+    "link": "https://cafe.naver.com/gunamsamo/1416",
+    "cafe": "구리 남양주 사람들 모여라 |맛집 정보 핫딜 홍보 알바 자영업자",
+    "q": "7500F",
+    "title": "연말 데스크셋업·PC 업글 생각 있으면 컴퓨존 12월 기획전 체크해보세요 (오....",
+    "desc": "-조립PC·서피스 한정 특가 및 래플 -ASUS × 인텔 RTX 5060 Ti 탑재 조립PC 컴퓨존 단독 특가 및 '아이웍스X-0332 (7500F / 5060Ti)' 899,000원 래플 이벤트 -수능 해방 × 블프 조립PC 최대 15% 할인 마이크로소프트... ",
+    "pc": true,
+    "part": false
+   }
+  ]
+ }
 }
