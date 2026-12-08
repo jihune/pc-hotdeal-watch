@@ -1,0 +1,376 @@
+{
+ "last": "2026-12-08T16:24+09:00",
+ "error": "",
+ "snap": {
+  "gpu": {
+   "GeForce RTX 5090": {
+    "code": "5090",
+    "fps1440": 167.3,
+    "pct": "100.0%"
+   },
+   "GeForce RTX 4090": {
+    "code": "4090",
+    "fps1440": 143.4,
+    "pct": "85.7%"
+   },
+   "GeForce RTX 5080": {
+    "code": "5080",
+    "fps1440": 128.3,
+    "pct": "76.7%"
+   },
+   "Radeon RX 7900 XTX": {
+    "code": "7900XTX",
+    "fps1440": 122.3,
+    "pct": "73.1%"
+   },
+   "GeForce RTX 4080 Super": {
+    "code": "4080SUPER",
+    "fps1440": 118.6,
+    "pct": "70.9%"
+   },
+   "GeForce RTX 4080": {
+    "code": "4080",
+    "fps1440": 117.5,
+    "pct": "70.3%"
+   },
+   "GeForce RTX 5070 Ti": {
+    "code": "5070TI",
+    "fps1440": 116.8,
+    "pct": "69.8%"
+   },
+   "Radeon RX 9070 XT": {
+    "code": "9070XT",
+    "fps1440": 116.5,
+    "pct": "69.7%"
+   },
+   "Radeon RX 7900 XT": {
+    "code": "7900XT",
+    "fps1440": 108.0,
+    "pct": "64.6%"
+   },
+   "GeForce RTX 4070 Ti Super": {
+    "code": "4070TISUPER",
+    "fps1440": 104.0,
+    "pct": "62.1%"
+   },
+   "Radeon RX 9070": {
+    "code": "9070",
+    "fps1440": 104.0,
+    "pct": "62.1%"
+   },
+   "GeForce RTX 3090 Ti": {
+    "code": "3090TI",
+    "fps1440": 99.9,
+    "pct": "59.7%"
+   },
+   "GeForce RTX 4070 Ti": {
+    "code": "4070TI",
+    "fps1440": 97.9,
+    "pct": "58.6%"
+   },
+   "GeForce RTX 5070": {
+    "code": "5070",
+    "fps1440": 96.4,
+    "pct": "57.6%"
+   },
+   "GeForce RTX 3090": {
+    "code": "3090",
+    "fps1440": 91.5,
+    "pct": "54.7%"
+   },
+   "GeForce RTX 4070 Super": {
+    "code": "4070SUPER",
+    "fps1440": 91.2,
+    "pct": "54.5%"
+   },
+   "Radeon RX 6950 XT": {
+    "code": "6950XT",
+    "fps1440": 89.5,
+    "pct": "53.5%"
+   },
+   "GeForce RTX 3080 Ti": {
+    "code": "3080TI",
+    "fps1440": 89.1,
+    "pct": "53.3%"
+   },
+   "Radeon RX 9070 GRE": {
+    "code": "9070GRE",
+    "fps1440": 86.6,
+    "pct": "51.8%"
+   },
+   "Radeon RX 7800 XT": {
+    "code": "7800XT",
+    "fps1440": 84.7,
+    "pct": "50.7%"
+   },
+   "Radeon RX 6900 XT": {
+    "code": "6900XT",
+    "fps1440": 83.9,
+    "pct": "50.2%"
+   },
+   "GeForce RTX 3080": {
+    "code": "3080",
+    "fps1440": 82.0,
+    "pct": "49.0%"
+   },
+   "Radeon RX 6800 XT": {
+    "code": "6800XT",
+    "fps1440": 79.6,
+    "pct": "47.6%"
+   },
+   "GeForce RTX 4070": {
+    "code": "4070",
+    "fps1440": 77.8,
+    "pct": "46.5%"
+   },
+   "GeForce RTX 5060 Ti 16GB": {
+    "code": "5060TI16",
+    "fps1440": 73.4,
+    "pct": "43.9%"
+   },
+   "Radeon RX 7700 XT": {
+    "code": "7700XT",
+    "fps1440": 72.7,
+    "pct": "43.4%"
+   },
+   "Radeon RX 9060 XT 16GB": {
+    "code": "9060XT",
+    "fps1440": 67.3,
+    "pct": "40.2%"
+   },
+   "GeForce RTX 5060 Ti 8GB": {
+    "code": "5060TI",
+    "fps1440": 68.6,
+    "pct": "41.0%"
+   },
+   "GeForce RTX 3070 Ti": {
+    "code": "3070TI",
+    "fps1440": 66.9,
+    "pct": "40.0%"
+   },
+   "Radeon RX 9060 XT 8GB": {
+    "code": "9060XT8",
+    "fps1440": 62.5,
+    "pct": "37.3%"
+   },
+   "GeForce RTX 4060 Ti 16GB": {
+    "code": "4060TI",
+    "fps1440": 60.5,
+    "pct": "36.2%"
+   },
+   "Radeon RX 7600 XT": {
+    "code": "7600XT",
+    "fps1440": 50.2,
+    "pct": "30.0%"
+   },
+   "GeForce RTX 3070": {
+    "code": "3070",
+    "fps1440": 58.2,
+    "pct": "34.8%"
+   },
+   "GeForce RTX 4060 Ti 8GB": {
+    "code": "4060TI",
+    "fps1440": 58.9,
+    "pct": "35.2%"
+   },
+   "Radeon RX 6750 XT": {
+    "code": "6750XT",
+    "fps1440": 57.6,
+    "pct": "34.4%"
+   },
+   "GeForce RTX 5060": {
+    "code": "5060",
+    "fps1440": 59.8,
+    "pct": "35.8%"
+   },
+   "Radeon RX 6700 XT": {
+    "code": "6700XT",
+    "fps1440": 54.3,
+    "pct": "32.5%"
+   },
+   "Intel Arc B580": {
+    "code": "ARCB580",
+    "fps1440": 50.7,
+    "pct": "30.3%"
+   },
+   "GeForce RTX 3060 Ti": {
+    "code": "3060TI",
+    "fps1440": 51.0,
+    "pct": "30.5%"
+   },
+   "GeForce RTX 4060": {
+    "code": "4060",
+    "fps1440": 47.6,
+    "pct": "28.4%"
+   },
+   "Radeon RX 7600": {
+    "code": "7600",
+    "fps1440": 45.4,
+    "pct": "27.2%"
+   },
+   "GeForce RTX 5050": {
+    "code": "5050",
+    "fps1440": 45.2,
+    "pct": "27.1%"
+   },
+   "Intel Arc B570": {
+    "code": "ARCB570",
+    "fps1440": 44.3,
+    "pct": "26.5%"
+   },
+   "GeForce RTX 3060 12GB": {
+    "code": "",
+    "fps1440": 41.9,
+    "pct": "25.0%"
+   },
+   "Radeon RX 6650 XT": {
+    "code": "6650XT",
+    "fps1440": 38.0,
+    "pct": "22.7%"
+   },
+   "Radeon RX 6600 XT": {
+    "code": "6600XT",
+    "fps1440": 40.7,
+    "pct": "24.3%"
+   },
+   "Radeon RX 6600": {
+    "code": "6600",
+    "fps1440": 24.8,
+    "pct": "14.9%"
+   },
+   "GeForce RTX 3050": {
+    "code": "3050",
+    "fps1440": 29.8,
+    "pct": "17.8%"
+   }
+  },
+  "cpu": {
+   "Ryzen 7 9850X3D ($500)": {
+    "code": "9850X3D",
+    "score1080": 100.0
+   },
+   "Ryzen 7 9800X3D ($480)": {
+    "code": "9800X3D",
+    "score1080": 97.0
+   },
+   "Ryzen 9 9950X3D ($700)": {
+    "code": "9950X3D",
+    "score1080": 95.7
+   },
+   "Ryzen 9 9900X3D ($600)": {
+    "code": "9900X3D",
+    "score1080": 86.9
+   },
+   "Ryzen 7 7800X3D ($450)": {
+    "code": "7800X3D",
+    "score1080": 85.6
+   },
+   "Ryzen 9 7950X3D ($700)": {
+    "code": "7950X3D",
+    "score1080": 83.9
+   },
+   "Ryzen 5 7600X3D ($300)": {
+    "code": "7600X3D",
+    "score1080": 80.6
+   },
+   "Core i9-14900K ($550)": {
+    "code": "14900K",
+    "score1080": 78.2
+   },
+   "Core Ultra 7 270K Plus ($300)": {
+    "code": "270K",
+    "score1080": 77.5
+   },
+   "Ryzen 7 7900X3D ($600)": {
+    "code": "7900X3D",
+    "score1080": 77.1
+   },
+   "Ryzen 9 9950X ($650)": {
+    "code": "9950X",
+    "score1080": 76.9
+   },
+   "Core i9-13900K ($590)": {
+    "code": "13900K",
+    "score1080": 76.8
+   },
+   "Core i7-14700K ($410)": {
+    "code": "14700K",
+    "score1080": 76.4
+   },
+   "Core i7-13700K ($410)": {
+    "code": "13700K",
+    "score1080": 75.8
+   },
+   "Ryzen 9 9900X ($500)": {
+    "code": "9900X",
+    "score1080": 73.9
+   },
+   "Core Ultra 5 250K Plus ($200)": {
+    "code": "250K",
+    "score1080": 73.3
+   },
+   "Core i5-14600K ($320)": {
+    "code": "14600K",
+    "score1080": 72.8
+   },
+   "Ryzen 5 9600X ($280)": {
+    "code": "9600X",
+    "score1080": 72.6
+   },
+   "Core Ultra 9 285K ($590)": {
+    "code": "285K",
+    "score1080": 71.8
+   },
+   "Ryzen 9 7950X ($700)": {
+    "code": "7950X",
+    "score1080": 71.0
+   },
+   "Core i5-13600K ($320)": {
+    "code": "13600K",
+    "score1080": 70.9
+   },
+   "Ryzen 7 7700X ($400)": {
+    "code": "7700X",
+    "score1080": 70.6
+   },
+   "Core Ultra 7 265K ($400)": {
+    "code": "265K",
+    "score1080": 70.3
+   },
+   "Ryzen 9 7900X ($550)": {
+    "code": "7900X",
+    "score1080": 69.2
+   },
+   "Ryzen 5 7600X ($300)": {
+    "code": "7600X",
+    "score1080": 67.3
+   },
+   "Core Ultra 5 245K ($320)": {
+    "code": "245K",
+    "score1080": 67.1
+   },
+   "Core i7-12700K ($410)": {
+    "code": "12700K",
+    "score1080": 65.8
+   },
+   "Core Ultra 5 225 ($183)": {
+    "code": "225",
+    "score1080": 62.5
+   },
+   "Core i5-12600K ($290)": {
+    "code": "12600K",
+    "score1080": 60.8
+   },
+   "Core i5-14400 ($220)": {
+    "code": "14400",
+    "score1080": 58.0
+   }
+  }
+ },
+ "cand": [],
+ "src": {
+  "gpu": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+  "cpu": "https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html"
+ },
+ "note": "Tom's 값은 참고용 원자료예요. 지수는 Claude가 기존 방식(Tom's+TPU 평균 등, 16·18번 문서)으로 정해 data/verify.py에 반영해요."
+}
