@@ -1,0 +1,24 @@
+# 일회성 시험(이 브랜치 push만, PR 전에 지움)
+name: ocr-selftest
+on:
+  push:
+    branches: [claude/project-thread-wggb1b]
+    paths: ['ocr_test/selftest.py']
+permissions:
+  contents: read
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - run: pip install --quiet beautifulsoup4==4.12.3
+      - name: 시험
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 ocr_test/selftest.py 2>&1 | grep -v -i "warn" | tee out.txt
+      - name: 결과를 실패 메시지로 보이기(check-runs API로 읽음)
+        run: |
+          python3 -c "
+          import json; t=open('out.txt',encoding='utf-8').read()[-3500:]
+          print('::notice title=selftest::'+t.replace('%','%25').replace('\r','').replace('\n','%0A'))"
