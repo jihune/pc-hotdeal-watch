@@ -107,9 +107,14 @@ def score_cfg(c, q, R, parse, scorer, intel, today, n_cfg, low=None):
     ram = 'D4' if 'DDR4' in rtype else 'D5-4800' if 'DDR5' in rtype and num(c.get('ram_clock')) == 4800 else 'D5' if 'DDR5' in rtype else rt
     sale, card, rew, tl = num(c.get('price_sale')), num(c.get('card_discount')) or 0, num(c.get('reward')) or 0, num(c.get('price_title_like'))
     P0 = q.get('price') or 0
-    eff = sale - card - rew if sale else (tl or P0)
-    basis = f"판매가 {sale}만 − 카드 {card} − 적립 {rew}" if sale else ('글쓴이 체감가' if tl else '제목 가격')
-    if P0 and n_cfg == 1 and not (0.6 * P0 <= eff <= 1.4 * P0): basis = f'제목 가격(계산 {eff:.1f}만이 제목과 너무 달라서)'; eff = P0
+    # 체감가(DB와 같은 방식: 카드할인·적립·리뷰 캐시를 뺀 가장 낮은 가격). 계산값·글쓴이 체감가·(한 구성 글이면) 제목 가격 중 가장 낮은 값,
+    # 단 다른 값의 60% 밑으로 튀는 값(오독)은 버려요.
+    cands = [(sale - card - rew, f"판매가 {sale}만 − 카드 {card} − 적립 {rew}")] if sale else []
+    if tl: cands.append((tl, '글쓴이 체감가'))
+    if P0 and n_cfg == 1: cands.append((P0, '제목 가격'))
+    top = max([x for x, _ in cands] or [0])
+    cands = [(x, b) for x, b in cands if x >= 0.6 * top]
+    eff, basis = min(cands) if cands else (P0, '제목 가격')
     intel_cpu = cpu in intel
     bpt, btag, bu = board_pt(R, c.get('board'), intel_cpu)
     spt, stag, su = ssd_pt(R, c.get('ssd'), c.get('ssd_type'))

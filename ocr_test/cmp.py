@@ -35,6 +35,7 @@ for k in ids:
     if res is None: line.append(f'  Gemini 실패 {note}')
     else:
         for r in res['rows']:
+            if r.get('skip'): line.append('  원문: ' + json.dumps([{k: c.get(k) for k in ('name', 'cpu', 'gpu', 'ram_total_gb')} for c in res['raw'].get('configs', [])], ensure_ascii=False)[:400])
             line.append(f"  Gemini({note}): {r.get('skip') or ''} 점수 {r.get('score')} 가격 {r.get('price')} {r.get('cpu')}+{r.get('gpu')} 보드 {r.get('board')} AS {r.get('as_')} 사양 {r.get('spec')} 파워 {r.get('psu')} SSD {r.get('ssd')} 기타 {r.get('oth')} | {r.get('tags')} | {r.get('basis')}")
     line.append('  DB 부품: ' + db['parts'][:160])
     out.append('\n'.join(line)); print(out[-1], flush=True)
