@@ -101,7 +101,7 @@ def jina(url, alt=False):
     hd = {'User-Agent': UA, 'X-Respond-With': 'markdown'}
     key = os.environ.get('JINA_API_KEY', '').strip()
     if key: hd['Authorization'] = 'Bearer ' + key
-    if alt: hd['X-With-Generated-Alt'] = 'true'
+    if alt and key: hd['X-With-Generated-Alt'] = 'true'   # 이미지 설명은 키가 있어야 됨(키 없으면 401, 2026-12-08 첫 실행)
     code, txt = http('https://r.jina.ai/' + url, hd, timeout=45)
     return code, txt
 
@@ -120,7 +120,7 @@ def jina_run():
         msgs.append(f'{name} 목록 {"성공" if ok else "실패"}(HTTP {code}, 글 링크 {n}개)')
         time.sleep(random.uniform(6, 12))
         if code in (403, 429, 451) or (code != 200 and 'rate' in txt.lower()): break
-        if not ok or name not in bt: continue
+        if name not in bt: continue   # 목록이 막혀도 본문은 따로 시험
         code, txt = jina(bt[name], alt=True)
         blk = BLOCKW.search(txt[:5000]); imgs = len(re.findall(r'!\[', txt)); alts = len(re.findall(r'!\[Image \d+: [^\]]{8,}', txt))
         ok = code == 200 and len(txt) > 800 and not blk
