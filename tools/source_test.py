@@ -7,7 +7,7 @@
 # - Parallel Search·Exa(검색 MCP, 키 없는 무료 등급): 검색으로 커뮤니티 글이 잡히는지, 막힌 본문을 읽는지(2026-12-08 사용자 추가).
 # 결과: state/source_test.json(기록), state/시험-네이버-Jina.md(요약).
 # - 공개 핫딜 모음 피드(2026-12-08 추가, --only=feeds): 핫딜시트 RSS(hotdealsheet.com)·텔레그램 @hotdeal_kr 공개 미리보기가 러너에서 열리는지, PC 글이 얼마나 잡히는지.
-import os, sys, re, json, time, random, urllib.request, urllib.parse, urllib.error, datetime as dt
+import html, os, sys, re, json, time, random, urllib.request, urllib.parse, urllib.error, datetime as dt
 
 REPO = os.environ.get('PCDEAL_REPO') or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ST = os.path.join(REPO, 'state')
@@ -117,6 +117,36 @@ def naver_fresh():
             time.sleep(random.uniform(1, 2))
     S['naver_fresh'] = res
     return f'네이버 최신: 호출 {len(res)}번'
+
+
+# ---------- 1-3. 네이버 핫딜 카페 검토(2026-12-08, --only=navercafe) ----------
+# 핫딜 재게시 카페(카페 이름에 핫딜·특가·최저가·할인·알람)에 완본체 글이 실제로 있는지, 우리 수집과 겹치는지 보려고
+# PC 키워드 여러 개를 최신순·정확도순으로 검색해 그 카페들 글만 모음(제목·링크·카페). 한 번만 실행.
+DEALCAFE = re.compile(r'핫딜|특가|최저가|할인|알\s*람|딜\b|지름', re.I)
+def naver_cafe_review():
+    cid, sec = os.environ.get('NAVER_CLIENT_ID', '').strip(), os.environ.get('NAVER_CLIENT_SECRET', '').strip()
+    if not cid or not sec: return '네이버 카페 검토: 키 없음'
+    hd = {'X-NCP-APIGW-API-KEY-ID': cid, 'X-NCP-APIGW-API-KEY': sec, 'User-Agent': UA}
+    from collections import Counter
+    cafes, rows, calls = Counter(), {}, 0
+    for q in ['완본체', '본체 특가', '조립PC', '게이밍PC', '게이밍 컴퓨터', '7800X3D', '9800X3D', '9070XT', '9070 GRE', '9070', '5060Ti', '5070', '14400F', '7500F']:
+        for sort in ('date', 'sim'):
+            url = 'https://naverapihub.apigw.ntruss.com/search/v1/cafearticle?' + urllib.parse.urlencode(dict(query=q, display=100, sort=sort))
+            code, body = http(url, hd); calls += 1
+            if code != 200:
+                S.setdefault('naver_cafe', {})['err'] = f'{q} {sort} HTTP {code} {body[:100]}'
+                if code in (401, 403, 429): break
+                continue
+            for it in json.loads(body).get('items', []):
+                name = it.get('cafename', ''); link = it.get('link', '')
+                if not DEALCAFE.search(name): continue
+                cafes[name + ' | ' + it.get('cafeurl', '')] += 1
+                t = re.sub(r'<[^>]+>', '', it.get('title', '')); d = re.sub(r'<[^>]+>', '', it.get('description', ''))
+                rows.setdefault(link, dict(link=link, cafe=name, q=q, title=html.unescape(t)[:120], desc=html.unescape(d)[:160],
+                                           pc=bool(PCW.search(t) or PCW.search(d)), part=bool(PART.search(t))))
+            time.sleep(random.uniform(1, 2))
+    S['naver_cafe'] = dict(at=NOW.isoformat(timespec='minutes'), calls=calls, cafes=cafes.most_common(30), rows=list(rows.values()))
+    return f'네이버 카페 검토: 호출 {calls}번, 핫딜류 카페 글 {len(rows)}개'
 
 
 # ---------- 2. Jina Reader ----------
@@ -341,6 +371,13 @@ def report():
         if x['http'] != 200: L.append(f'- {x["api"]} "{x["q"]}": HTTP {x["http"]} {str(x.get("note", ""))[:80]}'); continue
         L.append(f'- {x["api"]} "{x["q"]}": {x["n"]}건, 최근 3일 {x["fresh"]}건, PC 글 {x["pc"]}건, 많이 나온 곳 {x["who"][:5]}')
         for y in x['fresh_pc'][:6]: L.append(f'  - {y["d"]} {y["who"]} {y["title"]} {y["link"]}' + (' (수집에 없던 글)' if y['new'] else ''))
+    NC = S.get('naver_cafe')
+    if NC and NC.get('rows') is not None:
+        L += ['', f'## 네이버 핫딜류 카페 검토 ({NC["at"][5:16].replace("T", " ")}, 호출 {NC["calls"]}번)', '', '카페별 글 수: ' + ', '.join(f'{c} {n}' for c, n in NC['cafes'][:15]), '']
+        pcs = [x for x in NC['rows'] if x['pc'] and x['part']]
+        L.append(f'PC 부품명과 본체·완본 등이 함께 보이는 글 {len(pcs)}개:')
+        for x in pcs[:80]: L.append(f'- [{x["cafe"][:12]}] {x["title"]} {x["link"]}')
+        if NC.get('err'): L.append(f'오류: {NC["err"]}')
     L += ['', '## Jina Reader (막힌 사이트 목록·본문)', '']
     R = J['results']
     if not R:
@@ -380,7 +417,7 @@ if __name__ == '__main__':
         if last and S.get('mcp') and (NOW - dt.datetime.fromisoformat(last)).total_seconds() < EVERY_H * 3600 - 600: print('3시간 안 됨, 건너뜀'); raise SystemExit   # 검색 MCP를 처음 붙인 뒤 첫 실행은 바로
     out = []
     only = next((a.split('=', 1)[1] for a in sys.argv if a.startswith('--only=')), 'all')
-    FN = {'naver': naver, 'naverfresh': naver_fresh, 'jina': jina_run, 'mcp': mcp_run, 'feeds': feeds_run}
+    FN = {'naver': naver, 'naverfresh': naver_fresh, 'navercafe': naver_cafe_review, 'jina': jina_run, 'mcp': mcp_run, 'feeds': feeds_run}
     for f in ([FN[k] for k in only.split(',') if k in FN] if only != 'all' else (naver, jina_run, mcp_run, feeds_run)):
         try: out.append(f())
         except Exception as e: out.append(f'{f.__name__} 오류: {e}')
