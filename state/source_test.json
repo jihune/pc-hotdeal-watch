@@ -1,7 +1,7 @@
 {
  "naver": {
-  "runs": 1,
-  "calls": 4,
+  "runs": 2,
+  "calls": 8,
   "errors": [],
   "found": {
    "quasarzone.com/2352603": {
@@ -3963,11 +3963,1011 @@
     "pc": false,
     "new": true,
     "date": "20260805"
+   },
+   "shop.danawa.com/3141192": {
+    "link": "https://shop.danawa.com/pcshop/?controller=brandPCBlog&methods=main&representProductSeq=3141192",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "search.11st.co.kr/MW/search?searchKeyword=5060ti32gb": {
+    "link": "https://search.11st.co.kr/MW/search?searchKeyword=5060ti32gb",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "dealbago.com/3225698": {
+    "link": "https://dealbago.com/deal/3225698",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "fmkorea.com/10368791336": {
+    "link": "https://www.fmkorea.com/10368791336?cpage=1",
+    "site": "펨코",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": false,
+    "new": false,
+    "date": ""
+   },
+   "prod.danawa.com/81749939": {
+    "link": "https://prod.danawa.com/info/?pcode=81749939",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "11st.co.kr/8323707151": {
+    "link": "https://www.11st.co.kr/products/8323707151",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "saleplaza.com/11516": {
+    "link": "https://saleplaza.com/11516",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "itempage3.auction.co.kr/210332723": {
+    "link": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=C210332723",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "coitcom.co.kr/2675161048": {
+    "link": "https://www.coitcom.co.kr/shop/item.php?it_id=2675161048",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "fleamarket.naver.com/market-products/01KGKHWMRGS66VRYA6S18H73AG": {
+    "link": "https://fleamarket.naver.com/market-products/01KGKHWMRGS66VRYA6S18H73AG",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "web.joongna.com/232013181": {
+    "link": "https://web.joongna.com/product/232013181",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "search.11st.co.kr/205060": {
+    "link": "https://search.11st.co.kr/MW/search?searchKeyword=%EC%95%84%EC%8B%B8%EC%BB%B4%207800x3d%205060ti",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "e-himart.co.kr/0064528836": {
+    "link": "https://www.e-himart.co.kr/app/goods/goodsDetail?goodsNo=0064528836",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "prod.danawa.com/91421297": {
+    "link": "https://prod.danawa.com/info/?pcode=91421297",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "mypcshop.co.kr/2781742851": {
+    "link": "https://www.mypcshop.co.kr/shop/item.php?it_id=2781742851",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "nexpc.co.kr/3711023": {
+    "link": "https://www.nexpc.co.kr/renewal/goods_main/detail.php?gid=3711023",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "prod.danawa.com/33430865": {
+    "link": "https://prod.danawa.com/info/?pcode=33430865",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "e-himart.co.kr/0021467670": {
+    "link": "https://www.e-himart.co.kr/app/goods/goodsDetail?goodsNo=0021467670",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "fmkorea.com/10572651534": {
+    "link": "https://www.fmkorea.com/10572651534",
+    "site": "펨코",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": false,
+    "new": false,
+    "date": ""
+   },
+   "nexpc.co.kr/3711099": {
+    "link": "https://www.nexpc.co.kr/renewal/goods_main/detail.php?gid=3711099",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "shop.danawa.com/3112972": {
+    "link": "https://shop.danawa.com/pcshop/?controller=brandPCBlog&methods=main&representProductSeq=3112972",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "search.11st.co.kr/MW/search?searchKeyword=5060ti%20pc": {
+    "link": "https://search.11st.co.kr/MW/search?searchKeyword=5060ti%20pc",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "etoland.co.kr/9151718": {
+    "link": "https://etoland.co.kr/b/hotdeal/view/%EC%95%84%EC%8B%B8%EC%BB%B4-intel-14400f43rtx5060ti-8g4332gb431tb-%EC%A1%B0%EB%A6%BDpc-%EA%B2%8C%EC%9D%B4%EB%B0%8D%EC%BB%B4%ED%93%A8%ED%84%B0-9151718",
+    "site": "이토랜드",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "falldeal.com/deal/digital/post/PmZyPJ3z": {
+    "link": "https://falldeal.com/deal/digital/post/PmZyPJ3z",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "dasaja.co.kr/493606": {
+    "link": "https://dasaja.co.kr/saja_korea/493606",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "falldeal.com/deal/digital/post/R368NVEy": {
+    "link": "https://falldeal.com/deal/digital/post/R368NVEy",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "superstore.co.kr/main/main.html": {
+    "link": "https://www.superstore.co.kr/main/main.html",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "search.11st.co.kr/MW/search?searchKeyword=%EA%B2%8C%EC%9D%B4%EB%B0%8D%EC%BB%B4%ED%93%A8%ED%84%B0+5060ti": {
+    "link": "https://search.11st.co.kr/MW/search?searchKeyword=%EA%B2%8C%EC%9D%B4%EB%B0%8D%EC%BB%B4%ED%93%A8%ED%84%B0+5060ti",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "fmkorea.com/8624098179": {
+    "link": "https://www.fmkorea.com/8624098179",
+    "site": "펨코",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "prod.danawa.com/77963135": {
+    "link": "https://prod.danawa.com/info/?pcode=77963135",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "prod.danawa.com/77963183": {
+    "link": "https://prod.danawa.com/vssearch/?productCodes=77963183",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "jooyonshop.co.kr/1000002336": {
+    "link": "https://www.jooyonshop.co.kr/goods/goods_view.php?goodsNo=1000002336",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "e-himart.co.kr/0073377457": {
+    "link": "https://www.e-himart.co.kr/app/goods/goodsDetail?goodsNo=0073377457",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "hotduk.com/110585": {
+    "link": "https://hotduk.com/deal/110585",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "deobseog.com/563499970": {
+    "link": "https://www.deobseog.com/deals/de563499970a5555",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "moidang.com/Sp/Community.php?w=View&BgId=5&BoId=903": {
+    "link": "https://www.moidang.com/Sp/Community.php?w=View&BgId=5&BoId=903",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "prod.danawa.com/77963186": {
+    "link": "https://prod.danawa.com/info/?pcode=77963186",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "e-himart.co.kr/0048580828": {
+    "link": "https://www.e-himart.co.kr/app/goods/goodsDetail?goodsNo=0048580828",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "e-himart.co.kr/0014953696": {
+    "link": "https://www.e-himart.co.kr/app/goods/goodsDetail?goodsNo=0014953696",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "shop.danawa.com/3169217": {
+    "link": "https://shop.danawa.com/pcshop/?controller=brandPCBlog&methods=main&representProductSeq=3169217",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "deobseog.com/0656946": {
+    "link": "https://www.deobseog.com/deals/4af85f56a0656946",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "stores.auction.co.kr/tammuz": {
+    "link": "https://stores.auction.co.kr/tammuz",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "prod.danawa.com/91421210": {
+    "link": "https://prod.danawa.com/info/?pcode=91421210",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "shop.danawa.com/3156094": {
+    "link": "https://shop.danawa.com/pcshop/?controller=brandPCBlog&methods=main&representProductSeq=3156094",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "prod.danawa.com/123993851": {
+    "link": "https://prod.danawa.com/info/?pcode=123993851",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "mshop.danawa.com/31820739": {
+    "link": "https://mshop.danawa.com/mobile/?controller=boardComponent&methods=assemblyGallery&orderGoodsSeq=31820739",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "hotduk.com/102238": {
+    "link": "https://hotduk.com/deal/102238",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "shop.danawa.com/3102367": {
+    "link": "https://shop.danawa.com/pcshop/?controller=brandPCBlog&methods=main&representProductSeq=3102367",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "etoland.co.kr/9449903": {
+    "link": "https://etoland.co.kr/b/hotdeal/view/i5-14400f-rtx-5060-ti-32gb-1tb-%EA%B2%8C%EC%9D%B4%EB%B0%8Dpc-9449903",
+    "site": "이토랜드",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "falldeal.com/deal/digital/post/ymX7vO3R": {
+    "link": "https://falldeal.com/deal/digital/post/ymX7vO3R",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "zod.kr/8503012": {
+    "link": "https://zod.kr/deal/8503012",
+    "site": "조드",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": false,
+    "new": false,
+    "date": ""
+   },
+   "bunjang.co.kr/423159376": {
+    "link": "https://m.bunjang.co.kr/products/423159376",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "prod.danawa.com/33430763": {
+    "link": "https://prod.danawa.com/info/?pcode=33430763",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/2356287": {
+    "link": "https://quasarzone.com/bbs/qf_hwjoin/views/2356287",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "prod.danawa.com/33430949": {
+    "link": "https://prod.danawa.com/info/?pcode=33430949",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "e-himart.co.kr/0063604296": {
+    "link": "https://www.e-himart.co.kr/app/goods/goodsDetail?goodsNo=0063604296",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "search.11st.co.kr/252014400": {
+    "link": "https://search.11st.co.kr/pc/total-search?kwd=Intel%252014400F%2520RTX5060Ti",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/1930423": {
+    "link": "https://quasarzone.com/bbs/qb_saleinfo/views/1930423",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "e-himart.co.kr/0070427564": {
+    "link": "https://www.e-himart.co.kr/app/goods/goodsDetail?goodsNo=0070427564",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "item.gmarket.co.kr/4739571755": {
+    "link": "https://item.gmarket.co.kr/Item?goodscode=4739571755",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/278144": {
+    "link": "https://quasarzone.com/bbs/qb_partnersaleinfo/views/278144",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/2481762": {
+    "link": "https://quasarzone.com/bbs/qf_hwjoin/views/2481762",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "fmkorea.com/10318725728": {
+    "link": "https://www.fmkorea.com/10318725728",
+    "site": "펨코",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": false,
+    "date": ""
+   },
+   "quasarzone.com/1933891": {
+    "link": "https://quasarzone.com/bbs/qb_saleinfo/views/1933891",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/6765824": {
+    "link": "https://quasarzone.com/bbs/qf_vga/views/6765824",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "prod.danawa.com/33430634": {
+    "link": "https://prod.danawa.com/info/?pcode=33430634",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "comlab.co.kr/2729649031": {
+    "link": "https://www.comlab.co.kr/shop/item.php?it_id=2729649031",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/2523292": {
+    "link": "https://quasarzone.com/bbs/qf_hwjoin/views/2523292",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/2383566": {
+    "link": "https://quasarzone.com/bbs/qf_hwjoin/views/2383566",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "fmkorea.com/10141704667": {
+    "link": "https://www.fmkorea.com/10141704667",
+    "site": "펨코",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": false,
+    "new": false,
+    "date": ""
+   },
+   "danawa.com/33430634": {
+    "link": "https://m.danawa.com/product/product.html?code=33430634",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "superstore.co.kr/225787": {
+    "link": "https://www.superstore.co.kr/item/item.html?pn=225787",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "e-himart.co.kr/0068159820": {
+    "link": "https://www.e-himart.co.kr/app/goods/goodsDetail?goodsNo=0068159820",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "item.gmarket.co.kr/4092762651": {
+    "link": "https://item.gmarket.co.kr/Item?goodscode=4092762651",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "fmkorea.com/10242785573": {
+    "link": "https://www.fmkorea.com/10242785573",
+    "site": "펨코",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": false,
+    "date": ""
+   },
+   "quasarzone.com/559621": {
+    "link": "https://quasarzone.com/bbs/qf_dp/views/559621",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "e-himart.co.kr/0065636338": {
+    "link": "https://www.e-himart.co.kr/app/goods/goodsDetail?goodsNo=0065636338",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "coolenjoy.net/3540408": {
+    "link": "https://coolenjoy.net/bbs/jirum/3540408",
+    "site": "쿨엔",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": false,
+    "date": ""
+   },
+   "dealbago.com/6931644": {
+    "link": "https://dealbago.com/deal/6931644",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "dealbago.com/5832355": {
+    "link": "https://dealbago.com/deal/5832355",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "prod.danawa.com/33430886": {
+    "link": "https://prod.danawa.com/info/?pcode=33430886",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "lotteon.com/2782542885": {
+    "link": "https://www.lotteon.com/p/product/LO2782542885",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "dealbago.com/7151229": {
+    "link": "https://dealbago.com/deal/7151229",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "e-himart.co.kr/0062944613": {
+    "link": "https://www.e-himart.co.kr/app/goods/goodsDetail?goodsNo=0062944613",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "shop.danawa.com/3169497": {
+    "link": "https://shop.danawa.com/pcshop/?controller=danawaPCBlog&methods=main&representProductSeq=3169497",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "comlab.co.kr/2750906945": {
+    "link": "https://www.comlab.co.kr/shop/item.php?it_id=2750906945",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/2684581": {
+    "link": "https://quasarzone.com/bbs/qf_cmr/views/2684581",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "fmkorea.com/10196799402": {
+    "link": "https://www.fmkorea.com/10196799402",
+    "site": "펨코",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": false,
+    "date": ""
+   },
+   "pc-builds.com/14400": {
+    "link": "https://pc-builds.com/ko/bottleneck-calculator/result/1w91sm/core-i5-14400f/geforce-rtx-5060/",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "superstore.co.kr/227285": {
+    "link": "https://www.superstore.co.kr/item/item.html?pn=227285",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "item.gmarket.co.kr/4616854464": {
+    "link": "https://item.gmarket.co.kr/Item?goodsCode=4616854464",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "search.11st.co.kr/MW/search?searchKeyword=rtx5060ti%20%EC%99%84%EB%B3%B8%EC%B2%B4": {
+    "link": "http://search.11st.co.kr/MW/search?searchKeyword=rtx5060ti%20%EC%99%84%EB%B3%B8%EC%B2%B4",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "fmkorea.com/9875264056": {
+    "link": "https://www.fmkorea.com/9875264056",
+    "site": "펨코",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/305828": {
+    "link": "https://quasarzone.com/bbs/qf_power/views/305828",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "dealbago.com/6931777": {
+    "link": "https://dealbago.com/deal/6931777",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "wanggapc.com/10235": {
+    "link": "https://wanggapc.com/products/10235",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "11st.co.kr/9225407317": {
+    "link": "https://www.11st.co.kr/products/9225407317",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "11st.co.kr/9433959537": {
+    "link": "https://www.11st.co.kr/products/9433959537",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "kream.co.kr/1085856": {
+    "link": "https://kream.co.kr/products/1085856",
+    "site": "기타",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "fmkorea.com/10157171321": {
+    "link": "https://www.fmkorea.com/10157171321",
+    "site": "펨코",
+    "api": "webkr",
+    "q": "14400F 5060Ti",
+    "at": "2026-12-08T15:09+09:00",
+    "pc": true,
+    "new": false,
+    "date": ""
    }
   }
  },
  "jina": {
-  "runs": 3,
+  "runs": 4,
   "results": [
    {
     "at": "2026-12-08T14:25+09:00",
@@ -4103,14 +5103,59 @@
     "links": 1,
     "chars": 4307,
     "note": "Title: 완본 핫딜 모음 | 핫구사  URL Source: https://www.hotgusa.com/search/%EC%99%84%EB%B3%B8  Markdown Content: [![Image 1: 핫구사]"
+   },
+   {
+    "at": "2026-12-08T15:09+09:00",
+    "site": "쿨엔",
+    "kind": "목록",
+    "url": "https://coolenjoy.net/bbs/jirum?sfl=wr_subject&stx=%EC%99%84%EB%B3%B8%EC%B2%B4",
+    "http": 422,
+    "ok": false,
+    "links": 0,
+    "chars": 769,
+    "note": "{\"data\":null,\"cause\":{\"log\":[\"  - navigating to \\\"https://coolenjoy.net/bbs/jirum?sfl=wr_subject&stx=%EC%99%84%EB%B3%B8%"
+   },
+   {
+    "at": "2026-12-08T15:09+09:00",
+    "site": "쿨엔",
+    "kind": "본문",
+    "url": "https://coolenjoy.net/bbs/jirum/3596901",
+    "http": 422,
+    "ok": false,
+    "chars": 652,
+    "images": 0,
+    "alt": 0,
+    "note": "{\"data\":null,\"cause\":{\"log\":[\"  - navigating to \\\"https://coolenjoy.net/bbs/jirum/3596901\\\", waiting until \\\"networkidle"
+   },
+   {
+    "at": "2026-12-08T15:09+09:00",
+    "site": "핫구사",
+    "kind": "목록",
+    "url": "https://www.hotgusa.com/search/%EC%99%84%EB%B3%B8",
+    "http": 200,
+    "ok": false,
+    "links": 1,
+    "chars": 4307,
+    "note": "Title: 완본 핫딜 모음 | 핫구사  URL Source: https://www.hotgusa.com/search/%EC%99%84%EB%B3%B8  Markdown Content: [![Image 1: 핫구사]"
+   },
+   {
+    "at": "2026-12-08T15:09+09:00",
+    "site": "지름알림",
+    "kind": "목록",
+    "url": "https://jirum-alarm.com/search?keyword=%EC%99%84%EB%B3%B8%EC%B2%B4",
+    "http": 200,
+    "ok": false,
+    "links": 0,
+    "chars": 993,
+    "note": "Target URL returned error"
    }
   ]
  },
- "rot": 3,
- "last": "2026-12-08T15:07:02+09:00",
+ "rot": 4,
+ "last": "2026-12-08T15:09:27+09:00",
  "mcp": {
   "Parallel": {
-   "runs": 2,
+   "runs": 3,
    "search": [
     {
      "at": "2026-12-08T14:32+09:00",
@@ -4134,6 +5179,14 @@
       "quasarzone.com/2553656"
      ],
      "note": ""
+    },
+    {
+     "at": "2026-12-08T15:09+09:00",
+     "q": "7800X3D 9070 완본체 핫딜",
+     "ok": true,
+     "links": 6,
+     "new": [],
+     "note": ""
     }
    ],
    "fetch": [
@@ -4154,12 +5207,21 @@
      "chars": 26649,
      "parts": true,
      "note": "{   \"extract_id\": \"extract_2be0d13e183cc74acbcc6f0006046fa6\",   \"results\": [     {       \"url\": \"https://quasarzone.com/"
+    },
+    {
+     "at": "2026-12-08T15:09+09:00",
+     "url": "https://www.fmkorea.com/10618401594",
+     "site": "펨코",
+     "ok": true,
+     "chars": 26359,
+     "parts": true,
+     "note": "{   \"extract_id\": \"extract_b4df41375a5780bcff74d554f3ca31d9\",   \"results\": [     {       \"url\": \"https://www.fmkorea.com"
     }
    ],
    "tools": "send_feedback, web_fetch, web_search"
   },
   "Exa": {
-   "runs": 2,
+   "runs": 3,
    "search": [
     {
      "at": "2026-12-08T14:32+09:00",
@@ -4182,6 +5244,14 @@
       "quasarzone.com/bbs/qb_saleinfo?page=186"
      ],
      "note": ""
+    },
+    {
+     "at": "2026-12-08T15:09+09:00",
+     "q": "7800X3D 9070 완본체 핫딜",
+     "ok": true,
+     "links": 3,
+     "new": [],
+     "note": ""
     }
    ],
    "fetch": [
@@ -4202,6 +5272,15 @@
      "chars": 4808,
      "parts": true,
      "note": "# [지마켓] 9800X3D RX9070XT 16GB+32GB+2TB 완본체 > 핫딜 | 퀘이사존 QUASARZONE URL: https://quasarzone.com/bbs/qb_saleinfo/views/2006"
+    },
+    {
+     "at": "2026-12-08T15:09+09:00",
+     "url": "https://www.fmkorea.com/10618401594",
+     "site": "펨코",
+     "ok": true,
+     "chars": 674,
+     "parts": true,
+     "note": "# [지마켓] 5080 뱅가드 완본체 각 두종 (가격별상이) (무료) - 핫딜 - 에펨코리아 URL: https://www.fmkorea.com/10618401594 Published: 2026-12-02 Autho"
     }
    ],
    "tools": "agent_run, agent_run_status, web_fetch_exa, web_search_exa"
