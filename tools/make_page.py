@@ -62,7 +62,7 @@ for r in reviewed:
     cfg = r.get('cfg') or ''
     add[norm(r.get('link'))] = dict(a, s=r.get('score'), v4=None, d=str(r.get('checked', ''))[:10], shop=r.get('shop', a.get('shop', '')),
                                     cpu=r.get('cpu') or a.get('cpu') or cfg.split('+')[0], gpu=GN.get(r.get('gpu'), r.get('gpu')) or a.get('gpu') or (cfg.split('+')[1].split()[0] if '+' in cfg else ''),
-                                    ram=r.get('ram') or a.get('ram') or ('DDR4' if 'DDR4' in cfg else 'DDR5'), p=r.get('price'), b=r.get('note', ''), c='본문 확인(정기 수집)',
+                                    ram=r.get('ram') or a.get('ram') or ('DDR4' if 'DDR4' in cfg else 'DDR5'), p=r.get('price'), b=r.get('note', ''), c='Gemini 검토(정기 수집)' if r.get('by') == 'Gemini' else '본문 확인(정기 수집)',
                                     st='new', l=r.get('link'), src=site(r.get('link')), n=False, g=True, pi=r.get('pi', a.get('pi')), pt=r.get('parts') or r.get('title', ''), cm=r.get('cmts', ''))
 allrows = [d for d in deals] + [v for v in add.values() if v.get('s') is not None]
 allrows.sort(key=lambda r: -(r.get('s') or 0))
