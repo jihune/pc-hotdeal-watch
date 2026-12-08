@@ -3,7 +3,7 @@ name: ocr-selftest
 on:
   push:
     branches: [claude/project-thread-wggb1b]
-    paths: ['ocr_test/run2.sh']
+    paths: ['ocr_test/run2.sh', 'ocr_test/cmp.py']
 permissions:
   contents: read
 jobs:
@@ -16,7 +16,7 @@ jobs:
       - name: 시험
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: bash ocr_test/run2.sh
+        run: python3 ocr_test/cmp.py 2>&1 | grep -v -i warn
       - name: 결과 보이기
         if: always()
         run: |
