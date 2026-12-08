@@ -49,6 +49,8 @@ jobs:
         id: chk
         env:
           PCDEAL_REPO: ${{ github.workspace }}
+          PARALLEL_API_KEY: ${{ secrets.PARALLEL_API_KEY }}   # 막힌 본문 대신 읽기(없어도 무료 등급으로 됨)
+          EXA_API_KEY: ${{ secrets.EXA_API_KEY }}
         run: |
           FLAG=--notify; [ "${{ github.event_name }}" = push ] && FLAG=
           python3 check.py $FLAG | tee out.txt
