@@ -1,9 +1,14 @@
 # 수집 보강 일회성 비교 시험(2026-12-08 사용자 지시: 1주 정기 시험 대신 한 번만).
 # Actions 탭 → source-test → Run workflow로 직접 실행해요. 네이버 검색·Jina Reader·Parallel Search·Exa를 한 번씩 불러
+# 2026-12-08: 핫딜시트 RSS·텔레그램 공개 채널(feeds) 추가, 기본은 feeds만(네이버 검색은 약관상 AI 입력 금지라 기본에서 뺌).
 # 결과를 state/시험-네이버-Jina.md(요약)·state/source_test.json(기록)에 저장해요. 정기 수집(collect)과는 따로 돌아요.
 name: source-test
 on:
   workflow_dispatch:
+    inputs:
+      only:
+        description: '시험할 것(쉼표로): feeds=핫딜시트·텔레그램, jina, mcp, naver, all'
+        default: feeds
 permissions:
   contents: write
 concurrency:
@@ -25,7 +30,7 @@ jobs:
           JINA_API_KEY: ${{ secrets.JINA_API_KEY }}
           PARALLEL_API_KEY: ${{ secrets.PARALLEL_API_KEY }}
           EXA_API_KEY: ${{ secrets.EXA_API_KEY }}
-        run: python3 tools/source_test.py --force | tee out.txt
+        run: python3 tools/source_test.py --force --only=${{ inputs.only || 'feeds' }} | tee out.txt
       - name: 결과 저장
         run: |
           git config --global user.name collect-bot && git config --global user.email actions@users.noreply.github.com
