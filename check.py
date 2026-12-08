@@ -599,8 +599,8 @@ def ocr_decide(q):
     return True
 # ---- 6-2. Gemini 1차 검토(2026-12-08 사용자 방향: Claude 의존 줄이기, Claude를 몇 주 못 써도 돌게) ----
 # 본문을 읽은 확인 필요 글은 Gemini가 구성·부품·가격을 뽑고 스크립트가 v6 정식 채점(tools/gemini_review.py).
-#  - 제외 조건이거나 모든 구성이 70점 미만이면 Gemini 결과로 끝내고 state/reviewed.json에 by=Gemini로 남겨요(요약 페이지 전체 순위에 'Gemini 검토').
-#  - 70점 이상이거나 OCR과 Gemini가 다르게 읽으면 Claude 확인으로. 75점 이상이면 Claude를 기다리지 않고 바로 알림.
+#  - 제외 조건이거나 모든 구성이 67점 미만이면 Gemini 결과로 끝내고 state/reviewed.json에 by=Gemini로 남겨요(요약 페이지 전체 순위에 'Gemini 검토').
+#  - 67점 이상(DB 비교에서 Gemini가 최대 약 2점 낮게 나와 여유)이거나 OCR과 Gemini가 다르게 읽으면 Claude 확인으로. 75점 이상이면 Claude를 기다리지 않고 바로 알림.
 #  - Gemini 실패·한도 소진이나 이미지를 못 받았으면 대기열(pending)에 다시 넣어 5시간 뒤 다음 회차에 재시도(최대 6번), 그래도 안 되면 Claude로.
 #  - Claude로 보낸 글은 state/claude_wait.json에 쌓고, reviewed.json에 결과가 없으면 저녁 회차마다 다시 보내요(최대 14번 ≈ 2주, 그 뒤엔 직접 확인 목록).
 try:
@@ -609,6 +609,7 @@ try:
 except Exception as e:
     GRV = None; print('경고: Gemini 검토 모듈 못 불러옴', str(e)[:80])
 retry, gdone, galert, unk_seen = [], [], [], []
+GLINE = 67   # 이 점수 이상이면 Gemini 결과로 끝내지 않고 Claude 확인
 def gemini_stage(qs):
     out = []
     for q in qs:
@@ -636,9 +637,10 @@ def gemini_stage(qs):
                                        'vram': 16 if best['gpu'] in ('5060TI16', '9060XT') else 8 if best['gpu'] in ('5060TI', '9060XT8') else None}, f))
         q['gres'] = (f"{note}: " + (f"제외({res['excluded']})" if res['excluded'] else ' / '.join(f"{r.get('name') or ''} " + (f"{r['cpu']}+{r['gpu']} {r['price']}만 → " if r.get('cpu') else '') + (r.get('skip') or f"{r['score']}점" + (f"(모르는 부품 포함, 최대 {r['opt']}점)" if r.get('opt', r['score']) > r['score'] else ''))
                      for r in res['rows']) or '구성 못 읽음') + (f" / OCR과 다름: {conflict}" if conflict else ''))[:600]
-        if (best and best['score'] >= 70) or opt >= 70 or conflict or need_claude or (not res['excluded'] and not res['rows']):
+        # Claude 기준선 67점: DB 딜 6건 비교(2026-12-08)에서 Gemini 추출 점수가 Claude보다 최대 약 2점 낮게 나와서 3점 여유를 둬요.
+        if (best and best['score'] >= GLINE) or opt >= GLINE or conflict or need_claude or (not res['excluded'] and not res['rows']):
             if best and best['score'] >= 75 and not conflict: galert.append(dict(q, gbest=best))
-            q['why'] = (f"Gemini 1차 {best['score']}점 → Claude 최종 확인" if best and best['score'] >= 70 else f"모르는 부품 포함 최대 {opt}점 → Claude 확인" if opt >= 70
+            q['why'] = (f"Gemini 1차 {best['score']}점 → Claude 최종 확인" if best and best['score'] >= GLINE else f"모르는 부품 포함 최대 {opt}점 → Claude 확인" if opt >= GLINE
                         else 'Gemini·OCR이 다르게 읽음' if conflict else '성능 지수 표에 없는 CPU·GPU' if need_claude else 'Gemini가 구성을 못 읽음') + f" ({q.get('why', '')[:40]})"
             out.append(q); continue
         r = best or {}
@@ -794,7 +796,7 @@ if NOTIFY:
         newman = [m for m in manual if m.get('added', '') >= acc['since']]
         body = (f"{TODAY} {due_slot} 회차 요약 ({acc['since'][5:16].replace('T', ' ')} 이후 매시간 수집)\n새 글 {acc['new']}건. 제목 기준 상위:\n" + ('\n'.join('- ' + x for x in acc['rows'][:5]) or '- 없음') +
                 (f"\n\nClaude가 본문·이미지로 확인 중 {len(queue)}건(결과는 따로 알림)." if queue else '') +
-                (f"\nGemini 1차 검토로 끝낸 글 {len(gdone)}건(70점 미만·조건 미달), Gemini 재시도 대기 {len([x for x in pending if x.get('gtry')])}건, Claude 확인 대기 {len(cwait)}건." if gdone or cwait or any(x.get('gtry') for x in pending) else '') +
+                (f"\nGemini 1차 검토로 끝낸 글 {len(gdone)}건(67점 미만·조건 미달), Gemini 재시도 대기 {len([x for x in pending if x.get('gtry')])}건, Claude 확인 대기 {len(cwait)}건." if gdone or cwait or any(x.get('gtry') for x in pending) else '') +
                 (f"\n\n직접 확인 필요(본문 막힘) 새 {len(newman)}건, 전체 {len(manual)}건: {LIST_URL}\n" + '\n'.join(f"- {m.get('why','')} | {float(m.get('price') or 0):.1f}만 | {str(m.get('title',''))[:50]} | {m['link']}" for m in newman[:10]) if newman else '') +
                 (lambda E: f"\n\n오류: {'; '.join(E)}" if E else '')(sorted(set(acc['errs'])) + [f"{u} 수집 {acc.get('runs', 0)}번 중 {n}번 실패" for u, n in acc.get('fail', {}).items() if n * 2 > acc.get('runs', 0)]) + (f"\n빈틈 경고: {'; '.join(sorted(set(acc['gaps'])))}" if acc['gaps'] else '') + ''.join(f"\n경고: {w}" for w in acc.get('warns', [])) +
                 "\n\n출처: 핫구사 조립PC·키워드 검색, 지름알림 검색, 뽐뿌·루리웹 RSS. 점수는 score_v5.py(v6) 기준 제목 대략 점수(부품 미확인 -8).")
