@@ -1,0 +1,34 @@
+# 수집 보강 일회성 비교 시험(2026-12-08 사용자 지시: 1주 정기 시험 대신 한 번만).
+# Actions 탭 → source-test → Run workflow로 직접 실행해요. 네이버 검색·Jina Reader·Parallel Search·Exa를 한 번씩 불러
+# 결과를 state/시험-네이버-Jina.md(요약)·state/source_test.json(기록)에 저장해요. 정기 수집(collect)과는 따로 돌아요.
+name: source-test
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: collect          # 정기 수집과 상태 저장이 겹치지 않게 같은 줄에 세움
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: 시험 실행
+        env:
+          PCDEAL_REPO: ${{ github.workspace }}
+          NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
+          NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
+          JINA_API_KEY: ${{ secrets.JINA_API_KEY }}
+          PARALLEL_API_KEY: ${{ secrets.PARALLEL_API_KEY }}
+          EXA_API_KEY: ${{ secrets.EXA_API_KEY }}
+        run: python3 tools/source_test.py --force | tee out.txt
+      - name: 결과 저장
+        run: |
+          git config --global user.name collect-bot && git config --global user.email actions@users.noreply.github.com
+          git add state/source_test.json "state/시험-네이버-Jina.md"
+          git commit -qm "수집 보강 일회성 시험 $(TZ=Asia/Seoul date '+%F %H:%M')" || exit 0
+          for i in 1 2 3; do git push -q && exit 0; git fetch -q origin main && git rebase -q -X theirs origin/main; sleep $((i * 5)); done

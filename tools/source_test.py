@@ -1,11 +1,11 @@
-# 수집 보강 1주 시험(2026-12-08 사용자 승인): 네이버 API HUB 검색과 Jina Reader(r.jina.ai)
+# 수집 보강 일회성 비교 시험(2026-12-08, 처음엔 1주 시험이었다가 사용자 지시로 한 번만 수동 실행: .github/workflows/source-test.yml): 네이버 API HUB 검색과 Jina Reader(r.jina.ai)
 # - 네이버: 웹문서·카페·블로그 검색으로 아카·펨코·퀘존 등 핫딜 글이 잡히는지, 우리가 못 본(seen.json에 없는) 글이 있는지 봐요.
 #   키는 Secrets의 NAVER_CLIENT_ID·NAVER_CLIENT_SECRET. 약관(취지 밖 저장·가공 금지)에 맞춰 제목·요약은 저장하지 않고 링크·사이트·PC 글 여부만 남겨요.
 # - Jina Reader: 러너에서 막힌 사이트(아카·펨코·퀘존·쿨엔·핫구사·지름알림)의 목록·본문을 Jina 서버로 읽을 수 있는지 봐요(사용자 허용).
 #   키 없이도 되고(분당 20회), Secrets에 JINA_API_KEY가 있으면 씀. 사양 이미지 설명(X-With-Generated-Alt)이 붙는지도 봐요.
-# 차단 주의 규칙 유지: 3시간에 한 번, 사이트당 회차 목록 1·본문 1, 요청 사이 6~12초, 차단 응답이면 그 회차엔 그 사이트 중단.
+# 차단 주의 규칙 유지: 사이트당 회차 목록 1·본문 1, 요청 사이 6~12초, 차단 응답이면 그 회차엔 그 사이트 중단.
 # - Parallel Search·Exa(검색 MCP, 키 없는 무료 등급): 검색으로 커뮤니티 글이 잡히는지, 막힌 본문을 읽는지(2026-12-08 사용자 추가).
-# 결과: state/source_test.json(기록), state/시험-네이버-Jina.md(요약). 시험 기간이 지나면 아무것도 안 해요.
+# 결과: state/source_test.json(기록), state/시험-네이버-Jina.md(요약).
 import os, sys, re, json, time, random, urllib.request, urllib.parse, urllib.error, datetime as dt
 
 REPO = os.environ.get('PCDEAL_REPO') or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -213,8 +213,8 @@ def mcp_run():
 
 def report():
     N, J = S['naver'], S['jina']
-    L = [f'# 수집 보강 1주 시험: 네이버 검색 · Jina Reader · Parallel · Exa', '',
-         f'기간 2026-12-08 ~ {END:%Y-%m-%d}, 3시간마다(새벽 1~8시 쉼). 마지막 갱신 {NOW:%Y-%m-%d %H:%M} KST.', '',
+    L = [f'# 수집 보강 시험: 네이버 검색 · Jina Reader · Parallel · Exa', '',
+         f'일회성 수동 실행(Actions → source-test → Run workflow). 같은 기록에 실행할 때마다 쌓임. 마지막 갱신 {NOW:%Y-%m-%d %H:%M} KST.', '',
          '## 네이버 API HUB (웹문서·카페·블로그)', '']
     if not N['runs']:
         L.append('아직 실행 안 됨(Secrets에 NAVER_CLIENT_ID·NAVER_CLIENT_SECRET이 없으면 건너뜀).')
