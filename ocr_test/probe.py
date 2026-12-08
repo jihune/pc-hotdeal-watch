@@ -1,16 +1,15 @@
-import subprocess, re, json
-from bs4 import BeautifulSoup
-UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+import json, subprocess, os
+o = lambda *a: subprocess.run(a, capture_output=True, text=True)
 out = []
-for u in ['https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html', 'https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html',
-          'https://www.techpowerup.com/gpu-specs/', 'https://www.techpowerup.com/gpu-specs/geforce-rtx-5070-ti.c4243']:
-    r = subprocess.run(['curl', '-s', '-L', '-A', UA, '--max-time', '40', '-w', '\n%{http_code}', u], capture_output=True)
-    body, _, code = r.stdout.rpartition(b'\n'); h = body.decode('utf-8', 'replace')
-    out.append(f'== {u} HTTP {code.decode()} {len(h)}B')
-    s = BeautifulSoup(h, 'html.parser')
-    m = re.search(r'(Updated|Last updated)[^<]{0,80}', h); out.append('updated: ' + (m.group(0) if m else '-'))
-    for i, t in enumerate(s.select('table')[:8]):
-        rows = t.select('tr')
-        out.append(f'-- table {i} rows {len(rows)} caption {(t.find_previous(["h2","h3"]).get_text(" ", strip=True)[:80] if t.find_previous(["h2","h3"]) else "")}')
-        for tr in rows[:4]: out.append('   ' + ' | '.join(c.get_text(' ', strip=True)[:30] for c in tr.select('th,td'))[:300])
+r = o('python3', 'tools/index_watch.py', '.', '--force'); out.append('1차: ' + r.stdout + r.stderr[-500:])
+st = json.load(open('state/index_watch.json', encoding='utf-8'))
+g = st['snap']['gpu']; k = next(n for n, v in g.items() if v['code'] == '9070XT'); g[k]['fps1440'] -= 1.0
+k2 = next(n for n, v in g.items() if v['code'] == '5070'); del g[k2]
+json.dump(st, open('state/index_watch.json', 'w', encoding='utf-8'), ensure_ascii=False)
+r = o('python3', 'tools/index_watch.py', '.', '--force'); out.append('2차(사본 일부 바꿔 시험): ' + r.stdout + r.stderr[-500:])
+st = json.load(open('state/index_watch.json', encoding='utf-8'))
+out.append(json.dumps(st['cand'], ensure_ascii=False)[:1500])
+out.append('GPU 읽은 것: ' + ', '.join(f"{v['code']}={v['fps1440']}" for v in st['snap']['gpu'].values())[:1500])
+out.append('CPU 읽은 것: ' + ', '.join(f"{v['code']}={v['score1080']}" for v in st['snap']['cpu'].values())[:1200])
+r = o('python3', 'tools/make_page.py', '.'); out.append('page: ' + r.stdout[-200:] + r.stderr[-300:])
 open('/tmp/res2.txt', 'w').write('\n'.join(out)); print('\n'.join(out))
