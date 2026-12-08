@@ -414,6 +414,10 @@ try:   # 막힌 본문 대신 읽기 도구(tools/mcp_read.py). 프로젝트 파
     from mcp_read import read as MCP_READ
 except Exception:
     MCP_READ = None
+try:   # 사양 이미지 글자 읽기(tools/ocr_read.py, 2026-12-08 사용자 승인)
+    import ocr_read as OCRM
+except Exception:
+    OCRM = None
 def collect(q):
     from bs4 import BeautifulSoup
     no = postno(q['link']) or str(abs(hash(q['link'])))[:10]; d = os.path.join(OUT, 'review', no); os.makedirs(d, exist_ok=True)
@@ -441,6 +445,12 @@ def collect(q):
             if rr.stdout == '200' and os.path.getsize(fn) > 2000: info['images'].append(os.path.basename(fn))
             elif os.path.exists(fn): os.remove(fn)
         info['fetch'] = f"본문 {len(info['body'])}자, 이미지 {len(info['images'])}/{len(imgs)}장"
+        if OCRM and info['images']:   # 받은 이미지의 글자를 읽어 ocr.txt로 남겨요(Claude도 이걸 먼저 읽어 토큰 절약)
+            txt, note = OCRM.ocr([os.path.join(d, f) for f in info['images']])
+            info['ocr_note'] = note
+            if txt.strip():
+                open(os.path.join(d, 'ocr.txt'), 'w', encoding='utf-8').write(txt); info['fetch'] += f", {note} {len(txt)}자"
+            else: info['fetch'] += f", {note}"
     except Exception as e:
         info['fetch'] = '못 읽음: ' + str(e)[:80]
     # 원 글이 막혔을 때(2026-12-04 추가): ① 같은 딜이 다른 커뮤니티에도 있으면 열리는 곳(지금은 루리웹)에서 읽고,
@@ -477,6 +487,110 @@ def collect(q):
                 info['fetch'] += f" / 지름알림도 못 읽음: {str(e)[:60]}"
     open(os.path.join(d, 'body.txt'), 'w', encoding='utf-8').write(f"{q['title']}\n{q['link']}\n가격 {q['price']}만, 사유: {q['why']}\n\n{info['body']}")
     return info
+# ---- 6-1. 이미지 OCR로 사양 확인(2026-12-08 사용자 승인) ----
+# OCR 글자에서 CPU·GPU·VRAM·램 용량·DDR·보드 칩셋을 뽑아 제목(없으면 본문)과 느슨하게 비교해요. OCR 오인식이 있을 수 있어 "찾은 값끼리 다를 때만" 불일치로 봐요.
+# 불일치거나 필요한 값을 못 찾으면 Secrets GEMINI_API_KEY가 있을 때 Gemini로 이미지를 다시 읽고(모델별 한도 오류면 다음 모델), 그래도 다르면 Claude 확인으로 넘겨요.
+# 한 구성 글인데 사양이 확실히 정해지고 램 32GB 미만이거나 대략 점수가 65점 미만이면 Claude를 부르지 않아요(부품 미확인 감점 -8이 풀려도 75점 알림선에 못 미치는 선).
+OCR_UPD, ocr_done = {}, []
+VBASE = {'5060TI16': '5060TI', '9060XT8': '9060XT'}
+def gcodes(T):   # 글자 안의 GPU 코드들(parse()와 같은 표기)
+    out = []
+    for m in re.finditer(GPU_RE, T):
+        g = parse(m.group(0))[1]
+        if g: out.append(VBASE.get(g, g))
+    return list(dict.fromkeys(out))
+def facts(text):
+    T = '|'.join(l.upper().replace(' ', '') for l in text.splitlines())
+    T = re.sub(r'(?<=\d)O(?=\d)|(?<=[A-Z]\d{2})O(?=M)', '0', T)   # OCR의 0/O 혼동(H61OM, 9O70)
+    # CPU: 램 클럭(DDR5-5600, 5600MHz)·GPU 이름(RX 7600)이 숫자만 있는 CPU 코드(5600·7600 등)로 잡히지 않게 지우고, 숫자만인 코드는 라이젠·코어 글자 뒤에 있을 때만 셈
+    cpus, R_ = [], re.sub(r'DDR\d-?\d{4,5}|\d{4,5}MHZ|PC\d-\d+|RTX\d{4}|RX\d{4}|GEN\d', '|', T)
+    for c in sorted(C, key=len, reverse=True):
+        if len(c) < 4: continue
+        pat = (r'(?:라이젠|RYZEN|R[3579]|코어|CORE|I[3579])[^|]{0,12}?' if c.isdigit() else '') + re.escape(c) + r'(?![0-9A-Z])'
+        if re.search(pat, R_): cpus.append(c); R_ = re.sub(re.escape(c), '|', R_)
+    f = {'cpus': cpus, 'gpus': gcodes(T)}
+    T2 = '|'.join(l.upper() for l in text.splitlines())   # VRAM은 띄어쓰기를 살려 봐요('D7 8GB'가 '78GB'로 붙지 않게)
+    vr = set(int(x) for x in re.findall(r'(?:5060\s*TI|9060\s*XT)[^|]{0,40}?(?:\|[^|]{0,30}?)?(?<![\d.])(8|16)\s*G', T2))
+    if len(vr) == 1: f['vram'] = vr.pop()
+    tot = set(int(x) for x in re.findall(r'총(\d{2,3})G', T))
+    tot |= {int(a) * int(b) for a, b in re.findall(r'(?<!\d)(8|16|24|32|48)G(?:B)?[X×*](\d)(?!\d)', T)}
+    tot |= {int(a) for a, b, c in re.findall(r'(?<!\d)(16|24|32|48|64)GB?\((\d{1,2})G?B?[X×*](\d)\)', T)}
+    if len(tot) == 1: f['ram'] = tot.pop()
+    elif len(tot) > 1: f['ram_multi'] = sorted(tot)
+    if ('DDR5' in T) != ('DDR4' in T): f['ddr'] = 'D5' if 'DDR5' in T else 'D4'
+    bm = re.search(r'(A620|B650E?|B840|B850|X670E?|X870E?|B760|H610|H810|B860|Z790|Z890|H770)M?', T)
+    if bm:
+        line = next((l for l in T.split('|') if bm.group(1) in l), '')
+        f['board'] = ('ASROCK ' if 'ASROCK' in line or '애즈락' in line else '') + bm.group(0)
+    return f
+def gfacts(g):   # Gemini 응답(configs 배열)을 facts 모양으로
+    cf = (g or {}).get('configs') or []
+    if len(cf) != 1: return {'multi_cfg': len(cf)} if cf else {}
+    x = cf[0]; f = {}
+    t = ' '.join(str(x.get(k) or '') for k in ('cpu', 'gpu')).upper().replace(' ', '')
+    c = next((c for c in sorted(C, key=len, reverse=True) if c in t), None)
+    if c: f['cpus'] = [c]
+    gs = gcodes(t)
+    if gs: f['gpus'] = gs
+    for k, kk in (('vram_gb', 'vram'), ('ram_total_gb', 'ram')):
+        try: f[kk] = int(x.get(k)) if x.get(k) else None
+        except Exception: pass
+    if str(x.get('ram_type') or '').upper() in ('DDR4', 'DDR5'): f['ddr'] = 'D' + str(x['ram_type'])[-1]
+    if x.get('board'): f['board'] = str(x['board'])
+    return {k: v for k, v in f.items() if v not in (None, [])}
+def diff(ref, f):   # 찾은 값끼리 다른 것만
+    out = []
+    if ref['cpu'] and f.get('cpus') and ref['cpu'] not in f['cpus']: out.append(f"CPU 제목 {ref['cpu']} / 이미지 {','.join(f['cpus'])}")
+    if ref['gpu'] and f.get('gpus') and VBASE.get(ref['gpu'], ref['gpu']) not in f['gpus']: out.append(f"GPU 제목 {ref['gpu']} / 이미지 {','.join(f['gpus'])}")
+    if ref.get('vram') and f.get('vram') and ref['vram'] != f['vram']: out.append(f"VRAM 제목 {ref['vram']}GB / 이미지 {f['vram']}GB")
+    if isinstance(ref['ram'], int) and f.get('ram') and ref['ram'] != f['ram']: out.append(f"램 제목 {ref['ram']}GB / 이미지 {f['ram']}GB")
+    return out
+def summ(f):
+    return ' · '.join(x for x in [','.join(f.get('cpus', [])), ','.join(f.get('gpus', [])) + (f" {f['vram']}GB" if f.get('vram') else ''),
+                                  f"램 {f['ram']}GB" if f.get('ram') else ('램 ' + '/'.join(map(str, f['ram_multi'])) + 'GB(여러 개)' if f.get('ram_multi') else ''),
+                                  {'D4': 'DDR4', 'D5': 'DDR5'}.get(f.get('ddr'), ''), f"보드 {f['board']}" if f.get('board') else ''] if x.strip())
+def ocr_decide(q):
+    """True면 Claude 확인 없이 끝냄(OCR_UPD에 결과 기록). False면 Claude 큐에 남기고 q에 OCR 요약을 붙임."""
+    d = os.path.join(OUT, q['dir']); p = os.path.join(d, 'ocr.txt')
+    if not os.path.exists(p): return False
+    ct, cg, cr, crt = parse(q['title'])
+    if not (ct and cg):   # 제목에 없으면 본문 글자에서
+        bt, bg, br, brt = parse(q.get('body', '')[:3000]); ct, cg = ct or bt, cg or bg
+    T = q['title'].upper().replace(' ', '')
+    vm = re.search(r'(?:5060TI|9060XT)\S{0,6}(8|16)G', T)
+    ref = {'cpu': ct, 'gpu': cg, 'ram': cr if isinstance(cr, int) else None, 'vram': int(vm.group(1)) if vm else None}
+    f = facts(open(p, encoding='utf-8').read()); src = 'OCR'
+    bad = diff(ref, f)
+    need = [k for k, ok in (('CPU', ref['cpu'] or len(f['cpus']) == 1), ('GPU', ref['gpu'] or len(f['gpus']) == 1), ('램', ref['ram'] or f.get('ram')),
+                            ('VRAM', not (VBASE.get(ref['gpu'] or '', ref['gpu']) in ('5060TI', '9060XT')) or ref['vram'] or f.get('vram'))) if not ok]
+    multi = bool(MULTI.search(q['title'])) or '모음' in q.get('why', '') or len(f['cpus']) > 1 or len(f['gpus']) > 1 or f.get('ram_multi')
+    gnote = ''
+    if (bad or need) and not multi and OCRM:
+        imgs = [os.path.join(d, x) for x in q.get('images', [])]
+        g, gnote = OCRM.gemini(imgs, q['title'])
+        if g is not None:
+            json.dump(g, open(os.path.join(d, 'gemini.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+            gf = gfacts(g)
+            if gf.get('multi_cfg'): multi = True
+            else:
+                f = dict(f, **gf); src = 'Gemini'; bad = diff(ref, f)
+                need = [k for k in need if not ({'CPU': gf.get('cpus'), 'GPU': gf.get('gpus'), '램': gf.get('ram'), 'VRAM': gf.get('vram')}[k])]
+    q['ocr'] = f"{src}: {summ(f) or '사양 글자 못 찾음'}" + (f" / 제목과 다름: {'; '.join(bad)}" if bad else '') + (f" / {gnote}" if gnote else '')
+    if multi or bad or need: return False
+    cpu = ref['cpu'] or f['cpus'][0]; gpu = ref['gpu'] or f['gpus'][0]; ram = ref['ram'] or f.get('ram')
+    if gpu in ('5060TI', '9060XT', '5060TI16', '9060XT8'):
+        v = ref['vram'] or f.get('vram'); g0 = VBASE.get(gpu, gpu); gpu = {('5060TI', 16): '5060TI16', ('9060XT', 8): '9060XT8'}.get((g0, v), g0)
+    if not q.get('price') or cpu not in C or gpu not in G: return False
+    if ram < 32:
+        res = dict(why=f'이미지 사양 확인: 램 {ram}GB(32GB 미만)', score=None)
+    else:
+        r = dict(cpu=cpu, gpu=gpu, ram=f.get('ddr') or crt, price=q['price'], date=q.get('date') or str(TODAY), parts='')
+        sc, base = v5(r)
+        if sc >= 65: q['ocr'] += f' / 대략 {sc}점이라 Claude 확인'; return False
+        res = dict(why=f'이미지 사양 확인 후 대략 {sc}점(Claude 확인 생략)', score=sc, base=base + ' · 부품 미확인', cfg=f"{cpu}+{gpu}{' DDR4' if r['ram'] == 'D4' else ''}",
+                   cpu=cpu, gpu=gpu, ram=r['ram'], pi=round(pi(r), 1))
+    res['ocr'] = q['ocr']; OCR_UPD[norm(q['link'])] = res; ocr_done.append(dict(q, **res))
+    return True
 queue, blocked = [], []
 if process and not DRY and not SEED:
     import shutil; shutil.rmtree(os.path.join(OUT, 'review'), ignore_errors=True)
@@ -490,6 +604,7 @@ if process and not DRY and not SEED:
     pending = [q for q in pending if norm(q['link']) not in done]
     for b in blocked:
         manual.append(dict(keep(b), added=NOW.isoformat(timespec='minutes'), fetch=b['fetch']))
+    queue = [q for q in queue if not ocr_decide(q)]   # 이미지로 사양이 확실히 정해져 낮은 글은 Claude 확인 생략
     if queue: json.dump(queue, open(os.path.join(OUT, 'review', 'queue.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1, default=str)
 manual = [m for m in manual if postno(m['link']) not in KNOWN]   # 본문 확인 후 제외·DB 반영된 글은 목록에서 빠짐
 
@@ -500,7 +615,8 @@ print('STATUS', status)
 print(f"회차 {TODAY} {due_slot or SLOT}{'' if due_slot else '(중간 수집)'}, 목록 {len(items)}건(중복 제거 {len(uniq)}), 새 글 {len(new)}건, 새 32GB 완본체 {len(rows)}건, 70점+ 후보 {len(cand)}건, 확인 대기 {len(pending)}건, 직접 확인 목록 {len(manual)}건")
 for r in rows[:8]: print(' -', fmt(r))
 for q in review: print(' - 확인 필요(대기열에 추가):', q['why'], '|', f"{q['price']:.1f}만", '|', q['title'][:60], '|', q['link'])
-for q in queue: print(' - Claude 확인:', q['why'], '|', f"{q['price']:.1f}만", '|', q['title'][:60], '|', q['link'], '|', q['fetch'])
+for q in queue: print(' - Claude 확인:', q['why'], '|', f"{q['price']:.1f}만", '|', q['title'][:60], '|', q['link'], '|', q['fetch'] + (' | ' + q['ocr'] if q.get('ocr') else ''))
+for q in ocr_done: print(' - 이미지 OCR로 확인(Claude 생략):', q['why'], '|', f"{q['price']:.1f}만", '|', q['title'][:60], '|', q['link'], '|', q['ocr'])
 for q in blocked: print(' - 직접 확인 필요(본문 막힘):', q['why'], '|', f"{q['price']:.1f}만", '|', q['title'][:60], '|', q['link'])
 if errs: print('오류:', '; '.join(errs))
 for w_ in warns: print('경고:', w_)
@@ -547,6 +663,9 @@ for it in rows + multis + unclear:
                 'kind': 'multi' if it.get('multi') else 'row' if 'score' in it else 'unclear', 'why': it.get('why', ''), 'link': it['link'],
                 'cpu': it.get('cpu'), 'gpu': it.get('gpu'), 'ram': it.get('ram'), 'pi': round(it['pi'], 1) if it.get('pi') else None,
                 **({'dups': it['dups']} if it.get('dups') else {})})
+for r in rec:   # 이미지 OCR로 확인한 글은 페이지에 그 결과를 보여 줘요
+    u = OCR_UPD.get(norm(r['link']))
+    if u: r.update({k: v for k, v in u.items() if k != 'ocr'}, base=(u.get('base') or r.get('base') or '') + ' · ' + u['ocr'], kind=r.get('kind') if u.get('score') is None else 'row')
 cut = (NOW - dt.timedelta(days=60)).isoformat(timespec='minutes'); rec = [r for r in rec if r['got'] >= cut][-500:]
 jsave('recent.json', rec)
 
