@@ -1,12 +1,3973 @@
 {
  "naver": {
-  "runs": 0,
-  "calls": 0,
+  "runs": 1,
+  "calls": 4,
   "errors": [],
-  "found": {}
+  "found": {
+   "quasarzone.com/2352603": {
+    "link": "https://quasarzone.com/bbs/qf_hwjoin/views/2352603",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "bunjang.co.kr/440448438": {
+    "link": "https://m.bunjang.co.kr/products/440448438",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "web.joongna.com/233245850": {
+    "link": "https://web.joongna.com/product/233245850",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "pc-builds.com/ko/bottleneck-calculator/result/1nt1y4/ryzen-7-7800x3d/radeon-rx-9070-xt": {
+    "link": "https://pc-builds.com/ko/bottleneck-calculator/result/1nt1y4/ryzen-7-7800x3d/radeon-rx-9070-xt/",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/354163": {
+    "link": "https://quasarzone.com/bbs/qf_case/views/354163",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "youngjaecomputer.com/2759227484": {
+    "link": "https://www.youngjaecomputer.com/shop/item.php?it_id=2759227484",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/2397759": {
+    "link": "https://quasarzone.com/bbs/qf_hwjoin/views/2397759",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "ssg.com/1000697126289": {
+    "link": "https://www.ssg.com/item/itemView.ssg?itemId=1000697126289",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "bunjang.co.kr/keywords/9070": {
+    "link": "https://m.bunjang.co.kr/keywords/9070",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/2428662": {
+    "link": "https://quasarzone.com/bbs/qf_hwjoin/views/2428662",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/271012": {
+    "link": "https://quasarzone.com/bbs/qb_partnersaleinfo/views/271012",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "suzakpc.co.kr/bbs/fg_boardview.php?fg_idx=1689": {
+    "link": "https://www.suzakpc.co.kr/bbs/fg_boardview.php?fg_idx=1689",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "deobseog.com/deals/4bc8899dd15f4e1c": {
+    "link": "https://www.deobseog.com/deals/4bc8899dd15f4e1c",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/145883": {
+    "link": "https://quasarzone.com/bbs/qc_user/views/145883",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "youngjaecomputer.com/2751612260": {
+    "link": "https://www.youngjaecomputer.com/shop/item.php?it_id=2751612260",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "mshop.danawa.com/31060503": {
+    "link": "http://mshop.danawa.com/mobile/?controller=board&methods=getBoardContentsList&listSeq=31060503",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "coolenjoy.net/3526923": {
+    "link": "https://coolenjoy.net/bbs/jirum/3526923",
+    "site": "쿨엔",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": false,
+    "date": ""
+   },
+   "pc-builds.com/ko/bottleneck-calculator/result/1nt1y6/ryzen-7-7800x3d/radeon-rx-9070": {
+    "link": "https://pc-builds.com/ko/bottleneck-calculator/result/1nt1y6/ryzen-7-7800x3d/radeon-rx-9070/",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "deobseog.com/deals/ffd28dfb36f3bbad": {
+    "link": "https://www.deobseog.com/deals/ffd28dfb36f3bbad",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "joongo.funfun-man.com/search?q=7800x3d": {
+    "link": "https://joongo.funfun-man.com/search?q=7800x3d",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "pc-builds.com/ko/fps-calculator/result/1nt1y403M/ryzen-7-7800x3d/radeon-rx-9070-xt/rust": {
+    "link": "https://pc-builds.com/ko/fps-calculator/result/1nt1y403M/ryzen-7-7800x3d/radeon-rx-9070-xt/rust/",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "shop.danawa.com/3157507": {
+    "link": "https://shop.danawa.com/pcshop/?controller=brandPCBlog&methods=main&representProductSeq=3157507",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "fleamarket.naver.com/market-products/01KKFZ977V47GX3JE7G6K0JQN6": {
+    "link": "https://fleamarket.naver.com/market-products/01KKFZ977V47GX3JE7G6K0JQN6",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "coolzen.co.kr/11862": {
+    "link": "https://www.coolzen.co.kr/goods_detail.php?goodsIdx=11862",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/206701": {
+    "link": "https://quasarzone.com/bbs/qb_partnersaleinfo/views/206701",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "smtcom.co.kr/bbs/board.php?bo_table=LUXYRYGALLERY&wr_id=27": {
+    "link": "https://www.smtcom.co.kr/bbs/board.php?bo_table=LUXYRYGALLERY&wr_id=27",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "mshop.danawa.com/31103457": {
+    "link": "http://mshop.danawa.com/mobile/?controller=board&methods=getBoardContentsList&listSeq=31103457",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "youngjaecomputer.com/2757415480": {
+    "link": "https://www.youngjaecomputer.com/shop/item.php?it_id=2757415480",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "ppomppu.co.kr/69502": {
+    "link": "https://www.ppomppu.co.kr/zboard/view.php?id=receive&no=69502",
+    "site": "뽐뿌",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "monstarpc.co.kr/2795072524": {
+    "link": "https://www.monstarpc.co.kr/shop/item.php?it_id=2795072524",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "prod.danawa.com/106767062": {
+    "link": "https://prod.danawa.com/info/?pcode=106767062",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "enuri.com/m/search.jsp?keyword=7800X3D": {
+    "link": "https://m.enuri.com/m/search.jsp?keyword=7800X3D",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "bunjang.co.kr/417085065": {
+    "link": "https://m.bunjang.co.kr/products/417085065",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "youngjaecomputer.com/2749627494": {
+    "link": "https://www.youngjaecomputer.com/shop/item.php?it_id=2749627494",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "bunjang.co.kr/439546631": {
+    "link": "https://m.bunjang.co.kr/products/439546631",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "kjwwang.com/bbs/board.php?bo_table=comm_postscript&wr_id=2158": {
+    "link": "https://www.kjwwang.com/bbs/board.php?bo_table=comm_postscript&wr_id=2158",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "monstarpc.co.kr/2745286527": {
+    "link": "https://www.monstarpc.co.kr/shop/item.php?it_id=2745286527",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "moidang.com/Sp/Community.php?w=View&BgId=1&BoId=3631": {
+    "link": "https://www.moidang.com/Sp/Community.php?w=View&BgId=1&BoId=3631",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "comlab.co.kr/2764227317": {
+    "link": "https://www.comlab.co.kr/shop/item.php?it_id=2764227317",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "comsclub.com/5000653": {
+    "link": "https://www.comsclub.com/pc/pc_dtl.php?pk_seq=5000653",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "mshop.danawa.com/31245485": {
+    "link": "http://mshop.danawa.com/mobile/?controller=board&methods=getBoardContentsList&listSeq=31245485",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/1975965": {
+    "link": "https://quasarzone.com/bbs/qb_saleinfo/views/1975965",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": false,
+    "date": ""
+   },
+   "quasarzone.com/145792": {
+    "link": "https://quasarzone.com/bbs/qc_user/views/145792",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "comlab.co.kr/5706175286": {
+    "link": "https://www.comlab.co.kr/shop/item.php?it_id=5706175286",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "11st.co.kr/9310164866": {
+    "link": "https://www.11st.co.kr/products/9310164866",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/136897": {
+    "link": "https://quasarzone.com/bbs/qc_user/views/136897",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "usr.icoda.co.kr/1785664": {
+    "link": "https://usr.icoda.co.kr/item/view/1785664",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "hotdeals.kr/3526923": {
+    "link": "https://www.hotdeals.kr/deals/CoolenjoyJirum/3526923",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "bbs.ruliweb.com/103071": {
+    "link": "https://bbs.ruliweb.com/community/board/1020/read/103071",
+    "site": "루리웹",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/2315750": {
+    "link": "https://quasarzone.com/bbs/qf_hwjoin/views/2315750",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "guidecom.co.kr/364958": {
+    "link": "https://www.guidecom.co.kr/pc/detail.html?gid=364958",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "11st.co.kr/8221231651": {
+    "link": "https://www.11st.co.kr/products/8221231651",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "dasaja.co.kr/508565": {
+    "link": "https://dasaja.co.kr/saja_korea/508565",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "pc-builds.com/ko/fps-calculator/result/1nt1y404w/ryzen-7-7800x3d/radeon-rx-9070-xt/grand-theft-auto-v": {
+    "link": "https://pc-builds.com/ko/fps-calculator/result/1nt1y404w/ryzen-7-7800x3d/radeon-rx-9070-xt/grand-theft-auto-v/",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "bunjang.co.kr/422024519": {
+    "link": "https://m.bunjang.co.kr/products/422024519",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "search.11st.co.kr/25209070": {
+    "link": "https://search.11st.co.kr/pc/total-search?kwd=7800X3D%25209070",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/145143": {
+    "link": "https://quasarzone.com/bbs/qc_user/views/145143",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/1983042": {
+    "link": "https://quasarzone.com/bbs/qb_saleinfo/views/1983042",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": false,
+    "date": ""
+   },
+   "computer-storage.co.kr/46/?idx=331": {
+    "link": "https://computer-storage.co.kr/46/?idx=331",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "wanggapc.com/products/9215": {
+    "link": "https://wanggapc.com/products/9215",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "computer-storage.co.kr/46/?idx=316": {
+    "link": "https://computer-storage.co.kr/46/?idx=316",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "computer-storage.co.kr/47/?idx=317": {
+    "link": "https://computer-storage.co.kr/47/?idx=317",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "search.11st.co.kr/MW/search?searchKeyword=7500x3d+9070": {
+    "link": "http://search.11st.co.kr/MW/search?searchKeyword=7500x3d+9070",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "e-himart.co.kr/0040737491": {
+    "link": "https://www.e-himart.co.kr/app/goods/goodsDetail?goodsNo=0040737491",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "mypcshop.co.kr/2779594346": {
+    "link": "https://www.mypcshop.co.kr/shop/item.php?it_id=2779594346",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "computer-storage.co.kr/shop_view/?idx=163": {
+    "link": "https://computer-storage.co.kr/shop_view/?idx=163",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "wanggapc.com/products/9937": {
+    "link": "https://wanggapc.com/products/9937",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "youngjaecomputer.com/bbs/board.php?bo_table=AssemblyGallery&wr_id=176": {
+    "link": "https://www.youngjaecomputer.com/bbs/board.php?bo_table=AssemblyGallery&wr_id=176",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "dealbago.com/4840065": {
+    "link": "https://dealbago.com/deal/4840065",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "search.11st.co.kr/209070": {
+    "link": "https://search.11st.co.kr/MW/search?searchKeyword=rx%209070%20xt%20%EC%99%84%EB%B3%B8%EC%B2%B4",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "shop.danawa.com/3149819": {
+    "link": "https://shop.danawa.com/pcshop/?controller=danawaPCBlog&methods=main&representProductSeq=3149819",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "compuzone.co.kr/1380626": {
+    "link": "https://www.compuzone.co.kr/product/product_detail.htm?ProductNo=1380626",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "arca.live/131004905": {
+    "link": "https://arca.live/b/hotdeal/131004905",
+    "site": "아카",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "fmkorea.com/9485333405": {
+    "link": "https://www.fmkorea.com/9485333405",
+    "site": "펨코",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/140921": {
+    "link": "https://quasarzone.com/bbs/qc_user/views/140921",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "kream.co.kr/1084112": {
+    "link": "https://kream.co.kr/products/1084112",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "compuzone.co.kr/1362354": {
+    "link": "https://www.compuzone.co.kr/product/product_detail.htm?ProductNo=1362354",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "gigglehd.com/17404336": {
+    "link": "https://gigglehd.com/gg/review/17404336",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/2539393": {
+    "link": "https://quasarzone.com/bbs/qf_hwjoin/views/2539393",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/2506748": {
+    "link": "https://quasarzone.com/bbs/qf_hwjoin/views/2506748",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "kjwwang.com/shop/event.html?ev_no=118": {
+    "link": "https://www.kjwwang.com/shop/event.html?ev_no=118",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "computer-storage.co.kr/47": {
+    "link": "https://computer-storage.co.kr/47",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/273223": {
+    "link": "https://quasarzone.com/bbs/qb_partnersaleinfo/views/273223",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/2308052": {
+    "link": "https://quasarzone.com/bbs/qf_hwjoin/views/2308052",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "coitcom.co.kr/2609839688": {
+    "link": "https://www.coitcom.co.kr/shop/item.php?it_id=2609839688",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "e-himart.co.kr/0056165723": {
+    "link": "https://www.e-himart.co.kr/app/goods/goodsDetail?goodsNo=0056165723",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "kjwwang.com/shop/pc_estimate.html?action=detail&keyword=77": {
+    "link": "https://www.kjwwang.com/shop/pc_estimate.html?action=detail&keyword=77",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "arca.live/134066587": {
+    "link": "https://arca.live/b/hotdeal/134066587",
+    "site": "아카",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "shop.danawa.com/3127816": {
+    "link": "https://shop.danawa.com/pcshop/?controller=danawaPCBlog&methods=main&representProductSeq=3127816",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "comlab.co.kr/2721120816": {
+    "link": "https://www.comlab.co.kr/shop/item.php?it_id=2721120816",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "comlab.co.kr/2750906057": {
+    "link": "https://www.comlab.co.kr/shop/item.php?it_id=2750906057",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "dealbago.com/352496": {
+    "link": "https://dealbago.com/deal/352496",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "comlab.co.kr/2724235272": {
+    "link": "https://www.comlab.co.kr/shop/item.php?it_id=2724235272",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "shop.danawa.com/3167159": {
+    "link": "https://shop.danawa.com/pcshop/?controller=brandPCBlog&methods=main&representProductSeq=3167159",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "e-himart.co.kr/0065635098": {
+    "link": "https://www.e-himart.co.kr/app/goods/goodsDetail?goodsNo=0065635098",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "web.joongna.com/232341451": {
+    "link": "https://web.joongna.com/product/232341451",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "moidang.com/Sp/Community.php?w=View&BgId=1&BoId=4986": {
+    "link": "https://www.moidang.com/Sp/Community.php?w=View&BgId=1&BoId=4986",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "search.11st.co.kr/MW/search?searchKeyword=9070+%EC%99%84%EB%B3%B8%EC%B2%B4": {
+    "link": "https://search.11st.co.kr/MW/search?searchKeyword=9070+%EC%99%84%EB%B3%B8%EC%B2%B4",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "prod.danawa.com/123860487": {
+    "link": "https://prod.danawa.com/info/?pcode=123860487",
+    "site": "기타",
+    "api": "webkr",
+    "q": "7800X3D 9070",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/2001823": {
+    "link": "https://quasarzone.com/bbs/qb_saleinfo/views/2001823",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": false,
+    "date": ""
+   },
+   "quasarzone.com/6889614": {
+    "link": "https://quasarzone.com/bbs/qf_vga/views/6889614",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/508168": {
+    "link": "https://quasarzone.com/bbs/qf_pcgame/views/508168",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "joongo.funfun-man.com/search?q=9070xt": {
+    "link": "https://joongo.funfun-man.com/search?q=9070xt",
+    "site": "기타",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/7079302": {
+    "link": "https://quasarzone.com/bbs/qf_vga/views/7079302",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/2004377": {
+    "link": "https://quasarzone.com/bbs/qb_saleinfo/views/2004377",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": false,
+    "date": ""
+   },
+   "quasarzone.com/266502": {
+    "link": "https://quasarzone.com/bbs/qb_partnersaleinfo/views/266502",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "fmkorea.com/10479809465": {
+    "link": "https://www.fmkorea.com/10479809465",
+    "site": "펨코",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": false,
+    "date": ""
+   },
+   "arca.live/175781183": {
+    "link": "https://arca.live/b/hotdeal/175781183",
+    "site": "아카",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "fmkorea.com/9892030591": {
+    "link": "https://www.fmkorea.com/9892030591",
+    "site": "펨코",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "bunjang.co.kr/386930106": {
+    "link": "https://m.bunjang.co.kr/products/386930106",
+    "site": "기타",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "ssantime.com/deals/6d6aa70cf466.html": {
+    "link": "https://ssantime.com/deals/6d6aa70cf466.html",
+    "site": "기타",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "dealbom.kr/10056": {
+    "link": "https://dealbom.kr/deals/9800X3D-9070XT-5070Ti-5080-%EC%99%84%EB%B3%B8-3%EC%A2%85-i10056/",
+    "site": "기타",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/6731663": {
+    "link": "https://quasarzone.com/bbs/qf_vga/views/6731663",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "shop.danawa.com/3103261": {
+    "link": "https://shop.danawa.com/pc/?controller=estimateDeal&methods=view&representProductSeq=3103261",
+    "site": "기타",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "dealbago.com/2807063": {
+    "link": "https://dealbago.com/deal/2807063",
+    "site": "기타",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/1991077": {
+    "link": "https://quasarzone.com/bbs/qb_saleinfo/views/1991077",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": false,
+    "date": ""
+   },
+   "quasarzone.com/1849113": {
+    "link": "https://quasarzone.com/bbs/qb_saleinfo/views/1849113",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "fmkorea.com/9123964326": {
+    "link": "https://www.fmkorea.com/9123964326",
+    "site": "펨코",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/2413922": {
+    "link": "https://quasarzone.com/bbs/qf_hwjoin/views/2413922",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "e-himart.co.kr/0065636330": {
+    "link": "https://www.e-himart.co.kr/app/goods/goodsDetail?goodsNo=0065636330",
+    "site": "기타",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "fmkorea.com/9719696860": {
+    "link": "https://www.fmkorea.com/9719696860",
+    "site": "펨코",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/1857427": {
+    "link": "https://quasarzone.com/bbs/qb_saleinfo/views/1857427",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "falldeal.com/deal/digital/post/d30Bw7Ep": {
+    "link": "https://falldeal.com/deal/digital/post/d30Bw7Ep",
+    "site": "기타",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/7016806": {
+    "link": "https://quasarzone.com/bbs/qf_vga/views/7016806",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/2920594": {
+    "link": "https://quasarzone.com/bbs/qf_cmr/views/2920594",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "web.joongna.com/225270249": {
+    "link": "https://web.joongna.com/product/225270249",
+    "site": "기타",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "bunjang.co.kr/420074875": {
+    "link": "https://m.bunjang.co.kr/products/420074875",
+    "site": "기타",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "farmpc.co.kr/bbs/board.php?bo_table=purchase_postscript&wr_id=1309": {
+    "link": "https://www.farmpc.co.kr/bbs/board.php?bo_table=purchase_postscript&wr_id=1309",
+    "site": "기타",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "bunjang.co.kr/427517159": {
+    "link": "https://m.bunjang.co.kr/products/427517159",
+    "site": "기타",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "shop.danawa.com/3156827": {
+    "link": "https://shop.danawa.com/pcshop/?controller=brandPCBlog&methods=main&representProductSeq=3156827",
+    "site": "기타",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "bunjang.co.kr/420502023": {
+    "link": "https://m.bunjang.co.kr/products/420502023",
+    "site": "기타",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "monstarpc.co.kr/2742892314": {
+    "link": "https://www.monstarpc.co.kr/shop/item.php?it_id=2742892314",
+    "site": "기타",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "coolenjoy.net/489627": {
+    "link": "https://coolenjoy.net/bbs/cooling/489627",
+    "site": "쿨엔",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/145342": {
+    "link": "https://quasarzone.com/bbs/qc_user/views/145342",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/1960863": {
+    "link": "https://quasarzone.com/bbs/qb_saleinfo/views/1960863",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": false,
+    "date": ""
+   },
+   "zod.kr/5877223": {
+    "link": "https://zod.kr/mysystem/5877223?page=4",
+    "site": "조드",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "bunjang.co.kr/413326148": {
+    "link": "https://m.bunjang.co.kr/products/413326148",
+    "site": "기타",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "zod.kr/8087478": {
+    "link": "https://zod.kr/deal/8087478",
+    "site": "조드",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/519061": {
+    "link": "https://quasarzone.com/bbs/qf_pcgame/views/519061",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/2282833": {
+    "link": "https://quasarzone.com/bbs/qf_hwjoin/views/2282833",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "web.joongna.com/232702905": {
+    "link": "https://web.joongna.com/product/232702905",
+    "site": "기타",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "shop.danawa.com/3152923": {
+    "link": "https://shop.danawa.com/pcshop/?controller=brandPCBlog&methods=main&representProductSeq=3152923",
+    "site": "기타",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "youngjaecomputer.com/2749705017": {
+    "link": "https://www.youngjaecomputer.com/shop/item.php?it_id=2749705017",
+    "site": "기타",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/6849109": {
+    "link": "https://quasarzone.com/bbs/qf_vga/views/6849109",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/590983": {
+    "link": "https://quasarzone.com/bbs/qf_dp/views/590983",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "bunjang.co.kr/425469507": {
+    "link": "https://m.bunjang.co.kr/products/425469507",
+    "site": "기타",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "dealbago.com/7072168": {
+    "link": "https://dealbago.com/deal/7072168",
+    "site": "기타",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "dealbom.kr/34905": {
+    "link": "https://dealbom.kr/deals/%ED%8F%AC%EC%9C%A0%EC%BB%B4-9800X3D-RX9070XT-16GB-RAM-32GB-SSD-2TB-%EC%99%84%EB%B3%B8%EC%B2%B4-i34905/",
+    "site": "기타",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "deobseog.com/deals/9ae189b1ef1c5ffc": {
+    "link": "https://www.deobseog.com/deals/9ae189b1ef1c5ffc",
+    "site": "기타",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "bunjang.co.kr/427517494": {
+    "link": "https://m.bunjang.co.kr/products/427517494",
+    "site": "기타",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "newstap.co.kr/337605": {
+    "link": "https://www.newstap.co.kr/news/articleView.html?idxno=337605",
+    "site": "기타",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "youngjaecomputer.com/2741253225": {
+    "link": "https://www.youngjaecomputer.com/shop/item.php?it_id=2741253225",
+    "site": "기타",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "dasaja.co.kr/485492": {
+    "link": "https://dasaja.co.kr/saja_korea/485492",
+    "site": "기타",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "item.gmarket.co.kr/4427948813": {
+    "link": "https://item.gmarket.co.kr/Item?goodscode=4427948813",
+    "site": "기타",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "search.11st.co.kr/pc/total-search?kwd=9800X3D%2B9070XT": {
+    "link": "https://search.11st.co.kr/pc/total-search?kwd=9800X3D%2B9070XT",
+    "site": "기타",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/1961522": {
+    "link": "https://quasarzone.com/bbs/qb_saleinfo/views/1961522",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": false,
+    "date": ""
+   },
+   "quasarzone.com/2945010": {
+    "link": "https://quasarzone.com/bbs/qf_cmr/views/2945010",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/1979515": {
+    "link": "https://quasarzone.com/bbs/qb_saleinfo/views/1979515",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": false,
+    "date": ""
+   },
+   "search.11st.co.kr/pc/total-search?kwd=9070XT%2520%25EC%2599%2584%25EB%25B3%25B8%25EC%25B2%25B4": {
+    "link": "https://search.11st.co.kr/pc/total-search?kwd=9070XT%2520%25EC%2599%2584%25EB%25B3%25B8%25EC%25B2%25B4",
+    "site": "기타",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "search.11st.co.kr/pc/total-search?kwd=9070XT%2520%25EB%25B3%25B8%25EC%25B2%25B4": {
+    "link": "https://search.11st.co.kr/pc/total-search?kwd=9070XT%2520%25EB%25B3%25B8%25EC%25B2%25B4",
+    "site": "기타",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/471414": {
+    "link": "https://quasarzone.com/bbs/qf_cool/views/471414",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "11st.co.kr/8221735094": {
+    "link": "https://www.11st.co.kr/products/8221735094",
+    "site": "기타",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/1967066": {
+    "link": "https://quasarzone.com/bbs/qb_saleinfo/views/1967066",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/314932": {
+    "link": "https://quasarzone.com/bbs/qf_power/views/314932",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/1960742": {
+    "link": "https://quasarzone.com/bbs/qb_saleinfo/views/1960742",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": false,
+    "date": ""
+   },
+   "superstore.co.kr/177433": {
+    "link": "https://www.superstore.co.kr/board/read.html?menu=tbl_comm_comment&wr_id=177433",
+    "site": "기타",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/1969624": {
+    "link": "https://quasarzone.com/bbs/qb_saleinfo/views/1969624",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": false,
+    "date": ""
+   },
+   "quasarzone.com/1951908": {
+    "link": "https://quasarzone.com/bbs/qb_saleinfo/views/1951908",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/1962810": {
+    "link": "https://quasarzone.com/bbs/qb_saleinfo/views/1962810",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": false,
+    "date": ""
+   },
+   "compuzone.co.kr/1383848": {
+    "link": "https://www.compuzone.co.kr/product/product_detail.htm?ProductNo=1383848",
+    "site": "기타",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "arca.live/175488456": {
+    "link": "https://arca.live/b/hotdeal/175488456",
+    "site": "아카",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": false,
+    "date": ""
+   },
+   "quasarzone.com/2004566": {
+    "link": "https://quasarzone.com/bbs/qb_saleinfo/views/2004566",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": false,
+    "date": ""
+   },
+   "quasarzone.com/1950568": {
+    "link": "https://quasarzone.com/bbs/qb_saleinfo/views/1950568",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "web.joongna.com/231833101": {
+    "link": "https://web.joongna.com/product/231833101",
+    "site": "기타",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/7111022": {
+    "link": "https://quasarzone.com/bbs/qf_vga/views/7111022",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/1931403": {
+    "link": "https://quasarzone.com/bbs/qb_saleinfo/views/1931403",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/1967026": {
+    "link": "https://quasarzone.com/bbs/qb_saleinfo/views/1967026",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": false,
+    "date": ""
+   },
+   "quasarzone.com/303024": {
+    "link": "https://quasarzone.com/bbs/qf_power/views/303024",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "arca.live/174298869": {
+    "link": "https://arca.live/b/hotdeal/174298869",
+    "site": "아카",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": false,
+    "date": ""
+   },
+   "e-himart.co.kr/0062356942": {
+    "link": "https://www.e-himart.co.kr/app/goods/goodsDetail?goodsNo=0062356942",
+    "site": "기타",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "bunjang.co.kr/422606332": {
+    "link": "https://m.bunjang.co.kr/products/422606332",
+    "site": "기타",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "fmkorea.com/10260211584": {
+    "link": "https://www.fmkorea.com/10260211584",
+    "site": "펨코",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": false,
+    "date": ""
+   },
+   "dealbom.kr/43811": {
+    "link": "https://dealbom.kr/deals/9800X3D-5080-9800X3d-9070XT-%EC%99%84%EB%B3%B8%EC%B2%B4-2%EC%A2%85-i43811/",
+    "site": "기타",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/146304": {
+    "link": "https://quasarzone.com/bbs/qc_user/views/146304",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "coolenjoy.net/825847": {
+    "link": "https://coolenjoy.net/bbs/30/825847",
+    "site": "쿨엔",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "arca.live/173842601": {
+    "link": "https://arca.live/b/hotdeal/173842601",
+    "site": "아카",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": false,
+    "date": ""
+   },
+   "quasarzone.com/526587": {
+    "link": "https://quasarzone.com/bbs/qf_pcgame/views/526587",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/363622": {
+    "link": "https://quasarzone.com/bbs/qf_case/views/363622",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "store.ohou.se/4009939": {
+    "link": "https://store.ohou.se/goods/4009939",
+    "site": "기타",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/582120": {
+    "link": "https://quasarzone.com/bbs/qf_dp/views/582120",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "quasarzone.com/1991178": {
+    "link": "https://quasarzone.com/bbs/qb_saleinfo/views/1991178",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": false,
+    "date": ""
+   },
+   "quasarzone.com/1999455": {
+    "link": "https://quasarzone.com/bbs/qb_saleinfo/views/1999455",
+    "site": "퀘존",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": false,
+    "date": ""
+   },
+   "e-himart.co.kr/0049887906": {
+    "link": "https://www.e-himart.co.kr/app/goods/goodsDetail?goodsNo=0049887906",
+    "site": "기타",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "inven.co.kr/1691331": {
+    "link": "https://m.inven.co.kr/board/lostark/6271/1691331",
+    "site": "기타",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "compuzone.co.kr/1386732": {
+    "link": "https://www.compuzone.co.kr/product/product_detail.htm?ProductNo=1386732",
+    "site": "기타",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "bunjang.co.kr/421542525": {
+    "link": "https://m.bunjang.co.kr/products/421542525",
+    "site": "기타",
+    "api": "webkr",
+    "q": "9800X3D 9070XT",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/itunitedunion/3981": {
+    "link": "https://cafe.naver.com/itunitedunion/3981",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/1167187": {
+    "link": "https://cafe.naver.com/fx8300/1167187",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/946700": {
+    "link": "https://cafe.naver.com/embestc/946700",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/chikulovers/2684": {
+    "link": "https://cafe.naver.com/chikulovers/2684",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/211172": {
+    "link": "https://cafe.naver.com/ralo24/211172",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/clals12/7344": {
+    "link": "https://cafe.naver.com/clals12/7344",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/30092": {
+    "link": "https://cafe.naver.com/automarket1/30092",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/95937": {
+    "link": "https://cafe.naver.com/poisoncake/95937",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/chikulovers/2322": {
+    "link": "https://cafe.naver.com/chikulovers/2322",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/23941": {
+    "link": "https://cafe.naver.com/wooptv/23941",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/23920": {
+    "link": "https://cafe.naver.com/wooptv/23920",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/921615": {
+    "link": "https://cafe.naver.com/khantata/921615",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/angrydino/6447": {
+    "link": "https://cafe.naver.com/angrydino/6447",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/sopoomlife/997": {
+    "link": "https://cafe.naver.com/sopoomlife/997",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/161569": {
+    "link": "https://cafe.naver.com/k5hev/161569",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/110347": {
+    "link": "https://cafe.naver.com/coolnovo/110347",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/92982": {
+    "link": "https://cafe.naver.com/poisoncake/92982",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/220018": {
+    "link": "https://cafe.naver.com/ingsfriends/220018",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/jun8park/1792": {
+    "link": "https://cafe.naver.com/jun8park/1792",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/1161567": {
+    "link": "https://cafe.naver.com/fx8300/1161567",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/mydanga/1654": {
+    "link": "https://cafe.naver.com/mydanga/1654",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/11508": {
+    "link": "https://cafe.naver.com/insec93/11508",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/mydanga/1568": {
+    "link": "https://cafe.naver.com/mydanga/1568",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/1159134": {
+    "link": "https://cafe.naver.com/fx8300/1159134",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/1158902": {
+    "link": "https://cafe.naver.com/fx8300/1158902",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/1158789": {
+    "link": "https://cafe.naver.com/fx8300/1158789",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/1157647": {
+    "link": "https://cafe.naver.com/fx8300/1157647",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/elev8/6416": {
+    "link": "https://cafe.naver.com/elev8/6416",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/912611": {
+    "link": "https://cafe.naver.com/khantata/912611",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/1156226": {
+    "link": "https://cafe.naver.com/fx8300/1156226",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/raphzoa/3162": {
+    "link": "https://cafe.naver.com/raphzoa/3162",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/pepzela/1127": {
+    "link": "https://cafe.naver.com/pepzela/1127",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/6246645": {
+    "link": "https://cafe.naver.com/playbattlegrounds/6246645",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/chiho/9940": {
+    "link": "https://cafe.naver.com/chiho/9940",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/304445": {
+    "link": "https://cafe.naver.com/gray8l6ph/304445",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/1152556": {
+    "link": "https://cafe.naver.com/fx8300/1152556",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/1151734": {
+    "link": "https://cafe.naver.com/fx8300/1151734",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/31322459": {
+    "link": "https://cafe.naver.com/lolkor/31322459",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/peachhipsfamily/2846": {
+    "link": "https://cafe.naver.com/peachhipsfamily/2846",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/903857": {
+    "link": "https://cafe.naver.com/khantata/903857",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/11553": {
+    "link": "https://cafe.naver.com/hotdealomakase/11553",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/parkingyeo/107": {
+    "link": "https://cafe.naver.com/parkingyeo/107",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/auddkchu/1765": {
+    "link": "https://cafe.naver.com/auddkchu/1765",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/102809": {
+    "link": "https://cafe.naver.com/coolnovo/102809",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/102805": {
+    "link": "https://cafe.naver.com/coolnovo/102805",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/32614": {
+    "link": "https://cafe.naver.com/v9850/32614",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/2439137": {
+    "link": "https://cafe.naver.com/consumerizm/2439137",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/899761": {
+    "link": "https://cafe.naver.com/khantata/899761",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/1146629": {
+    "link": "https://cafe.naver.com/fx8300/1146629",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/133406": {
+    "link": "https://cafe.naver.com/k5hev/133406",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/760760": {
+    "link": "https://cafe.naver.com/xst/760760",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/1127653765": {
+    "link": "https://cafe.naver.com/joonggonara/1127653765",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/36853": {
+    "link": "https://cafe.naver.com/mabelle88/36853",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/1144813": {
+    "link": "https://cafe.naver.com/fx8300/1144813",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/1144755": {
+    "link": "https://cafe.naver.com/fx8300/1144755",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/36294": {
+    "link": "https://cafe.naver.com/mabelle88/36294",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/doiyell/7915": {
+    "link": "https://cafe.naver.com/doiyell/7915",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/sopoomlife/597": {
+    "link": "https://cafe.naver.com/sopoomlife/597",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/1142174": {
+    "link": "https://cafe.naver.com/fx8300/1142174",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/35846": {
+    "link": "https://cafe.naver.com/mabelle88/35846",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/25841": {
+    "link": "https://cafe.naver.com/v9850/25841",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/1141105": {
+    "link": "https://cafe.naver.com/fx8300/1141105",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/35512": {
+    "link": "https://cafe.naver.com/mabelle88/35512",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/32169": {
+    "link": "https://cafe.naver.com/kato/32169",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/gqoo/1830": {
+    "link": "https://cafe.naver.com/gqoo/1830",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/23777": {
+    "link": "https://cafe.naver.com/v9850/23777",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/97117": {
+    "link": "https://cafe.naver.com/coolnovo/97117",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/gamebalja/325": {
+    "link": "https://cafe.naver.com/gamebalja/325",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/935256": {
+    "link": "https://cafe.naver.com/embestc/935256",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/96977": {
+    "link": "https://cafe.naver.com/coolnovo/96977",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/96970": {
+    "link": "https://cafe.naver.com/coolnovo/96970",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/96937": {
+    "link": "https://cafe.naver.com/coolnovo/96937",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/jun8park/1399": {
+    "link": "https://cafe.naver.com/jun8park/1399",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/34549": {
+    "link": "https://cafe.naver.com/mabelle88/34549",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/hajiyuw/5905": {
+    "link": "https://cafe.naver.com/hajiyuw/5905",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/mapleqks/3632": {
+    "link": "https://cafe.naver.com/mapleqks/3632",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/22706": {
+    "link": "https://cafe.naver.com/v9850/22706",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/22963": {
+    "link": "https://cafe.naver.com/eaglekoplockerroom/22963",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/1136054": {
+    "link": "https://cafe.naver.com/fx8300/1136054",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/1123347778": {
+    "link": "https://cafe.naver.com/joonggonara/1123347778",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/1134491": {
+    "link": "https://cafe.naver.com/fx8300/1134491",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/33558": {
+    "link": "https://cafe.naver.com/mabelle88/33558",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/dumung/3339": {
+    "link": "https://cafe.naver.com/dumung/3339",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/4344281": {
+    "link": "https://cafe.naver.com/fategokr/4344281",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/hinye/655": {
+    "link": "https://cafe.naver.com/hinye/655",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/hinye/650": {
+    "link": "https://cafe.naver.com/hinye/650",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/giantnof/5240": {
+    "link": "https://cafe.naver.com/giantnof/5240",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/93487": {
+    "link": "https://cafe.naver.com/coolnovo/93487",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/nyako/7042": {
+    "link": "https://cafe.naver.com/nyako/7042",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/nyako/7018": {
+    "link": "https://cafe.naver.com/nyako/7018",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/silver0989/3256": {
+    "link": "https://cafe.naver.com/silver0989/3256",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/500068": {
+    "link": "https://cafe.naver.com/ovencook/500068",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/90931": {
+    "link": "https://cafe.naver.com/coolnovo/90931",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/90928": {
+    "link": "https://cafe.naver.com/coolnovo/90928",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/90913": {
+    "link": "https://cafe.naver.com/coolnovo/90913",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/90878": {
+    "link": "https://cafe.naver.com/coolnovo/90878",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/logencj/465": {
+    "link": "https://cafe.naver.com/logencj/465",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/bikobar/275": {
+    "link": "https://cafe.naver.com/bikobar/275",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/6107569": {
+    "link": "https://cafe.naver.com/playbattlegrounds/6107569",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": ""
+   },
+   "cafe.naver.com/hahaesea/2218": {
+    "link": "https://cafe.naver.com/hahaesea/2218",
+    "site": "네이버카페",
+    "api": "cafearticle",
+    "q": "완본체 핫딜",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": ""
+   },
+   "blog.naver.com/224508295993": {
+    "link": "https://blog.naver.com/khw1796/224508295993",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": "20261208"
+   },
+   "blog.naver.com/224507816480": {
+    "link": "https://blog.naver.com/snc11/224507816480",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": "20261207"
+   },
+   "blog.naver.com/224507070161": {
+    "link": "https://blog.naver.com/gohc/224507070161",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": "20261207"
+   },
+   "blog.naver.com/224506047759": {
+    "link": "https://blog.naver.com/cjs920205/224506047759",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": "20261206"
+   },
+   "blog.naver.com/224505162893": {
+    "link": "https://blog.naver.com/cgit_26/224505162893",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": "20261205"
+   },
+   "blog.naver.com/224504901035": {
+    "link": "https://blog.naver.com/cgit_26/224504901035",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": "20261205"
+   },
+   "blog.naver.com/224504052495": {
+    "link": "https://blog.naver.com/ikiin/224504052495",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": "20261204"
+   },
+   "blog.naver.com/224503782093": {
+    "link": "https://blog.naver.com/stcom2017/224503782093",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": "20261204"
+   },
+   "blog.naver.com/224502740718": {
+    "link": "https://blog.naver.com/han9rae/224502740718",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": "20261203"
+   },
+   "arvigoes.tistory.com/3761": {
+    "link": "https://arvigoes.tistory.com/3761",
+    "site": "기타",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": "20261202"
+   },
+   "blog.naver.com/224501518224": {
+    "link": "https://blog.naver.com/cuberealestate__/224501518224",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": "20261202"
+   },
+   "blog.naver.com/224501435153": {
+    "link": "https://blog.naver.com/cgit_26/224501435153",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": "20261202"
+   },
+   "blog.naver.com/224501351694": {
+    "link": "https://blog.naver.com/jepc0917/224501351694",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": "20261202"
+   },
+   "arvigoes.tistory.com/3758": {
+    "link": "https://arvigoes.tistory.com/3758",
+    "site": "기타",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": "20261202"
+   },
+   "blog.naver.com/224498653556": {
+    "link": "https://blog.naver.com/cgit_26/224498653556",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": "20261130"
+   },
+   "blog.naver.com/224498640048": {
+    "link": "https://blog.naver.com/nomorechristmas/224498640048",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": "20261130"
+   },
+   "blog.naver.com/224498566711": {
+    "link": "https://blog.naver.com/cgit_26/224498566711",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": "20261130"
+   },
+   "blog.naver.com/224496664440": {
+    "link": "https://blog.naver.com/s25515/224496664440",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": "20261130"
+   },
+   "blog.naver.com/224498241371": {
+    "link": "https://blog.naver.com/lon008/224498241371",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": "20261130"
+   },
+   "blog.naver.com/224498073936": {
+    "link": "https://blog.naver.com/dmswn7854/224498073936",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": "20261130"
+   },
+   "blog.naver.com/224497110302": {
+    "link": "https://blog.naver.com/cgit_26/224497110302",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": "20261129"
+   },
+   "blog.naver.com/224496122410": {
+    "link": "https://blog.naver.com/cgit_26/224496122410",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": "20261128"
+   },
+   "blog.naver.com/224495817277": {
+    "link": "https://blog.naver.com/cgit_26/224495817277",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": "20261128"
+   },
+   "blog.naver.com/224495764329": {
+    "link": "https://blog.naver.com/cgit_26/224495764329",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": "20261128"
+   },
+   "blog.naver.com/224495163852": {
+    "link": "https://blog.naver.com/kl0ve/224495163852",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": "20261127"
+   },
+   "blog.naver.com/224493743265": {
+    "link": "https://blog.naver.com/wodr90/224493743265",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": "20261126"
+   },
+   "blog.naver.com/224492870368": {
+    "link": "https://blog.naver.com/stcom2017/224492870368",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": "20261126"
+   },
+   "blog.naver.com/224491403127": {
+    "link": "https://blog.naver.com/jepc0917/224491403127",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": "20261125"
+   },
+   "blog.naver.com/224490624565": {
+    "link": "https://blog.naver.com/dealnjoy/224490624565",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": "20261124"
+   },
+   "blog.naver.com/224490613540": {
+    "link": "https://blog.naver.com/bbobbo6162/224490613540",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": "20261124"
+   },
+   "blog.naver.com/224487461017": {
+    "link": "https://blog.naver.com/of__log/224487461017",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": "20261122"
+   },
+   "larsulrich.tistory.com/821": {
+    "link": "https://larsulrich.tistory.com/821",
+    "site": "기타",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": "20261121"
+   },
+   "blog.naver.com/224485726650": {
+    "link": "https://blog.naver.com/sugarmanwork_suji/224485726650",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": "20261121"
+   },
+   "blog.naver.com/224483015771": {
+    "link": "https://blog.naver.com/stcom2017/224483015771",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": "20261119"
+   },
+   "blog.naver.com/224482763470": {
+    "link": "https://blog.naver.com/earlygrub/224482763470",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": "20261119"
+   },
+   "blog.naver.com/224482655122": {
+    "link": "https://blog.naver.com/wjdgh6091/224482655122",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": "20261118"
+   },
+   "blog.naver.com/224481805111": {
+    "link": "https://blog.naver.com/bloodmoosong/224481805111",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": "20261118"
+   },
+   "blog.naver.com/224481473185": {
+    "link": "https://blog.naver.com/something917/224481473185",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": "20261118"
+   },
+   "blog.naver.com/224480514686": {
+    "link": "https://blog.naver.com/ssadagoocom/224480514686",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": "20261117"
+   },
+   "blog.naver.com/224480248132": {
+    "link": "https://blog.naver.com/jepc0917/224480248132",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": "20261117"
+   },
+   "blog.naver.com/224478608528": {
+    "link": "https://blog.naver.com/something917/224478608528",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": "20261116"
+   },
+   "blog.naver.com/224475960407": {
+    "link": "https://blog.naver.com/bingbing3333/224475960407",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": "20261113"
+   },
+   "blog.naver.com/224472971294": {
+    "link": "https://blog.naver.com/stcom2017/224472971294",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": "20261113"
+   },
+   "blog.naver.com/224475505943": {
+    "link": "https://blog.naver.com/stcom2017/224475505943",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": "20261113"
+   },
+   "blog.naver.com/224474885282": {
+    "link": "https://blog.naver.com/noppaku/224474885282",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": "20261112"
+   },
+   "blog.naver.com/224474777770": {
+    "link": "https://blog.naver.com/tkdgnsl0610/224474777770",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": "20261112"
+   },
+   "blog.naver.com/224473716360": {
+    "link": "https://blog.naver.com/bingbing3333/224473716360",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": "20261112"
+   },
+   "blog.naver.com/224473520370": {
+    "link": "https://blog.naver.com/earlygrub/224473520370",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": "20261112"
+   },
+   "blog.naver.com/224472674479": {
+    "link": "https://blog.naver.com/stcom2017/224472674479",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": "20261111"
+   },
+   "blog.naver.com/224470703446": {
+    "link": "https://blog.naver.com/ttosan_dang/224470703446",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": "20261109"
+   },
+   "blog.naver.com/224469355202": {
+    "link": "https://blog.naver.com/catchradar/224469355202",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": "20261108"
+   },
+   "blog.naver.com/224469354014": {
+    "link": "https://blog.naver.com/catchradar/224469354014",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": "20261108"
+   },
+   "blog.naver.com/224469350513": {
+    "link": "https://blog.naver.com/jouser10/224469350513",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": "20261108"
+   },
+   "blog.naver.com/224469131961": {
+    "link": "https://blog.naver.com/dodduny0315/224469131961",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": "20261108"
+   },
+   "blog.naver.com/224469054755": {
+    "link": "https://blog.naver.com/catchradar/224469054755",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": "20261108"
+   },
+   "blog.naver.com/224469052960": {
+    "link": "https://blog.naver.com/catchradar/224469052960",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": "20261108"
+   },
+   "blog.naver.com/224467511332": {
+    "link": "https://blog.naver.com/the737351/224467511332",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": "20261106"
+   },
+   "blog.naver.com/224467309645": {
+    "link": "https://blog.naver.com/the737350/224467309645",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": "20261106"
+   },
+   "blog.naver.com/224466647639": {
+    "link": "https://blog.naver.com/sdavids/224466647639",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": "20261106"
+   },
+   "blog.naver.com/224466341649": {
+    "link": "https://blog.naver.com/ttosan_dang/224466341649",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": "20261105"
+   },
+   "blog.naver.com/224466124908": {
+    "link": "https://blog.naver.com/seriouspunch/224466124908",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": "20261105"
+   },
+   "blog.naver.com/224463841175": {
+    "link": "https://blog.naver.com/ttosan_dang/224463841175",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": "20261103"
+   },
+   "blog.naver.com/224462576787": {
+    "link": "https://blog.naver.com/ttosan_dang/224462576787",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": "20261102"
+   },
+   "blog.naver.com/224462566203": {
+    "link": "https://blog.naver.com/yunseong89-/224462566203",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": "20261102"
+   },
+   "blog.naver.com/224462044048": {
+    "link": "https://blog.naver.com/ultimake_1/224462044048",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": "20261102"
+   },
+   "blog.naver.com/224459932794": {
+    "link": "https://blog.naver.com/cgit_26/224459932794",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": "20261031"
+   },
+   "blog.naver.com/224458574965": {
+    "link": "https://blog.naver.com/startupful/224458574965",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": "20261030"
+   },
+   "blog.naver.com/224456277579": {
+    "link": "https://blog.naver.com/bbunny2000/224456277579",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": "20261028"
+   },
+   "blog.naver.com/224451930338": {
+    "link": "https://blog.naver.com/chan4464/224451930338",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": "20261024"
+   },
+   "blog.naver.com/224443871736": {
+    "link": "https://blog.naver.com/stcom2017/224443871736",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": "20261016"
+   },
+   "blog.naver.com/224443654737": {
+    "link": "https://blog.naver.com/ikiin/224443654737",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": "20261016"
+   },
+   "blog.naver.com/224441151461": {
+    "link": "https://blog.naver.com/stcom2017/224441151461",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": "20261014"
+   },
+   "blog.naver.com/224440769769": {
+    "link": "https://blog.naver.com/im_youza/224440769769",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": "20261013"
+   },
+   "blog.naver.com/224439217703": {
+    "link": "https://blog.naver.com/stcom2017/224439217703",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": "20261012"
+   },
+   "blog.naver.com/224435514079": {
+    "link": "https://blog.naver.com/b200700/224435514079",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": "20261008"
+   },
+   "blog.naver.com/224433557488": {
+    "link": "https://blog.naver.com/mrkimch3/224433557488",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": "20261007"
+   },
+   "blog.naver.com/224428070050": {
+    "link": "https://blog.naver.com/stcom2017/224428070050",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": "20261001"
+   },
+   "blog.naver.com/224424993062": {
+    "link": "https://blog.naver.com/b200700/224424993062",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": "20260928"
+   },
+   "blog.naver.com/224418195186": {
+    "link": "https://blog.naver.com/fbdntp/224418195186",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": "20260921"
+   },
+   "blog.naver.com/224417382329": {
+    "link": "https://blog.naver.com/newbie_note/224417382329",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": "20260920"
+   },
+   "blog.naver.com/224416658115": {
+    "link": "https://blog.naver.com/nd3mlya/224416658115",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": "20260919"
+   },
+   "blog.naver.com/224415477602": {
+    "link": "https://blog.naver.com/oreula/224415477602",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": "20260918"
+   },
+   "blog.naver.com/224415090605": {
+    "link": "https://blog.naver.com/rang2100/224415090605",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": "20260917"
+   },
+   "blog.naver.com/224412922733": {
+    "link": "https://blog.naver.com/ezhanaro/224412922733",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": "20260915"
+   },
+   "blog.naver.com/224407092425": {
+    "link": "https://blog.naver.com/danganam/224407092425",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": "20260910"
+   },
+   "blog.naver.com/224407069463": {
+    "link": "https://blog.naver.com/danganam/224407069463",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": "20260910"
+   },
+   "blog.naver.com/224407061984": {
+    "link": "https://blog.naver.com/danganam/224407061984",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": "20260910"
+   },
+   "rietive.tistory.com/163": {
+    "link": "https://rietive.tistory.com/163",
+    "site": "기타",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": "20260910"
+   },
+   "blog.naver.com/224406656511": {
+    "link": "https://blog.naver.com/rsglxyzh8/224406656511",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": "20260910"
+   },
+   "blog.naver.com/224406609340": {
+    "link": "https://blog.naver.com/danganam/224406609340",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": "20260910"
+   },
+   "blog.naver.com/224406606699": {
+    "link": "https://blog.naver.com/danganam/224406606699",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": "20260910"
+   },
+   "blog.naver.com/224406571874": {
+    "link": "https://blog.naver.com/danganam/224406571874",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": "20260910"
+   },
+   "blog.naver.com/224404443722": {
+    "link": "https://blog.naver.com/danganam/224404443722",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": "20260908"
+   },
+   "blog.naver.com/224402607241": {
+    "link": "https://blog.naver.com/lkm8284/224402607241",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": "20260906"
+   },
+   "blog.naver.com/224401890834": {
+    "link": "https://blog.naver.com/kyh8554778/224401890834",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": "20260905"
+   },
+   "blog.naver.com/224396178961": {
+    "link": "https://blog.naver.com/curator-danbi/224396178961",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": true,
+    "new": true,
+    "date": "20260831"
+   },
+   "blog.naver.com/224396074485": {
+    "link": "https://blog.naver.com/curator-danbi/224396074485",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": "20260831"
+   },
+   "blog.naver.com/224381090292": {
+    "link": "https://blog.naver.com/pkw980211/224381090292",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": "20260817"
+   },
+   "blog.naver.com/224374556036": {
+    "link": "https://blog.naver.com/colmac/224374556036",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": "20260811"
+   },
+   "blog.naver.com/224369295015": {
+    "link": "https://blog.naver.com/joony0204/224369295015",
+    "site": "네이버블로그",
+    "api": "blog",
+    "q": "완본체 특가",
+    "at": "2026-12-08T15:07+09:00",
+    "pc": false,
+    "new": true,
+    "date": "20260805"
+   }
+  }
  },
  "jina": {
-  "runs": 2,
+  "runs": 3,
   "results": [
    {
     "at": "2026-12-08T14:25+09:00",
@@ -85,14 +4046,71 @@
     "links": 0,
     "chars": 769,
     "note": "{\"data\":null,\"cause\":{\"log\":[\"  - navigating to \\\"https://coolenjoy.net/bbs/jirum?sfl=wr_subject&stx=%EC%99%84%EB%B3%B8%"
+   },
+   {
+    "at": "2026-12-08T15:07+09:00",
+    "site": "퀘존",
+    "kind": "목록",
+    "url": "https://quasarzone.com/bbs/qb_saleinfo",
+    "http": 200,
+    "ok": false,
+    "links": 0,
+    "chars": 973,
+    "note": "Target URL returned error"
+   },
+   {
+    "at": "2026-12-08T15:07+09:00",
+    "site": "퀘존",
+    "kind": "본문",
+    "url": "https://quasarzone.com/bbs/qb_saleinfo/views/2006565",
+    "http": 200,
+    "ok": false,
+    "chars": 945,
+    "images": 2,
+    "alt": 0,
+    "note": "Just a moment"
+   },
+   {
+    "at": "2026-12-08T15:07+09:00",
+    "site": "쿨엔",
+    "kind": "목록",
+    "url": "https://coolenjoy.net/bbs/jirum?sfl=wr_subject&stx=%EC%99%84%EB%B3%B8%EC%B2%B4",
+    "http": 422,
+    "ok": false,
+    "links": 0,
+    "chars": 769,
+    "note": "{\"data\":null,\"cause\":{\"log\":[\"  - navigating to \\\"https://coolenjoy.net/bbs/jirum?sfl=wr_subject&stx=%EC%99%84%EB%B3%B8%"
+   },
+   {
+    "at": "2026-12-08T15:07+09:00",
+    "site": "쿨엔",
+    "kind": "본문",
+    "url": "https://coolenjoy.net/bbs/jirum/3596901",
+    "http": 422,
+    "ok": false,
+    "chars": 652,
+    "images": 0,
+    "alt": 0,
+    "note": "{\"data\":null,\"cause\":{\"log\":[\"  - navigating to \\\"https://coolenjoy.net/bbs/jirum/3596901\\\", waiting until \\\"networkidle"
+   },
+   {
+    "at": "2026-12-08T15:07+09:00",
+    "site": "핫구사",
+    "kind": "목록",
+    "url": "https://www.hotgusa.com/search/%EC%99%84%EB%B3%B8",
+    "http": 200,
+    "ok": false,
+    "links": 1,
+    "chars": 4307,
+    "note": "Title: 완본 핫딜 모음 | 핫구사  URL Source: https://www.hotgusa.com/search/%EC%99%84%EB%B3%B8  Markdown Content: [![Image 1: 핫구사]"
    }
   ]
  },
- "rot": 2,
- "last": "2026-12-08T14:32:07+09:00",
+ "rot": 3,
+ "last": "2026-12-08T15:07:02+09:00",
  "mcp": {
   "Parallel": {
-   "runs": 1,
+   "runs": 2,
    "search": [
     {
      "at": "2026-12-08T14:32+09:00",
@@ -106,6 +4124,16 @@
       "fmkorea.com/10550212057"
      ],
      "note": ""
+    },
+    {
+     "at": "2026-12-08T15:07+09:00",
+     "q": "완본체 퀘이사존 핫딜",
+     "ok": true,
+     "links": 9,
+     "new": [
+      "quasarzone.com/2553656"
+     ],
+     "note": ""
     }
    ],
    "fetch": [
@@ -117,12 +4145,21 @@
      "chars": 26228,
      "parts": true,
      "note": "{   \"extract_id\": \"extract_52216f59a6dbe25ca88aecea37cbc629\",   \"results\": [     {       \"url\": \"https://coolenjoy.net/b"
+    },
+    {
+     "at": "2026-12-08T15:07+09:00",
+     "url": "https://quasarzone.com/bbs/qb_saleinfo/views/2006565",
+     "site": "퀘존",
+     "ok": true,
+     "chars": 26649,
+     "parts": true,
+     "note": "{   \"extract_id\": \"extract_2be0d13e183cc74acbcc6f0006046fa6\",   \"results\": [     {       \"url\": \"https://quasarzone.com/"
     }
    ],
    "tools": "send_feedback, web_fetch, web_search"
   },
   "Exa": {
-   "runs": 1,
+   "runs": 2,
    "search": [
     {
      "at": "2026-12-08T14:32+09:00",
@@ -130,6 +4167,20 @@
      "ok": true,
      "links": 1,
      "new": [],
+     "note": ""
+    },
+    {
+     "at": "2026-12-08T15:07+09:00",
+     "q": "완본체 퀘이사존 핫딜",
+     "ok": true,
+     "links": 8,
+     "new": [
+      "quasarzone.com/1926054",
+      "quasarzone.com/1996223",
+      "quasarzone.com/2169825",
+      "quasarzone.com/51035033",
+      "quasarzone.com/bbs/qb_saleinfo?page=186"
+     ],
      "note": ""
     }
    ],
@@ -142,9 +4193,18 @@
      "chars": 87,
      "parts": false,
      "note": "Error fetching URL(s): https://coolenjoy.net/bbs/jirum/3596901: CRAWL_LIVECRAWL_TIMEOUT"
+    },
+    {
+     "at": "2026-12-08T15:07+09:00",
+     "url": "https://quasarzone.com/bbs/qb_saleinfo/views/2006565",
+     "site": "퀘존",
+     "ok": true,
+     "chars": 4808,
+     "parts": true,
+     "note": "# [지마켓] 9800X3D RX9070XT 16GB+32GB+2TB 완본체 > 핫딜 | 퀘이사존 QUASARZONE URL: https://quasarzone.com/bbs/qb_saleinfo/views/2006"
     }
    ],
-   "tools": "web_fetch_exa, web_search_exa"
+   "tools": "agent_run, agent_run_status, web_fetch_exa, web_search_exa"
   }
  }
 }
