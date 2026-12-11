@@ -358,5 +358,22 @@
   "gpu": null,
   "ram": null,
   "pi": null
+ },
+ {
+  "at": "2026-12-11T21:44",
+  "got": "2026-12-12T00:23+09:00",
+  "src": "핫딜시트 퀘존",
+  "title": "[지마켓] 9800X3D RTX5070TI 완본체",
+  "price": 357.99,
+  "score": 34.8,
+  "base": "12개월 최저 249.9만 대비 +43.2%",
+  "cfg": "9800X3D+5070TI",
+  "kind": "row",
+  "why": "",
+  "link": "https://quasarzone.com/bbs/qb_saleinfo/views/2008158",
+  "cpu": "9800X3D",
+  "gpu": "5070TI",
+  "ram": "D5",
+  "pi": 106.0
  }
 ]
