@@ -12,7 +12,9 @@
   const ST = { cancel: '가격오류 취소', doubt: '표기 오류 의심' };
   const scoreEl = s => { const e = el('span', 'sc ' + band(s), s == null ? '-' : f1(s)); return e; };
   const cfg = r => r.cpu + ' + ' + r.gpu;
-  const mmdd = r => (r.t || r.d || '').slice(5, 10).replace('-', '.');
+  const fD = s => (s || '').slice(0, 10).replace(/-/g, '.');            // 2026.12.12
+  const fT = s => (s || '').slice(0, 16).replace('T', ' ').replace(/-/g, '.');   // 2026.12.12 13:23
+  const when = r => (r.t || '').length > 10 ? fT(r.t) : fD(r.d || r.t);
 
   // 탭
   function show(t) {
@@ -28,6 +30,8 @@
     const box = el('div', 'kv');
     const add = (k, v, cls) => { if (v == null || v === '') return; const d = el('div', cls); d.append(el('dt', null, k), el('dd', null, v)); box.append(d); };
     add('딜 수준', r.b, 'wide');
+    add('글 날짜', when(r));
+    if (r.g) add('가격 기준', '글에 적힌 가격(카드할인·적립 반영 전)');
     add('판매처', r.shop);
     add('메모리', r.ram);
     add('점수 순위', r.k + '위 / ' + D.length + '건');
@@ -56,7 +60,7 @@
     const cut = per ? daysAgo(per === '12' ? 365 : 92) : '';
     const out = D.filter(r => {
       if (q && (cfg(r) + ' ' + r.ram + ' ' + (r.shop || '') + ' ' + (r.g ? r.pt : '')).toLowerCase().indexOf(q) < 0) return false;
-      if (bandSel && !(r.s >= +bandSel)) return false;
+      if (bandSel && (!(r.s >= +bandSel) || ST[r.st])) return false;   // 점수대 필터에선 가격오류 취소·표기 오류 의심 제외
       if (cut && (r.d || '') < cut) return false;
       if (src === 'db' && r.g) return false; if (src === 'g' && !r.g) return false;
       return true;
@@ -77,11 +81,6 @@
     t.append(el('span', 'gv', v === 'amd' ? 'RADEON' : v === 'intel' ? 'ARC' : 'GEFORCE'), el('b', null, m[1]));
     if (m[2]) t.append(el('span', 'gm', m[2]));
     return t;
-  }
-  function ago(r) {
-    const t = r.t || '';
-    if (t.length > 10) { const h = (Date.now() - Date.parse(t.replace(' ', 'T') + ':00+09:00')) / 36e5; if (h >= 0 && h < 48) return h < 1 ? Math.max(1, Math.round(h * 60)) + '분 전' : Math.floor(h) + '시간 전'; }
-    return mmdd(r);
   }
   function srcChip(r) {
     const c = el('span', 'src'), i = el('i', null, (r.src || '?').slice(0, 1)); i.style.background = SC[r.src] || '#8a939e'; c.append(i, document.createTextNode(r.src || '링크')); return c;
@@ -105,10 +104,10 @@
       const s = el('span', 'big ' + band(r.s)); s.append(el('b', null, r.s == null ? '-' : f1(r.s)), el('small', null, '점'));
       const mid = el('span', 'im'), l1 = el('span', 'l1');
       l1.append(el('span', 'cfg', cfg(r)));
-      if (r.ram === 'DDR4') l1.append(el('span', 'ram', 'DDR4'));
+      if (r.ram && r.ram !== 'DDR5') l1.append(el('span', 'ram', r.ram));
       if (r.bd) l1.append(el('span', 'bd ' + (r.bd === '역대 최저' ? 'b1' : 'b2'), r.bd));
       if (ST[r.st]) l1.append(el('span', 'flag', ST[r.st]));
-      const meta = el('span', 'meta'); if (r.shop) meta.append(el('span', 'shop', r.shop)); meta.append(srcChip(r), el('span', 'when', ago(r)));
+      const meta = el('span', 'meta'); if (r.shop) meta.append(el('span', 'shop', r.shop)); meta.append(srcChip(r), el('span', 'when', when(r)));
       mid.append(l1, meta);
       const right = el('span', 'ir'); right.append(el('span', 'ip', won(r.p)), pbar(r));
       hd.append(s, tile(r), mid, right);
@@ -126,7 +125,7 @@
     const d7 = daysAgo(7), d30 = daysAgo(30), r7 = D.filter(r => (r.d || '') >= d7), r30 = D.filter(r => (r.d || '') >= d30 && !ST[r.st]);
     const best = r30.reduce((a, r) => (!a || (r.s || 0) > (a.s || 0)) ? r : a, null);
     [['최근 7일 새 딜', r7.length + '건', ''], ['30일 최고 점수', best ? f1(best.s) + '점' : '-', best ? cfg(best) + ', ' + won(best.p) : ''],
-     ['역대 80점 이상', D.filter(r => r.s >= 80).length + '건', '전체 ' + D.length + '건 중'], ['마지막 수집', B.lastt, '매시간 모아요']].forEach(([k, v, n]) => {
+     ['역대 80점 이상', D.filter(r => r.s >= 80 && !ST[r.st]).length + '건', '전체 ' + D.length + '건 중'], ['마지막 수집', (B.lastt || '-').slice(11) || '-', (B.lastt || '').slice(0, 10) + ', 매시간 모아요']].forEach(([k, v, n]) => {
       const c = el('div', 'stat'); c.append(el('span', 'sk', k), el('b', 'sv' + (k === '30일 최고 점수' && best ? ' ' + band(best.s) : ''), v)); if (n) c.append(el('span', 'sn', n)); st.append(c);
     });
   }
@@ -141,7 +140,7 @@
   const reset = () => { shown = 60; render(); };
   Object.values(fs).forEach(e => e.addEventListener('input', reset));
   $('band').querySelectorAll('button').forEach(b => {
-    const n = b.dataset.b ? D.filter(r => r.s >= +b.dataset.b).length : D.length; b.querySelector('span').textContent = n;
+    const n = b.dataset.b ? D.filter(r => r.s >= +b.dataset.b && !ST[r.st]).length : D.length; b.querySelector('span').textContent = n;
     b.addEventListener('click', () => { bandSel = b.dataset.b; $('band').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); reset(); });
   });
   $('reset').addEventListener('click', () => { fs.q.value = ''; fs.per.value = ''; fs.src.value = ''; fs.sort.value = 't'; bandSel = ''; $('band').querySelectorAll('button').forEach((x, i) => x.setAttribute('aria-pressed', i === 0)); reset(); });
@@ -156,7 +155,7 @@
     list.sort((a, b) => { const x = a[nK], y = b[nK]; if (x == null) return 1; if (y == null) return -1; return (x < y ? -1 : x > y ? 1 : 0) * nD; });
     const f = document.createDocumentFragment();
     list.forEach(r => {
-      const tr = el('tr'); tr.append(el('td', 'dt', r.g.slice(5)));
+      const tr = el('tr'); tr.append(el('td', 'dt', fT(r.g)));
       const s = el('td', 'r'); s.append(scoreEl(r.s)); tr.append(s);
       tr.append(el('td', 'nw', r.c || '-'), el('td', 'r p', won(r.p)));
       const t = el('td', 'title', r.t); if (r.b) t.append(el('div', 'muted small', r.b)); tr.append(t);
