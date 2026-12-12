@@ -289,7 +289,10 @@
   "cpu": "9800X3D",
   "gpu": "9070XT",
   "ram": "D5",
-  "pi": 102.5
+  "pi": 102.5,
+  "dups": [
+   "https://etoland.co.kr/b/hotdeal/article/9646050"
+  ]
  },
  {
   "at": "2026-12-09T15:51",
@@ -375,5 +378,73 @@
   "gpu": "5070TI",
   "ram": "D5",
   "pi": 106.0
+ },
+ {
+  "at": "2026-12-08T01:57",
+  "got": "2026-12-12T09:23+09:00",
+  "src": "지름알림 아카",
+  "title": "7800X3D + 5060TI 16GB 완본체 2,299,000원",
+  "price": 229.9,
+  "score": 56.8,
+  "base": "12개월 최저 229.2만 대비 +0.3%",
+  "cfg": "7800X3D+5060TI16",
+  "kind": "row",
+  "why": "",
+  "link": "https://arca.live/b/hotdeal/191527724",
+  "cpu": "7800X3D",
+  "gpu": "5060TI16",
+  "ram": "D5",
+  "pi": 71.5
+ },
+ {
+  "at": "2026-12-12T02:48",
+  "got": "2026-12-12T09:23+09:00",
+  "src": "지름알림 아카",
+  "title": "7800X3D 5070ti 32GB 1TB 완본체 3,397,900원",
+  "price": 339.79,
+  "score": 35.8,
+  "base": "12개월 최저 223.9만 대비 +51.7%",
+  "cfg": "7800X3D+5070TI",
+  "kind": "row",
+  "why": "",
+  "link": "https://arca.live/b/hotdeal/191935059",
+  "cpu": "7800X3D",
+  "gpu": "5070TI",
+  "ram": "D5",
+  "pi": 102.7
+ },
+ {
+  "at": "2026-12-11T15:28",
+  "got": "2026-12-12T09:23+09:00",
+  "src": "지름알림 에펨코리아",
+  "title": "작업용 완본체 모음",
+  "price": 0,
+  "score": null,
+  "base": "",
+  "cfg": "",
+  "kind": "multi",
+  "why": "모음글(구성별 가격 확인 필요)",
+  "link": "https://www.fmkorea.com/10647191864",
+  "cpu": null,
+  "gpu": null,
+  "ram": null,
+  "pi": null
+ },
+ {
+  "at": "2026-12-10T16:09",
+  "got": "2026-12-12T09:23+09:00",
+  "src": "지름알림 쿨엔조이",
+  "title": "[오늘퀵] 라이젠5 7500F RTX 5060 Ti 게이밍 PC 외 1종",
+  "price": 192.9,
+  "score": null,
+  "base": "",
+  "cfg": "",
+  "kind": "multi",
+  "why": "모음글(구성별 가격 확인 필요)",
+  "link": "https://coolenjoy.net/bbs/jirum/3600277",
+  "cpu": null,
+  "gpu": null,
+  "ram": null,
+  "pi": null
  }
 ]
