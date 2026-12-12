@@ -27,8 +27,10 @@ def sc(s):   # 점수 숫자를 점수대 색으로(80·75·70선)
     if s in (None, ''): return '<span class="muted">-</span>'
     s = float(s); c = 's80' if s >= 80 else 's75' if s >= 75 else 's70' if s >= 70 else 's0'
     return f'<span class="sc {c}">{s:.1f}</span>'
+won = lambda v: f'{float(v):.1f}만' if v not in (None, '', 0, '0') and float(v) > 0 else '-'   # 가격 0(모음글 등)은 '-'
 num = lambda v, f='{:.1f}': f.format(float(v)) if v not in (None, '') else '-'
-d16 = lambda s: E(str(s or '')[5:16].replace('T', ' '))   # 월-일 시:분
+d16 = lambda s: E(str(s or '')[:16].replace('T', ' ').replace('-', '.')) or '-'   # 연.월.일 시:분(2026-12-12: 연도도 표시)
+fd = lambda s: E(str(s or '')[:10].replace('-', '.'))   # 연.월.일
 def norm(u):   # 같은 글 판단: 사이트 + 글 번호
     u = str(u or ''); n = re.findall(r'\d{5,}', u)
     return (site(u), n[-1]) if n else (site(u), u)
@@ -80,7 +82,7 @@ for i, r in enumerate(allrows, 1):
 allrows.sort(key=lambda r: (r.get('t') or '', r.get('s') or 0), reverse=True)   # 기본: 최신 글순
 y1s = (NOW.date() - dt.timedelta(days=365)).isoformat()
 # 같은 구성(CPU+GPU+램 종류) 가격 위치: DB 전체에서 몇 번째로 싼지, 최저~최고 범위(가격 위치 막대·배지용). 가격오류 취소·표기 오류 의심은 뺌.
-cfgk = lambda r: (r.get('cpu'), r.get('gpu'), r.get('ram'))
+cfgk = lambda r: (r.get('cpu'), r.get('gpu'), 'DDR4' if str(r.get('ram', '')).startswith('DDR4') else 'DDR5')   # 기준가 탭과 같게 DDR5-4800도 DDR5로 묶음
 grp_all = {}
 for r in allrows:
     if r.get('p') and r.get('st') not in ('cancel', 'doubt'): grp_all.setdefault(cfgk(r), []).append(r)
@@ -97,18 +99,21 @@ buyline = m.group(0).replace('<h2>이 가격이면 산다</h2>', '<h2>이 가격
 
 # 2. 새로 수집(60일): 채점 행·모음글·사양 불명 전부
 KIND = {'row': '채점', 'multi': '모음글', 'unclear': '사양 불명'}
-newrows = [{'g': r.get('got', '')[:16].replace('T', ' '), 's': r.get('score'), 'c': r.get('cfg') or '', 'p': r.get('price'), 'b': r.get('base') or r.get('why') or '',
+def nice_cfg(r):   # '7800X3D+5060TI16' 같은 내부 코드를 '7800X3D + 5060 Ti 16GB'로
+    if not r.get('cpu') and not r.get('gpu'): return r.get('cfg') or ''
+    return f"{r.get('cpu') or '?'} + {GN.get(r.get('gpu'), r.get('gpu') or '?')}" + (' (DDR4)' if r.get('ram') == 'D4' else '')
+newrows = [{'g': r.get('got', '')[:16].replace('T', ' '), 's': r.get('score'), 'c': nice_cfg(r), 'p': r.get('price'), 'b': r.get('base') or r.get('why') or '',
             'k': KIND.get(r.get('kind'), ''), 't': r.get('title', ''), 'l': r.get('link', ''), 'w': site(r.get('link', ''))} for r in recent]
 n7 = sum(1 for r in recent if r.get('got', '') >= wk)
 
 # 3. 직접 확인 필요
 mn = sorted(manual, key=lambda m: m.get('added', ''), reverse=True)
-mn_html = ''.join(f'<tr><td class="num nw">{d16(m.get("added"))}</td><td class="nw">{E(m.get("why"))}</td><td class="num">{num(m.get("price"))}만</td><td class="num">{sc(m.get("score"))}</td>'
+mn_html = ''.join(f'<tr><td class="num nw">{d16(m.get("added"))}</td><td class="nw">{E(m.get("why"))}</td><td class="num">{won(m.get("price"))}</td><td class="num">{sc(m.get("score"))}</td>'
                   f'<td class="title">{E(m.get("title"))}</td><td class="nw">{" · ".join(A(u) for u in [m.get("link")] + list(m.get("dups") or []))}</td></tr>' for m in mn) \
           or '<tr class="empty"><td colspan="6">직접 확인할 글이 없어요.</td></tr>'
 # Claude 확인 대기(Gemini 1차 70점+·판단 어려움, Claude가 결과를 남기면 빠짐)와 기준표에 없는 부품(data/parts_rules.json에 넣으면 다음부터 정식 점수)
 cw = jl(os.path.join(ST, 'claude_wait.json'), [])
-cw_html = ''.join(f'<tr><td class="num nw">{d16(c.get("sent"))}</td><td class="nw">{E(str(c.get("why", ""))[:80])}</td><td class="num">{num(c.get("price"))}만</td>'
+cw_html = ''.join(f'<tr><td class="num nw">{d16(c.get("sent"))}</td><td class="nw">{E(str(c.get("why", ""))[:80])}</td><td class="num">{won(c.get("price"))}</td>'
                   f'<td class="title">{E(c.get("title"))}<br><span class="muted">{E(str(c.get("gres", ""))[:200])}</span></td><td class="nw">{A(c.get("link"))}</td></tr>' for c in cw) \
           or '<tr class="empty"><td colspan="5">Claude 확인을 기다리는 글이 없어요.</td></tr>'
 up = sorted(jl(os.path.join(ST, 'unknown_parts.json'), []), key=lambda u: u.get('last', ''), reverse=True)
@@ -129,7 +134,7 @@ for r in R:
     if r.get('cancel') or r.get('doubt') or not r.get('date') or r['date'] < y1s: continue
     k = (r['cpu'], r['gpu'], 'DDR4' if str(r.get('ram', '')).startswith('D4') else 'DDR5'); grp.setdefault(k, []).append(r)
 lows = sorted(((k, min(v, key=lambda r: r['price']), len(v)) for k, v in grp.items() if len(v) >= 3), key=lambda x: x[1]['price'])
-low_html = ''.join(f'<tr><td class="nw">{E(k[0])} + {E(GN.get(k[1], k[1]))} ({k[2]})</td><td class="num">{r["price"]:.1f}만</td><td class="nw">{E(r["date"])}</td><td>{E(r.get("shop"))}</td><td class="num">{n}</td><td class="nw">{A(r.get("link"))}</td></tr>'
+low_html = ''.join(f'<tr><td class="nw">{E(k[0])} + {E(GN.get(k[1], k[1]))} ({k[2]})</td><td class="num">{r["price"]:.1f}만</td><td class="nw">{fd(r["date"])}</td><td>{E(r.get("shop"))}</td><td class="num">{n}</td><td class="nw">{A(r.get("link"))}</td></tr>'
                    for k, r, n in lows)
 
 # 5. 최근 회차 기록
@@ -137,10 +142,14 @@ parts = [p for p in re.split(r'\n(?=## )', rec) if p.startswith('## ')][-8:][::-
 def logfmt(p):
     p = re.sub(r'<!DOCTYPE.*', '(봇 확인 화면)', p)
     head, _, body = p.partition('\n')
+    y, mo = head[3:7], head[8:10]   # 회차 제목의 연·월로 본문 'MM-DD HH:MM'에 연도를 붙여요(연말에 이전 해 날짜면 -1년)
+    if y.isdigit() and mo.isdigit():
+        body = re.sub(r'(?<![\d-])(\d{2})-(\d{2})(?= \d{2}:\d{2})', lambda m: f"{int(y) - (int(m.group(1)) > int(mo))}.{m.group(1)}.{m.group(2)}", body)
+    body = re.sub(r'(?<![\d.])0\.0만', '가격 미상', body)
     body = re.sub(r'(https?://[^\s<]+)', lambda m: f'<a href="{m.group(1)}" target="_blank" rel="noopener">{site(m.group(1))}</a>', E(body.strip()))
     return f'<details><summary>{E(head[3:])}</summary><pre>{body}</pre></details>'
 log_html = ''.join(logfmt(p) for p in parts) or '<p class="muted">기록이 없어요.</p>'
-m_last = re.match(r'(\S+ \S+)', last); lastt = m_last.group(1)[5:16] if m_last else '-'
+m_last = re.match(r'(\S+ \S+)', last); lastt = m_last.group(1)[:16].replace('-', '.') if m_last else '-'
 last_iso = (m_last.group(1).replace(' ', 'T') + '+09:00') if m_last else ''
 
 BOOT = {'D': allrows, 'N': newrows, 'Y1': y1s, 'last': last_iso, 'lastt': lastt}
