@@ -70,9 +70,20 @@ MODELS = lambda: [m.strip() for m in os.environ.get('GEMINI_MODELS', '').split('
 _DEAD = set()
 _G0 = [None]
 
+def _pil():
+    """Pillow를 불러와요. 없으면 설치(OCR을 안 쓴 회차엔 아직 안 깔려 있어서 2026-12-11 저녁 회차가 여기서 멈췄음)."""
+    try:
+        from PIL import Image
+    except ImportError:
+        subprocess.run([sys.executable, '-m', 'pip', 'install', '--quiet', 'pillow'], capture_output=True, text=True, timeout=120)
+        from PIL import Image
+    return Image
+
 def img_parts(paths, most=4, width=1200, total_mb=12):
-    """이미지 파일들을 Gemini inline_data 조각으로(가로 1200px JPEG, 합계 12MB까지)."""
-    from PIL import Image
+    """이미지 파일들을 Gemini inline_data 조각으로(가로 1200px JPEG, 합계 12MB까지). 이미지가 없거나 Pillow를 못 쓰면 빈 목록."""
+    if not paths: return []
+    try: Image = _pil()
+    except Exception: return []
     out, size = [], 0
     for p in paths:
         if len(out) >= most: break

@@ -1,4 +1,4 @@
-# 완본체 핫딜 수집: cron-job.org가 매시 23분(KST) workflow_dispatch로 실행(새벽 1~8시는 check.py가 쉼)(GitHub 예약은 늦거나 빠져서 6시간마다 예비용만). 회차 요약·Claude 호출은 낮(11:15 이후 첫 실행)·저녁(17:15 이후 첫 실행) 두 번만.
+# 완본체 핫딜 수집: cron-job.org가 매시 23분(KST) workflow_dispatch로 24시간 실행(GitHub 예약은 늦거나 빠져서 6시간마다 예비용만). 회차 요약 메일·Claude 호출은 아침(7시)·낮(12시)·저녁(18시) 이후 첫 실행에 한 번씩.
 # 제목 기준 75점 이상이면 회차를 기다리지 않고 바로 처리해요. 시간 판단은 check.py가 실제 실행 시각으로 해서 지연돼도 회차를 건너뛰지 않아요.
 # 공개 저장소의 기본 러너는 무료라 계정의 다른 Actions 사용량에 영향이 없어요.
 name: collect
@@ -34,7 +34,7 @@ jobs:
       - name: git 사용자 설정
         run: git config --global user.name collect-bot && git config --global user.email actions@users.noreply.github.com
       - name: 준비
-        run: pip install --quiet beautifulsoup4==4.12.3
+        run: pip install --quiet beautifulsoup4==4.12.3 pillow   # pillow: Gemini에 이미지 보낼 때 필요(OCR 안 쓴 회차에도)
       - name: 설정 읽기 (Secrets의 PCDEAL_CONFIG)
         env:
           CFG: ${{ secrets.PCDEAL_CONFIG }}
@@ -54,8 +54,25 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}   # 이미지 다시 읽기·1차 검토(없으면 Claude 확인으로)
         run: |
           FLAG=--notify; [ "${{ github.event_name }}" = push ] && FLAG=
-          python3 check.py $FLAG | tee out.txt
+          set +e; python3 check.py $FLAG 2>&1 | tee out.txt; rc=${PIPESTATUS[0]}; set -e
+          # 스크립트가 중간에 멈추면(예외) STATUS 줄이 없어요 → STATUS CRASH로 남기고 아래에서 알림(전에는 조용히 넘어가 2026-12-11 저녁 요약이 빠짐)
+          if [ "$rc" != 0 ] && ! grep -q '^STATUS' out.txt; then echo "STATUS CRASH (종료 코드 $rc)" | tee -a out.txt; fi
           echo "status=$(grep -m1 '^STATUS' out.txt | awk '{print $2}')" >> "$GITHUB_OUTPUT"
+      - name: 스크립트 오류 알림 (멈춘 날 하루 한 번)
+        if: steps.chk.outputs.status == 'CRASH' && github.event_name != 'push'
+        run: |
+          today=$(TZ=Asia/Seoul date '+%F')
+          if [ "$(cat state/crash_notified.txt 2>/dev/null)" != "$today" ]; then
+            echo "$today" > state/crash_notified.txt
+            { echo "<!--SUBJ [PC 핫딜] 수집 스크립트 오류(회차 요약이 빠질 수 있음) -->"
+              echo "check.py가 $(TZ=Asia/Seoul date '+%m-%d %H:%M')에 중간에 멈췄어요. 고칠 때까지 매시간 같은 오류가 날 수 있고, 이 알림은 하루 한 번만 보내요. Claude에게 확인을 요청해 주세요."
+              echo; echo "실행: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+              echo; echo '```'; grep -A 30 -m1 '^Traceback' out.txt | tail -12; echo '```'; } > mail_out.md
+            if [ -n "$NTFY_URL" ]; then
+              t=$(python3 -c "import urllib.parse; print(urllib.parse.quote('[PC 핫딜] 수집 스크립트 오류'))")
+              curl -s -o /dev/null --max-time 20 --data-binary "check.py 중간 멈춤. 회차 요약이 빠질 수 있어요." "$NTFY_URL?title=$t" || true
+            fi
+          fi
       - name: 성능 지수 갱신 후보 확인 (주 1회, 후보만 쌓고 반영은 안 함)
         if: steps.chk.outputs.status != 'SKIP'
         run: python3 tools/index_watch.py . || true
@@ -101,7 +118,7 @@ jobs:
           gh issue create -R "$GITHUB_REPOSITORY" --title "$subj ($(TZ=Asia/Seoul date '+%m/%d %H:%M'))" --body-file mail_out.md || true
           rm -f mail_out.md
       - name: 상태 저장
-        if: steps.chk.outputs.status != 'SKIP'   # 새벽 쉬는 시간엔 아무것도 안 바꿔요
+        if: steps.chk.outputs.status != 'SKIP'   # SKIP(지금은 안 씀)이면 아무것도 안 바꿔요
         run: |
           echo "$(TZ=Asia/Seoul date '+%F %T KST') ${{ github.event_name }} $(grep -m1 '^STATUS' out.txt)" > state/last_run.txt
           git add state
