@@ -1,8 +1,8 @@
 // 요약 페이지 화면 스크립트(make_page.py가 index.html 안에 넣어요). 자료는 <script id="boot">의 JSON.
-// 시안: L=a 표 + 행 펼치기, b 피드형 목록, c 표 + 오른쪽 상세 패널(좁은 화면에선 a처럼 펼침)
+// 핫딜 탭은 피드형 목록(2026-12-12 사용자가 시안 B 선택): 한 딜 두 줄, 누르면 세부가 펼쳐져요.
 {
   const B = JSON.parse(document.getElementById('boot').textContent);
-  const D = B.D, N = B.N, L = B.L, $ = id => document.getElementById(id);
+  const D = B.D, N = B.N, $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const band = s => s == null ? 's0' : s >= 80 ? 's80' : s >= 75 ? 's75' : s >= 70 ? 's70' : 's0';
   const f1 = v => v == null || v === '' ? null : (+v).toFixed(1);
@@ -19,7 +19,6 @@
     if (!$('t-' + t)) t = 'deals';
     document.querySelectorAll('.tab').forEach(e => { e.hidden = e.id !== 't-' + t; });
     document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === t));
-    if (t !== 'deals') closePanel();
   }
   document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => { history.replaceState(null, '', '#' + b.dataset.t); show(b.dataset.t); }));
   window.addEventListener('hashchange', () => show(location.hash.slice(1)));
@@ -49,7 +48,7 @@
   }
 
   // 필터
-  let bandSel = '', shown = 60, openKey = null;
+  let bandSel = '', shown = 60;
   const fs = { q: $('q'), per: $('per'), src: $('src'), sort: $('sort') };
   function rows() {
     const q = fs.q.value.trim().toLowerCase(), per = fs.per.value, src = fs.src.value;
@@ -69,48 +68,13 @@
   }
   const monthOf = r => { const d = r.t || r.d || ''; return d.slice(0, 4) + '년 ' + (+d.slice(5, 7)) + '월'; };
 
-  // 시안 A·C: 표
-  function renderTable(list) {
-    const tb = el('table', 'deals'), th = el('thead'), hr = el('tr');
-    [['', 'ex'], ['날짜', 'dt'], ['점수', 'r'], ['구성', ''], ['체감가', 'r'], ['판매처', 'shop'], ['글', 'lnk']].forEach(([t, c]) => hr.append(el('th', c, t)));
-    th.append(hr); tb.append(th);
-    const body = el('tbody'); let mo = '';
-    const byDate = fs.sort.value === 't';
-    const counts = {}; if (byDate) list.forEach(r => { const m = monthOf(r); counts[m] = (counts[m] || 0) + 1; });
-    list.slice(0, shown).forEach((r, i) => {
-      if (byDate && monthOf(r) !== mo) { mo = monthOf(r); const g = el('tr', 'grp'), c = el('th', null, mo); c.colSpan = 7; c.append(el('span', null, counts[mo] + '건')); g.append(c); body.append(g); }
-      const key = r.l + '|' + r.k, tr = el('tr', 'row' + (ST[r.st] ? ' off' : '')), id = 'x' + i;
-      const bt = el('button', 'tg'); bt.setAttribute('aria-expanded', 'false'); bt.setAttribute('aria-label', cfg(r) + ' 자세히');
-      bt.setAttribute('aria-controls', id);
-      const c0 = el('td', 'ex'); c0.append(bt); tr.append(c0);
-      tr.append(el('td', 'dt', mmdd(r)));
-      const cs = el('td', 'r'); cs.append(scoreEl(r.s)); tr.append(cs);
-      const cc = el('td', 'c'); cc.append(cfgCell(r)); tr.append(cc);
-      tr.append(el('td', 'r p', won(r.p)));
-      tr.append(el('td', 'shop', r.shop || '-'));
-      const cl = el('td', 'lnk'), a = el('a', null, r.src || '글'); a.href = r.l; a.target = '_blank'; a.rel = 'noopener'; cl.append(a); tr.append(cl);
-      const dr = el('tr', 'det'); dr.id = id; dr.hidden = true; const dc = el('td'); dc.colSpan = 7; dr.append(dc);
-      const toggle = () => {
-        if (L === 'c' && wide()) { openPanel(r, tr); return; }
-        const open = dr.hidden; dr.hidden = !open; bt.setAttribute('aria-expanded', open); tr.classList.toggle('on', open);
-        if (open && !dc.firstChild) dc.append(detail(r));
-      };
-      bt.addEventListener('click', e => { e.stopPropagation(); toggle(); });
-      tr.addEventListener('click', e => { if (!e.target.closest('a')) toggle(); });
-      body.append(tr, dr);
-      if (L === 'c' && openKey === key && wide()) { tr.classList.add('on'); }
-    });
-    tb.append(body);
-    const w = el('div', 'tbl'); w.append(tb); return w;
-  }
-
-  // 시안 B: 피드형 목록
+  // 핫딜 목록
   function renderFeed(list) {
     const box = el('div', 'feed'); let mo = '';
     const byDate = fs.sort.value === 't';
     list.slice(0, shown).forEach((r, i) => {
       if (byDate && monthOf(r) !== mo) { mo = monthOf(r); box.append(el('h3', 'fg', mo)); }
-      const it = el('article', 'item' + (ST[r.st] ? ' off' : ''));
+      const it = el('article', 'item ' + band(r.s) + (ST[r.st] ? ' off' : ''));
       const hd = el('button', 'ih'); hd.setAttribute('aria-expanded', 'false'); hd.setAttribute('aria-controls', 'f' + i);
       const s = el('span', 'big ' + band(r.s), r.s == null ? '-' : f1(r.s));
       const mid = el('span', 'im'); mid.append(cfgCell(r));
@@ -124,22 +88,9 @@
     return box;
   }
 
-  // 시안 C: 오른쪽 상세 패널
-  const wide = () => matchMedia('(min-width: 1100px)').matches;
-  function openPanel(r, tr) {
-    const p = $('panel'); p.replaceChildren();
-    const h = el('div', 'ph'); const s = el('span', 'big ' + band(r.s), r.s == null ? '-' : f1(r.s));
-    const t = el('div'); t.append(el('strong', null, cfg(r)), el('span', 'muted', [r.d, r.shop].filter(Boolean).join('  ')));
-    const x = el('button', 'px', '닫기'); x.addEventListener('click', closePanel);
-    h.append(s, t, x); p.append(h, el('p', 'pp', '체감가 ' + won(r.p)), detail(r)); p.hidden = false; document.body.classList.add('withpanel');
-    document.querySelectorAll('tr.row.on').forEach(e => e.classList.remove('on')); tr.classList.add('on'); openKey = r.l + '|' + r.k;
-  }
-  function closePanel() { const p = $('panel'); if (!p) return; p.hidden = true; document.body.classList.remove('withpanel'); openKey = null; document.querySelectorAll('tr.row.on').forEach(e => e.classList.remove('on')); }
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closePanel(); });
-
   function render() {
     const list = rows();
-    $('list').replaceChildren(L === 'b' ? renderFeed(list) : renderTable(list));
+    $('list').replaceChildren(renderFeed(list));
     $('count').textContent = list.length + '건';
     const left = list.length - shown; $('more').hidden = left <= 0; $('more').textContent = '더 보기 (' + Math.max(left, 0) + '건 남음)';
     $('reset').hidden = !(fs.q.value || bandSel || fs.per.value || fs.src.value || fs.sort.value !== 't');
@@ -180,6 +131,21 @@
   if (B.last) {
     const h = (Date.now() - Date.parse(B.last)) / 36e5;   // 24시간 수집(2026-12-12부터 새벽 쉼 없음)
     if (h > 2.5) { const e = $('stale'); e.textContent = '수집이 ' + h.toFixed(1) + '시간째 멈춰 있어요(마지막 ' + B.lastt + '). cron-job.org 실행 기록과 GitHub Actions를 확인해 주세요.'; e.hidden = false; }
+  }
+  // 월별 막대(최근 24개월 딜 수, 색은 그달 최고 점수대). 막대를 누르면 그달로 걸러요.
+  const ch = $('chart');
+  if (ch) {
+    const now = kstNow(), ms = [];
+    for (let i = 23; i >= 0; i--) { const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - i, 1)); ms.push(d.toISOString().slice(0, 7)); }
+    const agg = {}; D.forEach(r => { const m = (r.t || r.d || '').slice(0, 7); if (!agg[m]) agg[m] = { n: 0, s: 0 }; agg[m].n++; if (!ST[r.st] && r.s > agg[m].s) agg[m].s = r.s; });
+    const mx = Math.max(1, ...ms.map(m => (agg[m] || {}).n || 0));
+    ms.forEach(m => {
+      const a = agg[m] || { n: 0, s: 0 }, c = el('div', 'col'), b = el('span', 'bar ' + (a.n ? band(a.s) : ''));
+      b.style.height = (a.n ? Math.max(6, a.n / mx * 100) : 2) + '%';
+      c.title = m.replace('-', '년 ') + '월 ' + a.n + '건' + (a.n ? ', 최고 ' + f1(a.s) + '점' : '');
+      c.append(b, el('span', 'lb', m.slice(5) === '01' || m === ms[0] ? m.slice(2, 4) + '.' + m.slice(5) : (+m.slice(5)) % 3 === 1 ? m.slice(5) : ''));
+      ch.append(c);
+    });
   }
   render(); render2(); show(location.hash.slice(1));
 }

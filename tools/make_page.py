@@ -1,7 +1,7 @@
 # 요약 페이지(GitHub Pages) 만들기: data/·state/ 파일을 읽어 site/index.html 한 장을 만들어요. 매 수집 뒤 Actions에서 실행해요.
 # 탭: 핫딜(DB deals.json + 정기 수집 새 딜, 최신순) | 수집 글 | 직접 확인 | 기준가 | 회차 기록
 # 스타일 tools/page.css, 화면 스크립트 tools/page.js. 사용: python3 tools/make_page.py [저장소 폴더]  (Claude 토큰 안 씀)
-# 2026-12-12: '판매중' 표시 없앰(커뮤니티 품절 표시는 믿기 어려움), 기본 정렬 최신 글순, 점수 색 80·75·70선, 세부 정보는 행을 펼칠 때만.
+# 2026-12-12: '판매중' 표시 없앰(커뮤니티 품절 표시는 믿기 어려움), 기본 정렬 최신 글순, 점수 색 80·75·70선, 핫딜 탭은 피드형 목록(시안 B), 세부는 펼칠 때만.
 import json, os, re, sys, html, datetime as dt
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(HERE)
@@ -48,7 +48,6 @@ deals = jl(os.path.join(DATA, 'deals.json'), [])
 rk = tx(os.path.join(DATA, 'ranking.html'))
 css = tx(os.path.join(HERE, 'page.css'))
 js = tx(os.path.join(HERE, 'page.js'))
-LAYOUT = os.environ.get('PAGE_LAYOUT', 'a')   # 시안 고르기용(a 표+펼치기, b 피드, c 표+상세 패널)
 wk = (NOW - dt.timedelta(days=7)).isoformat(timespec='minutes')
 
 # 1. 전체 순위: DB(deals.json) + 정기 수집 새 딜(DB에 아직 없는 글). 본문 확인 결과(reviewed.json)가 있으면 제목 기준 점수 대신 그걸 써요.
@@ -131,15 +130,17 @@ log_html = ''.join(logfmt(p) for p in parts) or '<p class="muted">기록이 없�
 m_last = re.match(r'(\S+ \S+)', last); lastt = m_last.group(1)[5:16] if m_last else '-'
 last_iso = (m_last.group(1).replace(' ', 'T') + '+09:00') if m_last else ''
 
-PREVIEW = os.environ.get('PAGE_PREVIEW')   # 시안 미리보기: 위쪽에 시안 바꾸기 링크
-pv_html = ('<nav class="pv" aria-label="시안">' + ''.join(f'<a href="{f}"' + (' aria-current="page"' if k == LAYOUT else '') + f'>{t}</a>' for k, f, t in
-           [('a', 'index.html', '시안 A · 표 + 펼치기'), ('b', 'b.html', '시안 B · 피드형 목록'), ('c', 'c.html', '시안 C · 표 + 상세 패널')]) + '</nav>') if PREVIEW else ''
-BOOT = {'D': allrows, 'N': newrows, 'Y1': y1s, 'L': LAYOUT, 'last': last_iso, 'lastt': lastt}
+THEME = os.environ.get('PAGE_THEME', '1')   # 배경·그래픽 변형 미리보기용
+PREVIEW = os.environ.get('PAGE_PREVIEW')
+pv_html = ('<nav class="pv" aria-label="변형">' + ''.join(f'<a href="{f}"' + (' aria-current="page"' if k == THEME else '') + f'>{t}</a>' for k, f, t in
+           [('1', 'index.html', '변형 1 · 흰 바탕, 점수 색띠'), ('2', 't2.html', '변형 2 · 남색 머리 + 월별 막대'), ('3', 't3.html', '변형 3 · 카드 + 큰 점수')]) + '</nav>') if PREVIEW else ''
+chart_html = '' if THEME == '1' else '<figure class="chart"><figcaption>최근 24개월 딜 수 <span>막대 색은 그달 최고 점수대</span></figcaption><div id="chart"></div></figure>'
+BOOT = {'D': allrows, 'N': newrows, 'Y1': y1s, 'last': last_iso, 'lastt': lastt}
 page = f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>완본체 핫딜</title>
 <meta name="claude:search" content="완본체 게임용 PC 핫딜을 최신 글순으로 보여 주는 표. 점수대별 색, 검색·필터, 행을 누르면 부품과 점수 근거가 펼쳐져요.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
-<style>{css}</style></head><body class="L{LAYOUT}">
+<style>{css}</style></head><body class="t{THEME}">
 {pv_html}
 <div class="wrap">
   <header class="top">
@@ -148,6 +149,7 @@ page = f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name
       <p class="sub">2023년부터 모은 완본체 핫딜을 채점 기준 v6로 매겼어요. 최신 글이 위에 오고, 행을 누르면 부품과 점수 근거가 펼쳐져요.</p>
     </div>
     <p class="upd">마지막 수집 <b>{E(lastt)}</b></p>
+    {chart_html}
   </header>
   <p id="stale" class="stale" hidden></p>
   {blk_html}
@@ -218,7 +220,6 @@ page = f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name
   </section>
   <p class="foot">페이지 갱신 {NOW:%Y-%m-%d %H:%M} KST, DB {len(deals)}건</p>
 </div>
-<aside id="panel" class="panel" hidden aria-live="polite"></aside>
 <script id="boot" type="application/json">{JS(BOOT)}</script>
 <script>{js}</script></body></html>'''
 
