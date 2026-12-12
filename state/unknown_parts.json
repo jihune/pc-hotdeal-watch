@@ -1,0 +1,24 @@
+[
+ {
+  "kind": "CPU",
+  "name": "인텔 코어 i5-14600KF",
+  "how": "성능 지수 표에 없음 → Claude 확인",
+  "n": 1,
+  "first": "2026-12-12T11:23+09:00",
+  "links": [
+   "https://www.fmkorea.com/10647191864"
+  ],
+  "last": "2026-12-12T11:23+09:00"
+ },
+ {
+  "kind": "SSD",
+  "name": "NVMe SSD 1TB",
+  "how": "SSD 종류 모름(추정)",
+  "n": 1,
+  "first": "2026-12-12T11:23+09:00",
+  "links": [
+   "https://coolenjoy.net/bbs/jirum/3600277"
+  ],
+  "last": "2026-12-12T11:23+09:00"
+ }
+]

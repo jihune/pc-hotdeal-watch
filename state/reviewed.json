@@ -1,1 +1,36 @@
-[]
+[
+ {
+  "checked": "2026-12-12T11:23+09:00",
+  "by": "Gemini",
+  "link": "https://arca.live/b/hotdeal/191850272",
+  "title": "레이저 게이밍기어 4종 홀리데이행사",
+  "cpu": null,
+  "gpu": null,
+  "ram": null,
+  "pi": null,
+  "shop": "네이버",
+  "price": null,
+  "score": null,
+  "note": "제외: 완본체 아님 · Gemini 1차 검토(Claude 확인 안 함)",
+  "parts": "",
+  "cmts": "",
+  "all": "Gemini 검토(gemini-3.5-flash-lite): 제외(완본체 아님)"
+ },
+ {
+  "checked": "2026-12-12T11:23+09:00",
+  "by": "Gemini",
+  "link": "https://arca.live/b/hotdeal/191850801",
+  "title": "레노버 리전 패드 Y700 인피니트 무극 8.4인치 게이밍 태블릿 12+256GB 관부가세 포함",
+  "cpu": null,
+  "gpu": null,
+  "ram": null,
+  "pi": null,
+  "shop": "G마켓",
+  "price": null,
+  "score": null,
+  "note": "제외: 노트북 · Gemini 1차 검토(Claude 확인 안 함)",
+  "parts": "",
+  "cmts": "",
+  "all": "Gemini 검토(gemini-3.5-flash-lite): 제외(노트북)"
+ }
+]
