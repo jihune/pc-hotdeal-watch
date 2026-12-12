@@ -22,20 +22,18 @@ UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like 
 KST = dt.timezone(dt.timedelta(hours=9)); NOW = dt.datetime.now(KST); TODAY = NOW.date()
 args = sys.argv[1:]
 NOTIFY = '--notify' in args; DRY = '--dry' in args; SEED = '--seed' in args
-SLOT = args[args.index('--slot') + 1] if '--slot' in args else ('낮' if NOW.hour < 15 else '저녁')
+SLOT = args[args.index('--slot') + 1] if '--slot' in args else ('아침' if NOW.hour < 12 else '낮' if NOW.hour < 18 else '저녁')
 
-# ---- 0. 쉬는 시간(2026-11-30 사용자 승인) ----
-# 새벽 1~8시는 수집을 쉬어요(밤에 올라온 글은 9시대 첫 수집에서 핫구사 큰 목록으로 다 잡혀요. 사이트 요청이 1/3 줄어 차단 위험도 낮아짐).
-# cron-job.org는 매시 23분 그대로(사용자가 주기 변경은 안 하기로 함, 2026-11-30). 그래서 행사 기간 30분 수집은 안 해요.
+# ---- 0. 실행 간격 ----
+# 2026-12-12 사용자 요청: 새벽 딜도 다 보도록 새벽 쉬는 시간(1~8시)을 없앴어요. 매시 23분(cron-job.org) 24시간 수집, 요약 메일은 아침 7시·정오·저녁 6시 3번.
+# cron-job.org는 매시 23분 그대로(사용자가 주기 변경은 안 하기로 함, 2026-11-30).
 LAST_RUN = None
 try:
     if REPO: LAST_RUN = dt.datetime.strptime(open(os.path.join(REPO, 'state', 'last_run.txt'), encoding='utf-8').read()[:19], '%Y-%m-%d %H:%M:%S').replace(tzinfo=KST)
 except Exception: pass
 GAP_H = (NOW - LAST_RUN).total_seconds() / 3600 if LAST_RUN else 0
-if REPO and NOTIFY and '--force' not in args and 1 <= NOW.hour < 9:
-    print('STATUS SKIP'); print('쉼: 새벽(1~8시) 쉬는 시간'); sys.exit(0)
-AFTER_PAUSE = bool(LAST_RUN) and 2 < GAP_H < 14 and 9 <= NOW.hour < 11   # 새벽 쉼 뒤 첫 수집
-# 수집 멈춤 감시: 쉬는 시간 말고 2.5시간 넘게 수집이 비었으면 회차 요약·페이지에 남겨요(cron-job.org가 멈췄거나 GitHub이 실행을 안 했을 때).
+AFTER_PAUSE = False   # 새벽 쉬는 시간을 없애서 '쉼 뒤 첫 수집'도 없음(2026-12-12)
+# 수집 멈춤 감시: 2.5시간 넘게 수집이 비었으면 회차 요약·페이지에 남겨요(cron-job.org가 멈췄거나 GitHub이 실행을 안 했을 때).
 STALL = f"수집이 {GAP_H:.1f}시간 비었음({LAST_RUN:%m-%d %H:%M} 이후, cron-job.org·Actions 확인 필요)" if LAST_RUN and GAP_H > 2.5 and not AFTER_PAUSE else ''
 
 import random, time
@@ -138,6 +136,33 @@ def hds(url):
         except Exception: at = ''
         items.append(dict(link=orig, price=int(pm.group(1).replace(',', '')) / 1e4 if pm else 0, title=title, date=at[:10] or TODAY.isoformat(), at=at,
                           src='핫딜시트 ' + name, age='', list=url, mall=mall))
+    # 빈틈 메우기(2026-12-12): RSS는 최근 50건뿐이라 글이 몰리면 지난번 이후 글이 빠져요. 그럴 땐 날짜별 전체 목록(/date/날짜, robots.txt 허용, 하루 약 400건)을 받아요.
+    prev = (_c0.get(url) or {}).get('newest', '')
+    ats = sorted(it['at'] for it in items if it['list'] == url and it.get('at'))
+    if prev and ats and ats[0] > prev:
+        d0 = dt.date.fromisoformat(prev[:10]); days = [d0 + dt.timedelta(days=i) for i in range((TODAY - d0).days + 1)][-2:]   # 최대 2일치(어제·오늘)
+        for d in days:
+            try: hds_day(d, url)
+            except Exception as e: print('경고: 핫딜시트 날짜 목록 못 받음', d, str(e)[:80])
+def hds_day(d, lst):
+    s = get(f'https://hotdealsheet.com/date/{d.isoformat()}')
+    n0 = len(items)
+    for row in re.findall(r'<tr>(.*?)</tr>', s, re.S):
+        a = re.search(r'<a class="t" href="(/deal/[^"]+)"[^>]*title="([^"]*)"', row)
+        if not a: continue
+        href = __import__('urllib.parse').parse.unquote(html.unescape(a.group(1))); title = html.unescape(a.group(2))
+        m = re.search(r'-([a-z]+)-(\d{4,})/?$', href)
+        name, fmt = HDS_URL.get(m.group(1), (m.group(1), None)) if m else ('?', None)
+        orig = fmt.format(m.group(2)) if m and fmt else 'https://hotdealsheet.com' + href
+        nums = re.findall(r'<td class="num">([^<]*)</td>', row)
+        pm = re.search(r'([\d,]{4,})\s*원', nums[0] if nums else '') or re.search(r'([\d,]{6,})\s*원', title)
+        pills = re.findall(r'<span class="pill[^"]*">([^<]*)</span>', row)
+        tm = re.search(r'<time datetime="([^"]+)"', row, re.I)   # 실제 HTML은 dateTime=
+        try: at = dt.datetime.fromisoformat(tm.group(1).replace('Z', '+00:00')).astimezone(KST).isoformat(timespec='seconds') if tm else ''
+        except Exception: at = ''
+        items.append(dict(link=orig, price=int(pm.group(1).replace(',', '')) / 1e4 if pm else 0, title=title, date=at[:10] or d.isoformat(), at=at,
+                          src='핫딜시트 ' + name, age='', list=lst, mall=html.unescape(pills[0]) if len(pills) > 1 else ''))
+    if len(items) == n0: raise RuntimeError(f'핫딜시트 {d} 목록 0건(페이지 형식이 바뀌었을 수 있음)')
 # 핫구사 조립PC 목록은 아카 완본체 글의 약 94%만 담아요(2026-11-29 대조: 아카 데스크톱 PC 글 200건 중 12건 없음).
 # 그래서 키워드 검색(각 최근 10건)을 매시간 2개씩 돌아가며 더 봐요. 한 회차 요청: 핫구사 3~4번, 뽐뿌·루리웹 RSS 각 1번.
 KW = ['본체', '조립', '게이밍', 'x3d', '9070', '5070', '5060', '14400f', '7500f']
@@ -380,7 +405,7 @@ rows.sort(key=lambda r: -r['score']); cand = [r for r in rows if r['score'] >= 7
 review = [dict(r, why=r.get('why', '제목 기준 70점 이상')) for r in cand] + multis + [u for u in unclear if u not in cand]
 
 # ---- 5. 확인 대기열·Claude 호출 시점 ----
-# 수집은 자주(매시간), Claude 호출은 하루 두 번(낮·저녁 회차)만 모아서 해요. 단 제목 기준 75점 이상이면 바로 처리해요.
+# 수집은 자주(매시간), 회차 요약·Claude 호출은 하루 세 번(아침 7시·정오·저녁 6시 회차, 2026-12-12 사용자 요청)만 모아서 해요. 단 제목 기준 75점 이상이면 바로 처리해요.
 # state 파일: pending.json(다음 회차에 볼 확인 필요 글), manual_check.json·직접확인-목록.md(본문이 막혀 사람이 볼 글), slots.json(회차 처리 날짜), acc.json(회차 사이 누적 통계)
 STD = os.path.dirname(SEEN)
 def jload(f, d):
@@ -396,8 +421,10 @@ for q in review:
     old = next((x for x in pending + manual if same_deal(x, q)), None)   # 이미 대기열·직접 확인 목록에 있는 같은 딜이면 링크만 붙임
     if old is not None: add_dup(old, q); continue
     pending.append(dict(keep(q), added=NOW.isoformat(timespec='minutes')))
-SLOT_AT = {'낮': (11, 15), '저녁': (17, 15)}     # 매시간 41분 실행 기준 11:41·17:41쯤 처리(Actions 지연 감안)
-due = [n for n, (h, m) in SLOT_AT.items() if NOW >= NOW.replace(hour=h, minute=m, second=0) and slots.get(n) != str(TODAY)]
+SLOT_AT = {'아침': (7, 0), '낮': (12, 0), '저녁': (18, 0)}     # 매시 23분 실행 기준 7:23·12:23·18:23쯤 요약 메일(사용자 요청 2026-12-12)
+# 지금 시각에 해당하는 가장 최근 회차만 봐요(앞 회차가 오류로 빠졌으면 그 내용은 acc.json에 쌓여 다음 회차 요약에 들어가요).
+cur_slot = ([n for n, (h, m) in SLOT_AT.items() if NOW >= NOW.replace(hour=h, minute=m, second=0)] or [None])[-1]
+due = [n for n in SLOT_AT if cur_slot and list(SLOT_AT).index(n) <= list(SLOT_AT).index(cur_slot) and slots.get(n) != str(TODAY)] if cur_slot and slots.get(cur_slot) != str(TODAY) else []
 if '--slot-now' in args: due = [SLOT]
 due_slot = due[-1] if due else None
 if not NOTIFY or DRY or SEED: due_slot = None          # 시험 실행(push)·dry·seed에서는 회차 처리 안 함
@@ -616,7 +643,8 @@ def gemini_stage(qs):
         if q.get('ctry'): q['why'] = f"Claude 확인 다시 요청({q['ctry']}번째): {q.get('why', '')}"; out.append(q); continue   # 이미 Gemini가 본 글
         if not (GRV and OCRM and os.environ.get('GEMINI_API_KEY')): out.append(q); continue
         d = os.path.join(OUT, q['dir'])
-        res, note = GRV.review(q, d, OCRM.call, OCRM.img_parts, parse, SCORER, INTEL_SET, TODAY, RULES, LOWGPU)
+        try: res, note = GRV.review(q, d, OCRM.call, OCRM.img_parts, parse, SCORER, INTEL_SET, TODAY, RULES, LOWGPU)
+        except Exception as e: res, note = None, f'Gemini 검토 오류 {type(e).__name__}: {str(e)[:60]}'   # 글 하나 때문에 회차 전체가 멈추지 않게(2026-12-11 저녁 회차가 Pillow 없음으로 멈춤)
         n = (q.get('gtry') or 0) + 1
         later = lambda why: retry.append(dict(keep(q), gtry=n, gnext=(NOW + dt.timedelta(hours=5)).isoformat(timespec='minutes'), why=why, added=NOW.isoformat(timespec='minutes')))
         if res is None:
@@ -738,7 +766,7 @@ for e in errs: u = e.split(' ')[0]; acc['fail'][u] = acc['fail'].get(u, 0) + 1
 acc['errs'] = (acc['errs'] + [e for e in errs if not e.startswith('http')] + ([STALL] if STALL else []))[-10:]   # 목록 오류는 아래 fail 집계로(가끔 한 번 응답 없는 건 알림 안 함)
 acc['gaps'] = (acc.get('gaps', []) + gaps)[-10:]   # (2026-12-04 고침: 전에는 이 줄이 주석 안에 들어가 빈틈 경고가 회차 요약에 안 쌓였음)
 acc['warns'] = list(dict.fromkeys(acc.get('warns', []) + [w for w in warns if '차단 중' not in w]))[-5:] + [w for w in warns if '차단 중' in w]   # 차단 중 경고는 최신 것만
-acc['warns'] = [w for w in acc['warns'] if '차단 중' not in w or w in warns]
+acc['warns'] = list(dict.fromkeys(w for w in acc['warns'] if '차단 중' not in w or w in warns))   # 같은 경고 두 번 안 나오게(2026-12-12)
 jsave('pending.json', pending); jsave('manual_check.json', manual)
 ml = ['# 직접 확인이 필요한 글', '', '본문이 사이트에서 막혀(아카·펨코·퀘존·쿨엔·뽐뿌) 자동으로 못 읽은 확인 필요 글이에요. 집 PC의 Claude 데스크톱 앱 내장 브라우저로 열어 확인해 주세요.',
       '확인한 글은 프로젝트 파일 원자료/정기수집/known_excluded.json(제외) 또는 DB(verified_m.json)에 글 번호가 들어가면 다음 수집 때 이 목록에서 자동으로 빠져요.', '',
@@ -796,7 +824,7 @@ if NOTIFY:
         newman = [m for m in manual if m.get('added', '') >= acc['since']]
         # 성능 지수 갱신 후보(tools/index_watch.py, 주 1회): 메일이 가는 저녁 회차 요약에 지난 메일 뒤 새로 생긴 후보를 한 줄로(사용자 요청 2026-12-08)
         iw_f = os.path.join(STD, 'index_watch.json'); iw = jload('index_watch.json', {}); iw_line = ''
-        if due_slot == '저녁' and iw.get('cand'):
+        if iw.get('cand'):
             iw_new = [c for c in iw['cand'] if c.get('first', '') > iw.get('mailed', '')]
             if iw_new:
                 iw_line = (f"\n\n성능 지수 갱신 후보 새 {len(iw_new)}개(전체 {len(iw['cand'])}개, 자동 반영 안 함, 필요하면 Claude에게 검토 요청): "
@@ -808,9 +836,9 @@ if NOTIFY:
                 iw_line +
                 (f"\n\n직접 확인 필요(본문 막힘) 새 {len(newman)}건, 전체 {len(manual)}건: {LIST_URL}\n" + '\n'.join(f"- {m.get('why','')} | {float(m.get('price') or 0):.1f}만 | {str(m.get('title',''))[:50]} | {m['link']}" for m in newman[:10]) if newman else '') +
                 (lambda E: f"\n\n오류: {'; '.join(E)}" if E else '')(sorted(set(acc['errs'])) + [f"{u} 수집 {acc.get('runs', 0)}번 중 {n}번 실패" for u, n in acc.get('fail', {}).items() if n * 2 > acc.get('runs', 0)]) + (f"\n빈틈 경고: {'; '.join(sorted(set(acc['gaps'])))}" if acc['gaps'] else '') + ''.join(f"\n경고: {w}" for w in acc.get('warns', [])) +
-                "\n\n출처: 핫구사 조립PC·키워드 검색, 지름알림 검색, 뽐뿌·루리웹 RSS. 점수는 score_v5.py(v6) 기준 제목 대략 점수(부품 미확인 -8).")
+                "\n\n출처: 핫딜시트 RSS(빈틈은 날짜별 목록), 핫구사 조립PC·키워드 검색, 지름알림 검색, 뽐뿌·루리웹 RSS. 점수는 score_v5.py(v6) 기준 제목 대략 점수(부품 미확인 -8).")
         subj = f"[PC 핫딜] {due_slot} 요약" + (' · 확인 필요 있음' if queue or newman else ' · 75점+ 없음')
-        note = push(subj, body) + (mail(subj, body) if due_slot == '저녁' else '')
+        note = push(subj, body) + mail(subj, body)   # 아침·낮·저녁 모두 메일(2026-12-12 사용자 요청, 전엔 저녁만)
         for n in due: slots[n] = str(TODAY)
         jsave('slots.json', slots)
         with open(REC, 'a', encoding='utf-8') as f:

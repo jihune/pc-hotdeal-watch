@@ -38,6 +38,8 @@ reviewed = jl(os.path.join(ST, 'reviewed.json'), [])
 last = tx(os.path.join(ST, 'last_run.txt')).strip()
 blocks = jl(os.path.join(ST, 'blocks.json'), {})   # check.py가 적는 접속 차단 중인 출처(2026-12-04)
 blk_html = ''.join(f'<p class="stale">{E(h)} 접속이 {d16(b.get("since"))}부터 막혀 있어요({E(b.get("last", ""))}). 3시간마다 한 번만 다시 시험해요.' + (' 그동안 아카·펨코·퀘존·쿨엔·조드 새 글은 자동으로 못 모아요(뽐뿌·루리웹만 수집).' if h == 'hotgusa.com' else '') + '</p>' for h, b in blocks.items())
+if 'STATUS CRASH' in last:   # check.py가 중간에 멈춘 실행(2026-12-12 추가)
+    blk_html = f'<p class="stale">마지막 수집({E(last[:16])})이 스크립트 오류로 중간에 멈췄어요. 회차 요약·알림이 빠질 수 있어요(오류 알림 메일은 하루 한 번).</p>' + blk_html
 rec = tx(os.path.join(ST, 'record.md'))
 R = jl(os.path.join(DATA, 'verified_m.json'), [])
 deals = jl(os.path.join(DATA, 'deals.json'), [])
@@ -166,7 +168,7 @@ page = f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name
   <div class="tab" id="t-new" hidden>
     <section>
       <h2>새로 수집한 글</h2>
-      <p class="muted" style="margin-bottom:10px">핫구사 조립PC 목록·키워드 검색과 뽐뿌·루리웹을 매시간(새벽 1~8시는 쉼) 모은 글이에요. 제목에 VRAM이 없는 5060 Ti·9060 XT는 8GB·16GB 중 높은 점수로 보여요. 70점 이상이거나 모음글·사양 불명 글은 낮·저녁에 본문을 확인하고, 75점 이상이면 바로 알려요.</p>
+      <p class="muted" style="margin-bottom:10px">핫딜시트·핫구사·지름알림 목록과 뽐뿌·루리웹 RSS를 매시간(24시간) 모은 글이에요. 제목에 VRAM이 없는 5060 Ti·9060 XT는 8GB·16GB 중 높은 점수로 보여요. 70점 이상이거나 모음글·사양 불명 글은 아침 7시·정오·저녁 6시 회차에 본문을 확인하고, 75점 이상이면 바로 알려요.</p>
       <div class="controls">
         <input type="search" id="q2" placeholder="CPU, GPU, 제목 검색" aria-label="검색">
         <label>종류 <select id="kd"><option value="">전체</option><option>채점</option><option>모음글</option><option>사양 불명</option></select></label>
@@ -271,7 +273,7 @@ page = f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name
   render();
   var n80=D.filter(function(r){{return r.s>=80}}).length,n70=D.filter(function(r){{return r.s>=70}}).length,nl=D.filter(function(r){{return r.st==='live'}}).length,ng=D.filter(function(r){{return r.g}}).length;
   (function(){{var L='{last_iso}';if(!L)return;var h=(Date.now()-Date.parse(L))/36e5;var k=new Date(Date.now()+9*36e5).getUTCHours()+new Date(Date.now()+9*36e5).getUTCMinutes()/60;
-    var ok=(k>=1&&k<10)?k+1.5:2.5;if(h>ok){{var e=document.getElementById('stale');e.textContent='수집이 '+h.toFixed(1)+'시간째 멈춰 있어요(마지막 {E(lastt)}). cron-job.org 실행 기록과 GitHub Actions를 확인해 주세요. 새벽 1~8시는 원래 쉬어요.';e.hidden=false}}}})();
+    var ok=2.5;if(h>ok){{var e=document.getElementById('stale');e.textContent='수집이 '+h.toFixed(1)+'시간째 멈춰 있어요(마지막 {E(lastt)}). cron-job.org 실행 기록과 GitHub Actions를 확인해 주세요.';e.hidden=false}}}})();
   [['전체',D.length+'건'],['80점 이상',n80+'건'],['70점 이상',n70+'건'],['지금 판매중',nl+'건'],['정기 수집 추가',ng+'건'],['마지막 수집','{E(lastt)}']].forEach(function(p){{
     var s=document.createElement('span');s.textContent=p[0]+' ';var b=document.createElement('b');b.textContent=p[1];s.appendChild(b);$('stats').appendChild(s)}});
   // 새로 수집
