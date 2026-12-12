@@ -1,7 +1,8 @@
 # 요약 페이지(GitHub Pages) 만들기: data/·state/ 파일을 읽어 site/index.html 한 장을 만들어요. 매 수집 뒤 Actions에서 실행해요.
 # 탭: 핫딜(DB deals.json + 정기 수집 새 딜, 최신순) | 수집 글 | 직접 확인 | 기준가 | 회차 기록
 # 스타일 tools/page.css, 화면 스크립트 tools/page.js. 사용: python3 tools/make_page.py [저장소 폴더]  (Claude 토큰 안 씀)
-# 2026-12-12: '판매중' 표시 없앰(커뮤니티 품절 표시는 믿기 어려움), 기본 정렬 최신 글순, 점수 색 80·75·70선, 핫딜 탭은 피드형 목록(시안 B), 세부는 펼칠 때만.
+# 2026-12-12: '판매중' 표시 없앰(커뮤니티 품절 표시는 믿기 어려움), 기본 정렬 최신 글순, 점수 색 80·75·70선, 세부는 펼칠 때만.
+# 디자인은 사용자가 고른 2차 시안 1(카드형 + GPU 타일 + 요약 지표 + 같은 구성 가격 위치 막대, 알구몬·폴센트 참고).
 import json, os, re, sys, html, datetime as dt
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(HERE)
@@ -93,7 +94,6 @@ for r in allrows:
     elif (r.get('d') or '') >= y1s and len(y) >= 3 and r['p'] <= min(y) + 1e-9: r['bd'] = '12개월 최저'
 m = re.search(r'<section>\s*<h2>이 가격이면 산다.*?</section>', rk, re.S)
 buyline = m.group(0).replace('<h2>이 가격이면 산다</h2>', '<h2>이 가격이면 산다</h2>').replace('지금 판매중인 상품의', 'DB를 마지막으로 갱신할 때 확인한 상품의') if m else ''
-m = re.search(r'<p class="note">누락 글 점검.*?</p>', rk, re.S); rknote = m.group(0) if m else ''
 
 # 2. 새로 수집(60일): 채점 행·모음글·사양 불명 전부
 KIND = {'row': '채점', 'multi': '모음글', 'unclear': '사양 불명'}
@@ -129,7 +129,7 @@ for r in R:
     if r.get('cancel') or r.get('doubt') or not r.get('date') or r['date'] < y1s: continue
     k = (r['cpu'], r['gpu'], 'DDR4' if str(r.get('ram', '')).startswith('D4') else 'DDR5'); grp.setdefault(k, []).append(r)
 lows = sorted(((k, min(v, key=lambda r: r['price']), len(v)) for k, v in grp.items() if len(v) >= 3), key=lambda x: x[1]['price'])
-low_html = ''.join(f'<tr><td class="nw">{E(k[0])} + {E(GN.get(k[1], k[1]))} ({k[2]})</td><td class="num">{r["price"]:.1f}만</td><td class="num nw">{E(r["date"])}</td><td>{E(r.get("shop"))}</td><td class="num">{n}</td><td class="nw">{A(r.get("link"))}</td></tr>'
+low_html = ''.join(f'<tr><td class="nw">{E(k[0])} + {E(GN.get(k[1], k[1]))} ({k[2]})</td><td class="num">{r["price"]:.1f}만</td><td class="nw">{E(r["date"])}</td><td>{E(r.get("shop"))}</td><td class="num">{n}</td><td class="nw">{A(r.get("link"))}</td></tr>'
                    for k, r, n in lows)
 
 # 5. 최근 회차 기록
@@ -143,19 +143,12 @@ log_html = ''.join(logfmt(p) for p in parts) or '<p class="muted">기록이 없�
 m_last = re.match(r'(\S+ \S+)', last); lastt = m_last.group(1)[5:16] if m_last else '-'
 last_iso = (m_last.group(1).replace(' ', 'T') + '+09:00') if m_last else ''
 
-THEME = os.environ.get('PAGE_THEME', '1')   # 2차 시안 미리보기용
-PREVIEW = os.environ.get('PAGE_PREVIEW')
-pv_html = ('<nav class="pv" aria-label="시안">' + ''.join(f'<a href="{f}"' + (' aria-current="page"' if k == THEME else '') + f'>{t}</a>' for k, f, t in
-           [('1', 'index.html', '시안 1 · 카드형(알구몬·폴센트 참고)'), ('2', 't2.html', '시안 2 · 남색 머리 + 요약 지표(지름알림 참고)'), ('3', 't3.html', '시안 3 · 미니멀 + 가격 막대(핫딜시트·토스 참고)')]) + '</nav>') if PREVIEW else ''
-chart_html = '' if THEME == '1' else '<figure class="chart"><figcaption>최근 24개월 딜 수 <span>막대 색은 그달 최고 점수대</span></figcaption><div id="chart"></div></figure>'
-stats_html = '' if THEME == '3' else '<div class="stats" id="stats"></div>'
 BOOT = {'D': allrows, 'N': newrows, 'Y1': y1s, 'last': last_iso, 'lastt': lastt}
 page = f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>완본체 핫딜</title>
 <meta name="claude:search" content="완본체 게임용 PC 핫딜을 최신 글순으로 보여 주는 표. 점수대별 색, 검색·필터, 행을 누르면 부품과 점수 근거가 펼쳐져요.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
-<style>{css}</style></head><body class="t{THEME}" data-theme-v="{THEME}">
-{pv_html}
+<style>{css}</style></head><body class="t1">
 <div class="wrap">
   <header class="top">
     <div class="ttl">
@@ -163,8 +156,7 @@ page = f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name
       <p class="sub">2023년부터 모은 완본체 핫딜을 채점 기준 v6로 매겼어요. 최신 글이 위에 오고, 행을 누르면 부품과 점수 근거가 펼쳐져요.</p>
     </div>
     <p class="upd">마지막 수집 <b>{E(lastt)}</b></p>
-    {stats_html}
-    {chart_html}
+    <div class="stats" id="stats"></div>
   </header>
   <p id="stale" class="stale" hidden></p>
   {blk_html}
@@ -189,8 +181,6 @@ page = f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name
     </div>
     <div id="list"></div>
     <button class="more" id="more" hidden>더 보기</button>
-    <p class="note">점수 색은 80점 이상(역대급), 75점 이상(바로 알림), 70점 이상, 그 아래로 나눠요. DB 가격은 카드할인·적립·리뷰캐시를 뺀 체감가예요. 정기 수집으로 새로 모은 딜은 본문을 확인하기 전까지 글에 적힌 가격과 제목 기준 대략 점수(부품 미확인 8점 감점)예요.</p>
-    {rknote}
   </main>
 
   <section class="tab" id="t-new" hidden>
@@ -233,7 +223,6 @@ page = f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name
     <h2>최근 회차 기록</h2>
     <div class="log">{log_html}</div>
   </section>
-  <p class="foot">페이지 갱신 {NOW:%Y-%m-%d %H:%M} KST, DB {len(deals)}건</p>
 </div>
 <script id="boot" type="application/json">{JS(BOOT)}</script>
 <script>{js}</script></body></html>'''

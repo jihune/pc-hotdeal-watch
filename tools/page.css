@@ -141,21 +141,7 @@ section > section{display:flex;flex-direction:column;gap:10px;margin-top:10px}
   .ib{padding-left:14px}
 }
 
-/* ===== 배경·그래픽 변형(미리보기용) ===== */
-.pv{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;padding:8px;background:var(--soft);border-bottom:1px solid var(--line);font-size:13.5px;position:relative;z-index:2}
-.pv a{padding:4px 10px;border-radius:6px;text-decoration:none;color:var(--muted)}
-.pv a[aria-current]{background:var(--panel);color:var(--fg);font-weight:600;box-shadow:0 0 0 1px var(--line)}
-/* 월별 막대 */
-.chart{margin:0;flex-basis:100%;display:flex;flex-direction:column;gap:6px}
-.chart figcaption{font-size:12.5px;color:var(--muted)}
-.chart figcaption span{margin-left:8px;opacity:.8}
-#chart{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px;height:64px;align-items:end}
-#chart .col{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;position:relative;padding-bottom:16px}
-#chart .bar{display:block;border-radius:3px 3px 0 0;background:var(--line)}
-#chart .bar.s80{background:var(--s80-bg)}#chart .bar.s75{background:#5bbd86}#chart .bar.s70{background:#e3b341}#chart .bar.s0{background:#aab2bc}
-#chart .lb{position:absolute;bottom:0;left:50%;transform:translateX(-50%);font-size:10.5px;color:var(--muted);white-space:nowrap}
-
-/* ===== 2차 시안 공통 요소 ===== */
+/* ===== 핫딜 카드 목록(2026-12-12 사용자가 고른 시안: 알구몬·폴센트 참고) ===== */
 /* 머리 요약 지표 */
 .stats{flex-basis:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}
@@ -198,7 +184,7 @@ section > section{display:flex;flex-direction:column;gap:10px;margin-top:10px}
 .emptyf{padding:24px;text-align:center;color:var(--muted)}
 .item.off .big,.item.off .ip{text-decoration:line-through;opacity:.7}
 
-/* 시안 1: 카드형(알구몬·폴센트 참고) - 옅은 회색 바탕에 흰 카드, GPU 타일 */
+/* 옅은 회색 바탕에 흰 카드, GPU 타일 */
 body.t1{--bg:#f2f4f6}
 @media (prefers-color-scheme:dark){body.t1:not([data-theme=light]){--bg:#0f1215}}
 .t1 .feed{background:none;border:0;gap:10px;overflow:visible}
@@ -212,25 +198,6 @@ body.t1{--bg:#f2f4f6}
 .t1 .stat{border:0;box-shadow:0 1px 2px rgba(15,23,42,.06)}
 @media (max-width:700px){.t1 .ih{grid-template-columns:3.4em minmax(0,1fr) auto;padding:12px}.t1 .gt{display:none}.t1 .ib{padding-left:14px}}
 
-/* 시안 2: 남색 머리 띠 + 요약 지표 + 월별 막대(지름알림 참고) */
-.t2 .top{margin:-28px calc(50% - 50vw) 0;padding:26px max(16px,calc(50vw - 50% + 16px)) 20px;background:#141d2b;color:#eef2f6}
-.t2 .top .sub,.t2 .upd,.t2 .chart figcaption,.t2 #chart .lb{color:#a9b6c4}
-.t2 .upd b{color:#fff}
-.t2 .stat{background:#1d2939;border-color:#2a3a4f}
-.t2 .stat .sk,.t2 .stat .sn{color:#a9b6c4}.t2 .stat .sv{color:#fff}.t2 .stat .sv.s80{color:#6fe0a1}.t2 .stat .sv.s75{color:#8fe0b3}.t2 .stat .sv.s70{color:#f0c870}
-.t2 #chart .bar{background:#2c3a4a}.t2 #chart .bar.s0{background:#5d6b7b}.t2 #chart .bar.s80{background:#5fcf93}.t2 #chart .bar.s75{background:#3f9e6a}.t2 #chart .bar.s70{background:#e3b341}
-.t2 .feed{border-radius:14px;border:0;box-shadow:0 1px 3px rgba(15,23,42,.08)}
-.t2 .ih{grid-template-columns:4em minmax(0,1fr) auto;padding:12px 16px}
-
-/* 시안 3: 미니멀 + 가격 막대 강조(핫딜시트·토스 참고) - 흰 바탕, 줄 구분, 막대를 넓게 */
-body.t3{--bg:var(--panel)}
-.t3 .feed{border:0;border-radius:0;border-top:2px solid var(--fg)}
-.t3 .fg{position:sticky;top:0;z-index:1;background:var(--panel);border-bottom:1px solid var(--line);font-size:14px;padding:14px 4px 8px}
-.t3 .ih{grid-template-columns:4em minmax(0,1fr) 190px;padding:14px 4px}
-.t3 .pb{width:190px}
-.t3 .pbr{height:8px}
-.t3 .seg,.t3 input,.t3 select{background:var(--soft);border-color:transparent}
-.t3 .chart{border-bottom:1px solid var(--line);padding-bottom:6px}
-@media (max-width:700px){.t3 .ih{grid-template-columns:3.4em minmax(0,1fr) auto}.t3 .pb{width:120px}}
-@media (max-width:700px){.pb{width:110px}.ip{font-size:15.5px}.cfg{font-size:14.5px}}
-.t1 .upd,.t2 .upd{display:none}
+.t1 .upd{display:none}
+.t1 .tbl,.t1 .log{border:0;box-shadow:0 1px 2px rgba(15,23,42,.06);border-radius:14px}
+@media (max-width:700px){.pb{width:76px}.pbt{display:none}.ip{font-size:15.5px}.cfg{font-size:14.5px}}

@@ -1,12 +1,12 @@
 // 요약 페이지 화면 스크립트(make_page.py가 index.html 안에 넣어요). 자료는 <script id="boot">의 JSON.
-// 핫딜 탭은 피드형 목록(2026-12-12 사용자가 시안 B 선택): 한 딜 두 줄, 누르면 세부가 펼쳐져요.
+// 핫딜 탭은 카드형 목록(2026-12-12 사용자 선택): 점수, GPU 타일, 구성·배지/판매처·출처·시각, 가격과 같은 구성 가격 위치 막대. 누르면 세부가 펼쳐져요.
 {
   const B = JSON.parse(document.getElementById('boot').textContent);
   const D = B.D, N = B.N, $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const band = s => s == null ? 's0' : s >= 80 ? 's80' : s >= 75 ? 's75' : s >= 70 ? 's70' : 's0';
   const f1 = v => v == null || v === '' ? null : (+v).toFixed(1);
-  const won = v => v == null || v === '' ? '-' : (+v).toFixed(1) + '만';
+  const won = v => v == null || v === '' || +v === 0 ? '-' : (+v).toFixed(1) + '만';
   const kstNow = () => new Date(Date.now() + 9 * 36e5);
   const daysAgo = n => new Date(kstNow() - n * 864e5).toISOString().slice(0, 10);
   const ST = { cancel: '가격오류 취소', doubt: '표기 오류 의심' };
@@ -32,6 +32,7 @@
     add('메모리', r.ram);
     add('점수 순위', r.k + '위 / ' + D.length + '건');
     if (r.v4 != null) add('예전 기준(v5)', f1(r.v4) + '점');
+    if (r.gn != null) add('같은 구성 가격', r.gn + '건 중 ' + (r.gr === 1 ? '가장 쌈' : r.gr >= r.gn ? '가장 비쌈' : r.gr + '번째로 쌈') + ', 최저 ' + won(r.lo) + ' ~ 최고 ' + won(r.hi));
     add('성능 지수', f1(r.pi));
     add('부품 확인', r.c);
     if (ST[r.st]) add('상태', ST[r.st]);
@@ -69,7 +70,6 @@
   const monthOf = r => { const d = r.t || r.d || ''; return d.slice(0, 4) + '년 ' + (+d.slice(5, 7)) + '월'; };
 
   // 핫딜 목록: 한 딜 두 줄(구성·배지 / 판매처·출처·시각), 오른쪽에 가격과 같은 구성 가격 위치 막대
-  const T = document.body.dataset.themeV || '1';
   const SC = { '아카': '#4a5d8a', '펨코': '#2f6fd0', '쿨엔조이': '#23817f', '퀘이사존': '#d9731f', '뽐뿌': '#c2413b', '루리웹': '#2c5cad', '조드': '#6a4cc2', '지마켓 상품': '#1f9a4d', '이토랜드': '#7a6a3a', '지름알림': '#3c9a3c' };
   const vendor = g => /^[6-9]\d{3}/.test(g) ? 'amd' : /^(Arc|B[57]\d0)/.test(g) ? 'intel' : 'nv';
   function tile(r) {
@@ -111,7 +111,7 @@
       const meta = el('span', 'meta'); if (r.shop) meta.append(el('span', 'shop', r.shop)); meta.append(srcChip(r), el('span', 'when', ago(r)));
       mid.append(l1, meta);
       const right = el('span', 'ir'); right.append(el('span', 'ip', won(r.p)), pbar(r));
-      if (T === '1') hd.append(s, tile(r), mid, right); else hd.append(s, mid, right);
+      hd.append(s, tile(r), mid, right);
       const more = el('div', 'ib'); more.id = 'f' + i; more.hidden = true;
       hd.addEventListener('click', () => { const o = more.hidden; more.hidden = !o; hd.setAttribute('aria-expanded', o); it.classList.toggle('on', o); if (o && !more.firstChild) more.append(detail(r)); });
       it.append(hd, more); box.append(it);
@@ -174,21 +174,6 @@
   if (B.last) {
     const h = (Date.now() - Date.parse(B.last)) / 36e5;   // 24시간 수집(2026-12-12부터 새벽 쉼 없음)
     if (h > 2.5) { const e = $('stale'); e.textContent = '수집이 ' + h.toFixed(1) + '시간째 멈춰 있어요(마지막 ' + B.lastt + '). cron-job.org 실행 기록과 GitHub Actions를 확인해 주세요.'; e.hidden = false; }
-  }
-  // 월별 막대(최근 24개월 딜 수, 색은 그달 최고 점수대). 막대를 누르면 그달로 걸러요.
-  const ch = $('chart');
-  if (ch) {
-    const now = kstNow(), ms = [];
-    for (let i = 23; i >= 0; i--) { const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - i, 1)); ms.push(d.toISOString().slice(0, 7)); }
-    const agg = {}; D.forEach(r => { const m = (r.t || r.d || '').slice(0, 7); if (!agg[m]) agg[m] = { n: 0, s: 0 }; agg[m].n++; if (!ST[r.st] && r.s > agg[m].s) agg[m].s = r.s; });
-    const mx = Math.max(1, ...ms.map(m => (agg[m] || {}).n || 0));
-    ms.forEach(m => {
-      const a = agg[m] || { n: 0, s: 0 }, c = el('div', 'col'), b = el('span', 'bar ' + (a.n ? band(a.s) : ''));
-      b.style.height = (a.n ? Math.max(6, a.n / mx * 100) : 2) + '%';
-      c.title = m.replace('-', '년 ') + '월 ' + a.n + '건' + (a.n ? ', 최고 ' + f1(a.s) + '점' : '');
-      c.append(b, el('span', 'lb', m.slice(5) === '01' || m === ms[0] ? m.slice(2, 4) + '.' + m.slice(5) : (+m.slice(5)) % 3 === 1 ? m.slice(5) : ''));
-      ch.append(c);
-    });
   }
   render(); render2(); show(location.hash.slice(1));
 }
