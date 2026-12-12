@@ -68,7 +68,33 @@
   }
   const monthOf = r => { const d = r.t || r.d || ''; return d.slice(0, 4) + '년 ' + (+d.slice(5, 7)) + '월'; };
 
-  // 핫딜 목록
+  // 핫딜 목록: 한 딜 두 줄(구성·배지 / 판매처·출처·시각), 오른쪽에 가격과 같은 구성 가격 위치 막대
+  const T = document.body.dataset.themeV || '1';
+  const SC = { '아카': '#4a5d8a', '펨코': '#2f6fd0', '쿨엔조이': '#23817f', '퀘이사존': '#d9731f', '뽐뿌': '#c2413b', '루리웹': '#2c5cad', '조드': '#6a4cc2', '지마켓 상품': '#1f9a4d', '이토랜드': '#7a6a3a', '지름알림': '#3c9a3c' };
+  const vendor = g => /^[6-9]\d{3}/.test(g) ? 'amd' : /^(Arc|B[57]\d0)/.test(g) ? 'intel' : 'nv';
+  function tile(r) {
+    const v = vendor(r.gpu), t = el('span', 'gt ' + v), m = r.gpu.match(/^(.*?)(?:\s(\d+GB))?$/);
+    t.append(el('span', 'gv', v === 'amd' ? 'RADEON' : v === 'intel' ? 'ARC' : 'GEFORCE'), el('b', null, m[1]));
+    if (m[2]) t.append(el('span', 'gm', m[2]));
+    return t;
+  }
+  function ago(r) {
+    const t = r.t || '';
+    if (t.length > 10) { const h = (Date.now() - Date.parse(t.replace(' ', 'T') + ':00+09:00')) / 36e5; if (h >= 0 && h < 48) return h < 1 ? Math.max(1, Math.round(h * 60)) + '분 전' : Math.floor(h) + '시간 전'; }
+    return mmdd(r);
+  }
+  function srcChip(r) {
+    const c = el('span', 'src'), i = el('i', null, (r.src || '?').slice(0, 1)); i.style.background = SC[r.src] || '#8a939e'; c.append(i, document.createTextNode(r.src || '링크')); return c;
+  }
+  function pbar(r) {   // 같은 구성 가격 위치(폴센트·지름알림의 '쌀수록 ← → 비쌀수록' 막대)
+    const w = el('span', 'pb');
+    if (r.gn == null) { w.append(el('span', 'pbt', '같은 구성 기록 적음')); w.classList.add('none'); return w; }
+    const pos = r.hi > r.lo ? (r.p - r.lo) / (r.hi - r.lo) : 0, tr = el('span', 'pbr'), dot = el('i');
+    dot.style.left = (pos * 100).toFixed(1) + '%'; tr.append(dot); w.append(tr);
+    w.append(el('span', 'pbt', '같은 구성 ' + r.gn + '건 중 ' + (r.gr === 1 ? '가장 쌈' : r.gr >= r.gn ? '가장 비쌈' : r.gr + '번째로 쌈')));
+    w.title = '같은 구성 최저 ' + won(r.lo) + ' ~ 최고 ' + won(r.hi);
+    return w;
+  }
   function renderFeed(list) {
     const box = el('div', 'feed'); let mo = '';
     const byDate = fs.sort.value === 't';
@@ -76,16 +102,33 @@
       if (byDate && monthOf(r) !== mo) { mo = monthOf(r); box.append(el('h3', 'fg', mo)); }
       const it = el('article', 'item ' + band(r.s) + (ST[r.st] ? ' off' : ''));
       const hd = el('button', 'ih'); hd.setAttribute('aria-expanded', 'false'); hd.setAttribute('aria-controls', 'f' + i);
-      const s = el('span', 'big ' + band(r.s), r.s == null ? '-' : f1(r.s));
-      const mid = el('span', 'im'); mid.append(cfgCell(r));
-      const meta = el('span', 'meta'); [mmdd(r), r.shop, r.src].filter(Boolean).forEach(t => meta.append(el('span', null, t))); mid.append(meta);
-      const pr = el('span', 'ip', won(r.p));
-      hd.append(s, mid, pr);
+      const s = el('span', 'big ' + band(r.s)); s.append(el('b', null, r.s == null ? '-' : f1(r.s)), el('small', null, '점'));
+      const mid = el('span', 'im'), l1 = el('span', 'l1');
+      l1.append(el('span', 'cfg', cfg(r)));
+      if (r.ram === 'DDR4') l1.append(el('span', 'ram', 'DDR4'));
+      if (r.bd) l1.append(el('span', 'bd ' + (r.bd === '역대 최저' ? 'b1' : 'b2'), r.bd));
+      if (ST[r.st]) l1.append(el('span', 'flag', ST[r.st]));
+      const meta = el('span', 'meta'); if (r.shop) meta.append(el('span', 'shop', r.shop)); meta.append(srcChip(r), el('span', 'when', ago(r)));
+      mid.append(l1, meta);
+      const right = el('span', 'ir'); right.append(el('span', 'ip', won(r.p)), pbar(r));
+      if (T === '1') hd.append(s, tile(r), mid, right); else hd.append(s, mid, right);
       const more = el('div', 'ib'); more.id = 'f' + i; more.hidden = true;
       hd.addEventListener('click', () => { const o = more.hidden; more.hidden = !o; hd.setAttribute('aria-expanded', o); it.classList.toggle('on', o); if (o && !more.firstChild) more.append(detail(r)); });
       it.append(hd, more); box.append(it);
     });
+    if (!list.length) box.append(el('p', 'emptyf', '조건에 맞는 딜이 없어요. 필터를 지워 보세요.'));
     return box;
+  }
+
+  // 머리 요약 지표
+  const st = $('stats');
+  if (st) {
+    const d7 = daysAgo(7), d30 = daysAgo(30), r7 = D.filter(r => (r.d || '') >= d7), r30 = D.filter(r => (r.d || '') >= d30 && !ST[r.st]);
+    const best = r30.reduce((a, r) => (!a || (r.s || 0) > (a.s || 0)) ? r : a, null);
+    [['최근 7일 새 딜', r7.length + '건', ''], ['30일 최고 점수', best ? f1(best.s) + '점' : '-', best ? cfg(best) + ', ' + won(best.p) : ''],
+     ['역대 80점 이상', D.filter(r => r.s >= 80).length + '건', '전체 ' + D.length + '건 중'], ['마지막 수집', B.lastt, '매시간 모아요']].forEach(([k, v, n]) => {
+      const c = el('div', 'stat'); c.append(el('span', 'sk', k), el('b', 'sv' + (k === '30일 최고 점수' && best ? ' ' + band(best.s) : ''), v)); if (n) c.append(el('span', 'sn', n)); st.append(c);
+    });
   }
 
   function render() {

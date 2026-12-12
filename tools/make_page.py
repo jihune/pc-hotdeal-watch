@@ -77,10 +77,23 @@ for i, r in enumerate(allrows, 1):
     r['k'] = i; r.setdefault('t', r.get('d') or '')
     r.pop('v4', None) if r.get('v4') == r.get('s') else None   # v5와 v6이 같으면 펼침 화면에서 안 보여요
 allrows.sort(key=lambda r: (r.get('t') or '', r.get('s') or 0), reverse=True)   # 기본: 최신 글순
+y1s = (NOW.date() - dt.timedelta(days=365)).isoformat()
+# 같은 구성(CPU+GPU+램 종류) 가격 위치: DB 전체에서 몇 번째로 싼지, 최저~최고 범위(가격 위치 막대·배지용). 가격오류 취소·표기 오류 의심은 뺌.
+cfgk = lambda r: (r.get('cpu'), r.get('gpu'), r.get('ram'))
+grp_all = {}
+for r in allrows:
+    if r.get('p') and r.get('st') not in ('cancel', 'doubt'): grp_all.setdefault(cfgk(r), []).append(r)
+for r in allrows:
+    g = grp_all.get(cfgk(r), [])
+    if len(g) < 3 or not r.get('p') or r.get('st') in ('cancel', 'doubt'): continue
+    ps = sorted(x['p'] for x in g); r['lo'], r['hi'], r['gn'] = ps[0], ps[-1], len(ps)
+    r['gr'] = 1 + sum(1 for x in ps if x < r['p'] - 1e-9)
+    y = [x['p'] for x in g if (x.get('d') or '') >= y1s]
+    if r['gr'] == 1: r['bd'] = '역대 최저'
+    elif (r.get('d') or '') >= y1s and len(y) >= 3 and r['p'] <= min(y) + 1e-9: r['bd'] = '12개월 최저'
 m = re.search(r'<section>\s*<h2>이 가격이면 산다.*?</section>', rk, re.S)
 buyline = m.group(0).replace('<h2>이 가격이면 산다</h2>', '<h2>이 가격이면 산다</h2>').replace('지금 판매중인 상품의', 'DB를 마지막으로 갱신할 때 확인한 상품의') if m else ''
 m = re.search(r'<p class="note">누락 글 점검.*?</p>', rk, re.S); rknote = m.group(0) if m else ''
-y1s = (NOW.date() - dt.timedelta(days=365)).isoformat()
 
 # 2. 새로 수집(60일): 채점 행·모음글·사양 불명 전부
 KIND = {'row': '채점', 'multi': '모음글', 'unclear': '사양 불명'}
@@ -130,25 +143,27 @@ log_html = ''.join(logfmt(p) for p in parts) or '<p class="muted">기록이 없�
 m_last = re.match(r'(\S+ \S+)', last); lastt = m_last.group(1)[5:16] if m_last else '-'
 last_iso = (m_last.group(1).replace(' ', 'T') + '+09:00') if m_last else ''
 
-THEME = os.environ.get('PAGE_THEME', '1')   # 배경·그래픽 변형 미리보기용
+THEME = os.environ.get('PAGE_THEME', '1')   # 2차 시안 미리보기용
 PREVIEW = os.environ.get('PAGE_PREVIEW')
-pv_html = ('<nav class="pv" aria-label="변형">' + ''.join(f'<a href="{f}"' + (' aria-current="page"' if k == THEME else '') + f'>{t}</a>' for k, f, t in
-           [('1', 'index.html', '변형 1 · 흰 바탕, 점수 색띠'), ('2', 't2.html', '변형 2 · 남색 머리 + 월별 막대'), ('3', 't3.html', '변형 3 · 카드 + 큰 점수')]) + '</nav>') if PREVIEW else ''
+pv_html = ('<nav class="pv" aria-label="시안">' + ''.join(f'<a href="{f}"' + (' aria-current="page"' if k == THEME else '') + f'>{t}</a>' for k, f, t in
+           [('1', 'index.html', '시안 1 · 카드형(알구몬·폴센트 참고)'), ('2', 't2.html', '시안 2 · 남색 머리 + 요약 지표(지름알림 참고)'), ('3', 't3.html', '시안 3 · 미니멀 + 가격 막대(핫딜시트·토스 참고)')]) + '</nav>') if PREVIEW else ''
 chart_html = '' if THEME == '1' else '<figure class="chart"><figcaption>최근 24개월 딜 수 <span>막대 색은 그달 최고 점수대</span></figcaption><div id="chart"></div></figure>'
+stats_html = '' if THEME == '3' else '<div class="stats" id="stats"></div>'
 BOOT = {'D': allrows, 'N': newrows, 'Y1': y1s, 'last': last_iso, 'lastt': lastt}
 page = f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>완본체 핫딜</title>
 <meta name="claude:search" content="완본체 게임용 PC 핫딜을 최신 글순으로 보여 주는 표. 점수대별 색, 검색·필터, 행을 누르면 부품과 점수 근거가 펼쳐져요.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
-<style>{css}</style></head><body class="t{THEME}">
+<style>{css}</style></head><body class="t{THEME}" data-theme-v="{THEME}">
 {pv_html}
 <div class="wrap">
   <header class="top">
-    <div>
+    <div class="ttl">
       <h1>완본체 핫딜</h1>
       <p class="sub">2023년부터 모은 완본체 핫딜을 채점 기준 v6로 매겼어요. 최신 글이 위에 오고, 행을 누르면 부품과 점수 근거가 펼쳐져요.</p>
     </div>
     <p class="upd">마지막 수집 <b>{E(lastt)}</b></p>
+    {stats_html}
     {chart_html}
   </header>
   <p id="stale" class="stale" hidden></p>
