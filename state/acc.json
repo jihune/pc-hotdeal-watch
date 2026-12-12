@@ -1,18 +1,10 @@
 {
- "since": "2026-12-12T18:23+09:00",
- "new": 118,
- "rows": [
-  "40.6점 9800X3D+9070XT 293.4만 | AMD 9800X3D RX9070XT 16GB +32GB +1TB 조립PC 게이밍컴퓨터 조립 본체 | 12개월 최저 218.5만 대비 +34.3% | 부품 미확인 | https://arca.live/b/hotdeal/192005417"
- ],
+ "since": "2026-12-13T07:23+09:00",
+ "new": 0,
+ "rows": [],
  "errs": [],
  "gaps": [],
- "warns": [
-  "hotgusa.com 접속 차단 중(12-04 19:18부터, HTTP 403 (Vercel 방화벽 차단)). 3시간마다 1번만 다시 시험. 핫딜시트가 아카·퀘존 글을 대신 모으는 중(펨코·쿨엔·조드 글은 집 PC 앱 브라우저로 직접 확인 필요)",
-  "jirum-alarm.com 접속 차단 중(12-12 10:23부터, HTTP 429). 3시간마다 1번만 다시 시험"
- ],
- "runs": 13,
- "fail": {
-  "https://www.ppomppu.co.kr/rss.php?id=ppomppu": 3,
-  "https://bbs.ruliweb.com/market/board/1020/rss": 3
- }
+ "warns": [],
+ "runs": 0,
+ "fail": {}
 }
