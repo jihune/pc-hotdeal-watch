@@ -7,8 +7,8 @@
  },
  "jirum-alarm.com": {
   "since": "2026-12-13T22:23+09:00",
-  "last_try": "2026-12-13T22:23+09:00",
-  "last": "HTTP 429",
-  "tries": 1
+  "last_try": "2026-12-14T01:23+09:00",
+  "last": "HTTP 403",
+  "tries": 2
  }
 }
