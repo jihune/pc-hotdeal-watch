@@ -81,7 +81,7 @@
   "newest": "2026-12-14T19:13:21+09:00",
   "oldest_on_page": "2026-11-30T01:39:43+09:00",
   "count": 20,
-  "checked": "2026-12-15T02:23:21+09:00"
+  "checked": "2026-12-15T03:23:22+09:00"
  },
  "https://jirum-alarm.com/search?keyword=5060": {
   "newest": "2026-12-11T15:28:00+09:00",
@@ -90,10 +90,10 @@
   "checked": "2026-12-12T09:23:22+09:00"
  },
  "https://hotdealsheet.com/rss.xml": {
-  "newest": "2026-12-15T01:57:53+09:00",
-  "oldest_on_page": "2026-12-14T22:23:52+09:00",
+  "newest": "2026-12-15T02:22:56+09:00",
+  "oldest_on_page": "2026-12-14T22:26:28+09:00",
   "count": 50,
-  "checked": "2026-12-15T02:23:21+09:00"
+  "checked": "2026-12-15T03:23:22+09:00"
  },
  "https://jirum-alarm.com/search?keyword=14400F": {
   "newest": "2026-12-14T15:32:52+09:00",
@@ -106,5 +106,11 @@
   "oldest_on_page": "2026-10-13T16:57:00+09:00",
   "count": 20,
   "checked": "2026-12-15T02:23:21+09:00"
+ },
+ "https://jirum-alarm.com/search?keyword=%EA%B2%8C%EC%9D%B4%EB%B0%8D%20PC": {
+  "newest": "2026-12-14T15:32:52+09:00",
+  "oldest_on_page": "2026-11-16T18:07:30+09:00",
+  "count": 20,
+  "checked": "2026-12-15T03:23:22+09:00"
  }
 }

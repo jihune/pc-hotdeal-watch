@@ -565,5 +565,39 @@
   "gpu": "5060TI16",
   "ram": "D4",
   "pi": 61.7
+ },
+ {
+  "at": "2026-12-08T14:34",
+  "got": "2026-12-15T03:23+09:00",
+  "src": "지름알림 쿨엔조이",
+  "title": "7500X3D + RX 9060 XT 16GB + RAM 32GB 화이트 PC 2,074,660원",
+  "price": 207.466,
+  "score": 43.0,
+  "base": "12개월 최저 190.0만 대비 +9.2%",
+  "cfg": "7500X3D+9060XT",
+  "kind": "row",
+  "why": "",
+  "link": "https://coolenjoy.net/bbs/jirum/3598844",
+  "cpu": "7500X3D",
+  "gpu": "9060XT",
+  "ram": "D5",
+  "pi": 65.2
+ },
+ {
+  "at": "2026-12-10T14:18",
+  "got": "2026-12-15T03:23+09:00",
+  "src": "지름알림 개드립",
+  "title": "프리미엄 화이트 하이엔드 게이밍 PC 2,241,300원",
+  "price": 224.13,
+  "score": null,
+  "base": "",
+  "cfg": "",
+  "kind": "unclear",
+  "why": "CPU·GPU가 제목에 없음",
+  "link": "https://www.dogdrip.net/738980838",
+  "cpu": null,
+  "gpu": null,
+  "ram": null,
+  "pi": null
  }
 ]
