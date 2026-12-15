@@ -96,5 +96,22 @@
   "parts": "PC801",
   "cmts": "",
   "all": "Gemini 검토(gemini-3.5-flash-lite): 7800X3D + RX 9070 GRE 구성 7800X3D+9070GRE 184.9만 → 59.4점"
+ },
+ {
+  "checked": "2026-12-15T18:23+09:00",
+  "by": "Gemini",
+  "link": "http://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=756664",
+  "title": "[컴퓨존] 7800X3D + RX 9060 XT 16GB 외 다수 (1,849,000원/무배)",
+  "cpu": null,
+  "gpu": null,
+  "ram": null,
+  "pi": null,
+  "shop": "",
+  "price": null,
+  "score": null,
+  "note": "조건 미달: 램 16GB(32GB 미만) · Gemini 1차 검토",
+  "parts": "",
+  "cmts": "",
+  "all": "Gemini 검토(gemini-3.5-flash-lite): 기본 7800X3D+9060XT 184.9만 → 램 16GB(32GB 미만)"
  }
 ]
