@@ -62,5 +62,39 @@
   "note": "12개월 최저 141.6만 대비 +41.1%. 제목 192.9만은 9800X3D 반본체(제외)",
   "parts": "Parallel 대신 읽기(이미지 없음): 5060 Ti 8GB, DDR5 16GB×2, NVMe 1TB, 리안리 LANCOOL 207. 보드·파워 미확인",
   "cmts": "인사 댓글뿐"
+ },
+ {
+  "checked": "2026-12-15T12:23+09:00",
+  "by": "Gemini",
+  "link": "https://quasarzone.com/bbs/qb_saleinfo/views/2008747",
+  "title": "[기타] 9800X 3D/9070XT 외 다수",
+  "cpu": "9800X3D",
+  "gpu": "9070XT",
+  "ram": "DDR5",
+  "pi": 102.5,
+  "shop": "컴퓨존",
+  "price": 279.8,
+  "score": 43.4,
+  "note": "12개월 최저 218.5만 대비 +28.1% · 체감가 글쓴이 체감가 · 보드 보드 미확인(5), SSD SSD 미표기(-2), 파워 파워 미표기(-5) · Gemini 1차 검토(Claude 확인 안 함)",
+  "parts": "",
+  "cmts": "",
+  "all": "Gemini 검토(gemini-3.5-flash-lite): 기본 구성 9800X3D+9070XT 279.8만 → 43.4점"
+ },
+ {
+  "checked": "2026-12-15T12:23+09:00",
+  "by": "Gemini",
+  "link": "https://arca.live/b/hotdeal/192231243",
+  "title": "7800x3d + RX 9070 GRE 완본체 외",
+  "cpu": "7800X3D",
+  "gpu": "9070GRE",
+  "ram": "DDR5",
+  "pi": 81.1,
+  "shop": "컴퓨존",
+  "price": 184.9,
+  "score": 59.4,
+  "note": "같은 구성 기록 없음 → 22,793원/점, 12개월 최저 18,952원/점 대비 +20% · 체감가 글쓴이 체감가 · 보드 보드 미확인(5), SSD Gemini 분류 DRAM(목록 밖, 추정)(0), 파워 파워 미표기(-5) · 기준표에 없는 부품 포함(추정) · Gemini 1차 검토(Claude 확인 안 함)",
+  "parts": "PC801",
+  "cmts": "",
+  "all": "Gemini 검토(gemini-3.5-flash-lite): 7800X3D + RX 9070 GRE 구성 7800X3D+9070GRE 184.9만 → 59.4점"
  }
 ]
