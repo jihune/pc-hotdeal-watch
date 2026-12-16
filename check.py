@@ -428,6 +428,8 @@ due = [n for n in SLOT_AT if cur_slot and list(SLOT_AT).index(n) <= list(SLOT_AT
 if '--slot-now' in args: due = [SLOT]
 due_slot = due[-1] if due else None
 if not NOTIFY or DRY or SEED: due_slot = None          # 시험 실행(push)·dry·seed에서는 회차 처리 안 함
+_rvc = {norm(r.get('link', '')) for r in jload('reviewed.json', []) if r.get('by') != 'Gemini'}   # Claude가 이미 결과를 남긴 글은 대기열에서 빼요(재요청 중복 방지, 2026-12-17)
+pending = [q for q in pending if norm(q['link']) not in _rvc]
 urgent = [q for q in pending if (q.get('score') or 0) >= 75]
 process = (pending if due_slot else urgent) if NOTIFY and not DRY and not SEED else []   # 시험 실행에서는 대기열을 건드리지 않음
 process = [q for q in process if not q.get('gnext') or q['gnext'] <= NOW.isoformat(timespec='minutes')]   # Gemini 재시도는 정한 시각 뒤에만
