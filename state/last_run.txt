@@ -1,1 +1,1 @@
-2026-12-17 07:25:04 KST workflow_dispatch STATUS REVIEW
+2026-12-17 08:23:23 KST workflow_dispatch STATUS NONE
