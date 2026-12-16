@@ -1,6 +1,6 @@
 {
  "since": "2026-12-16T18:23+09:00",
- "new": 151,
+ "new": 152,
  "rows": [
   "51.5점 7800X3D+5060TI 183.9만 | 라이젠7 7800X3D 지포스 RTX5060TI 8GB 32GB 1TB 게이밍컴퓨터 조립PC 완본체 데스크탑 | 12개월 최저 165.0만 대비 +11.5% | 부품 미확인 | https://etoland.co.kr/b/hotdeal/article/9646062",
   "45.2점 7800X3D+9060XT 198.9만 | 7800X3D 라데온 RX9060XT 16GB 32GB 1TB 조립PC 완본체 | 12개월 최저 168.0만 대비 +18.4% | 부품 미확인 | https://etoland.co.kr/b/hotdeal/article/9665276",
@@ -15,7 +15,7 @@
   "hotgusa.com 접속 차단 중(12-04 19:18부터, HTTP 403 (Vercel 방화벽 차단)). 3시간마다 1번만 다시 시험. 핫딜시트가 아카·퀘존 글을 대신 모으는 중(펨코·쿨엔·조드 글은 집 PC 앱 브라우저로 직접 확인 필요)",
   "jirum-alarm.com 접속 차단 중(12-17 04:23부터, HTTP 403). 3시간마다 1번만 다시 시험"
  ],
- "runs": 11,
+ "runs": 12,
  "fail": {
   "https://www.ppomppu.co.kr/rss.php?id=ppomppu": 5,
   "https://bbs.ruliweb.com/market/board/1020/rss": 5
