@@ -1,5 +1,5 @@
 {
- "last": "2026-12-08T16:24+09:00",
+ "last": "2026-12-15T17:23+09:00",
  "error": "",
  "snap": {
   "gpu": {
@@ -367,10 +367,21 @@
    }
   }
  },
- "cand": [],
+ "cand": [
+  {
+   "kind": "CPU",
+   "name": "인텔 코어 i5-14600KF",
+   "why": "딜에 나왔는데 우리 지수 표에 없음",
+   "first": "2026-12-15T17:23+09:00",
+   "links": [
+    "https://www.fmkorea.com/10647191864"
+   ]
+  }
+ ],
  "src": {
   "gpu": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
   "cpu": "https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html"
  },
- "note": "Tom's 값은 참고용 원자료예요. 지수는 Claude가 기존 방식(Tom's+TPU 평균 등, 16·18번 문서)으로 정해 data/verify.py에 반영해요."
+ "note": "Tom's 값은 참고용 원자료예요. 지수는 Claude가 기존 방식(Tom's+TPU 평균 등, 16·18번 문서)으로 정해 data/verify.py에 반영해요.",
+ "mailed": "2026-12-15T18:23+09:00"
 }
