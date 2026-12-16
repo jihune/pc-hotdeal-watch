@@ -31,5 +31,27 @@
    "https://arca.live/b/hotdeal/192231243"
   ],
   "last": "2026-12-15T12:23+09:00"
+ },
+ {
+  "kind": "CPU",
+  "name": "AMD 라이젠 9950X3D",
+  "how": "성능 지수 표에 없음 → Claude 확인",
+  "n": 1,
+  "first": "2026-12-17T07:23+09:00",
+  "links": [
+   "https://coolenjoy.net/bbs/jirum/3602540"
+  ],
+  "last": "2026-12-17T07:23+09:00"
+ },
+ {
+  "kind": "GPU",
+  "name": "GeForce RTX 5090",
+  "how": "성능 지수 표에 없음 → Claude 확인",
+  "n": 1,
+  "first": "2026-12-17T07:23+09:00",
+  "links": [
+   "https://coolenjoy.net/bbs/jirum/3602540"
+  ],
+  "last": "2026-12-17T07:23+09:00"
  }
 ]
