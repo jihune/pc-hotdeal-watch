@@ -650,5 +650,39 @@
   "gpu": null,
   "ram": null,
   "pi": null
+ },
+ {
+  "at": "2026-12-16T17:07",
+  "got": "2026-12-16T20:23+09:00",
+  "src": "지름알림 이토랜드",
+  "title": "7800X3D 라데온 RX9060XT 16GB 32GB 1TB 조립PC 완본체",
+  "price": 198.904,
+  "score": 45.2,
+  "base": "12개월 최저 168.0만 대비 +18.4%",
+  "cfg": "7800X3D+9060XT",
+  "kind": "row",
+  "why": "",
+  "link": "https://etoland.co.kr/b/hotdeal/article/9665276",
+  "cpu": "7800X3D",
+  "gpu": "9060XT",
+  "ram": "D5",
+  "pi": 67.6
+ },
+ {
+  "at": "2026-12-16T18:30",
+  "got": "2026-12-16T20:23+09:00",
+  "src": "핫딜시트 퀘존",
+  "title": "[지마켓] 9800x3d 5070ti 32gb 1tb",
+  "price": 409.99,
+  "score": 31.0,
+  "base": "12개월 최저 249.9만 대비 +64.0%",
+  "cfg": "9800X3D+5070TI",
+  "kind": "row",
+  "why": "",
+  "link": "https://quasarzone.com/bbs/qb_saleinfo/views/2009216",
+  "cpu": "9800X3D",
+  "gpu": "5070TI",
+  "ram": "D5",
+  "pi": 106.0
  }
 ]
