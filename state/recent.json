@@ -724,5 +724,22 @@
   "gpu": "9070",
   "ram": "D5",
   "pi": 91.5
+ },
+ {
+  "at": "2026-12-17T14:08",
+  "got": "2026-12-18T07:23+09:00",
+  "src": "지름알림 쿨엔조이",
+  "title": "서린컴퓨터 라이젠5 7500F RTX 5060 Ti 완본체 외 1종",
+  "price": 199.9,
+  "score": null,
+  "base": "",
+  "cfg": "",
+  "kind": "multi",
+  "why": "모음글(구성별 가격 확인 필요)",
+  "link": "https://coolenjoy.net/bbs/jirum/3604264",
+  "cpu": null,
+  "gpu": null,
+  "ram": null,
+  "pi": null
  }
 ]
