@@ -1,9 +1,9 @@
 {
  "https://bbs.ruliweb.com/market/board/1020/rss": {
-  "newest": "2026-12-17T08:38:22+09:00",
-  "oldest_on_page": "2026-12-16T09:22:05+09:00",
-  "count": 12,
-  "checked": "2026-12-17T10:23:13+09:00"
+  "newest": "2026-12-17T10:47:39+09:00",
+  "oldest_on_page": "2026-12-16T12:00:01+09:00",
+  "count": 10,
+  "checked": "2026-12-17T11:23:13+09:00"
  },
  "https://www.hotgusa.com/price-trend/%EC%A1%B0%EB%A6%BDPC": {
   "newest": "2026-12-02T19:21:07+09:00",
@@ -18,10 +18,10 @@
   "checked": "2026-12-03T15:23:14+09:00"
  },
  "https://www.ppomppu.co.kr/rss.php?id=ppomppu": {
-  "newest": "2026-12-17T10:19:12+09:00",
-  "oldest_on_page": "2026-12-17T09:32:13+09:00",
-  "count": 12,
-  "checked": "2026-12-17T10:23:13+09:00"
+  "newest": "2026-12-17T11:19:25+09:00",
+  "oldest_on_page": "2026-12-17T11:01:56+09:00",
+  "count": 8,
+  "checked": "2026-12-17T11:23:13+09:00"
  },
  "https://www.hotgusa.com/search/%EC%A1%B0%EB%A6%BD": {
   "newest": "2026-12-02T22:46:11+09:00",
@@ -90,10 +90,10 @@
   "checked": "2026-12-12T09:23:22+09:00"
  },
  "https://hotdealsheet.com/rss.xml": {
-  "newest": "2026-12-17T09:35:48+09:00",
-  "oldest_on_page": "2026-12-17T00:24:14+09:00",
+  "newest": "2026-12-17T10:47:39+09:00",
+  "oldest_on_page": "2026-12-17T01:15:45+09:00",
   "count": 50,
-  "checked": "2026-12-17T10:23:13+09:00"
+  "checked": "2026-12-17T11:23:13+09:00"
  },
  "https://jirum-alarm.com/search?keyword=14400F": {
   "newest": "2026-12-14T15:32:52+09:00",
