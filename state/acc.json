@@ -1,6 +1,6 @@
 {
  "since": "2026-12-18T18:23+09:00",
- "new": 142,
+ "new": 149,
  "rows": [
   "46.1점 7800X3D+9070XT 249.5만 | 라이젠 7800X3D RX9070XT 32G 1TB 게이밍 완본체 | 12개월 최저 188.1만 대비 +32.6% | 부품 미확인 | https://quasarzone.com/bbs/qb_saleinfo/views/2009735",
   "39.9점 7800X3D+5070TI (램 용량 제목에 없음) 312.8만 | 7800X3D + 5070TI 완본체 3,127,910원 | 12개월 최저 253.9만 대비 +23.2% | 부품 미확인 | https://arca.live/b/hotdeal/192594407"
@@ -12,7 +12,7 @@
   "hotgusa.com 접속 차단 중(12-04 19:18부터, HTTP 403 (Vercel 방화벽 차단)). 3시간마다 1번만 다시 시험. 핫딜시트가 아카·퀘존 글을 대신 모으는 중(펨코·쿨엔·조드 글은 집 PC 앱 브라우저로 직접 확인 필요)",
   "jirum-alarm.com 접속 차단 중(12-19 02:23부터, HTTP 403). 3시간마다 1번만 다시 시험"
  ],
- "runs": 9,
+ "runs": 10,
  "fail": {
   "https://www.ppomppu.co.kr/rss.php?id=ppomppu": 3,
   "https://bbs.ruliweb.com/market/board/1020/rss": 3
