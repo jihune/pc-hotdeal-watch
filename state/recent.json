@@ -741,5 +741,39 @@
   "gpu": null,
   "ram": null,
   "pi": null
+ },
+ {
+  "at": "2026-12-18T16:52",
+  "got": "2026-12-19T01:23+09:00",
+  "src": "지름알림 퀘이사존",
+  "title": "라이젠 7800X3D RX9070XT 32G 1TB 게이밍 완본체",
+  "price": 249.51,
+  "score": 46.1,
+  "base": "12개월 최저 188.1만 대비 +32.6%",
+  "cfg": "7800X3D+9070XT",
+  "kind": "row",
+  "why": "",
+  "link": "https://quasarzone.com/bbs/qb_saleinfo/views/2009735",
+  "cpu": "7800X3D",
+  "gpu": "9070XT",
+  "ram": "D5",
+  "pi": 99.2
+ },
+ {
+  "at": "2026-12-18T16:00",
+  "got": "2026-12-19T01:23+09:00",
+  "src": "지름알림 아카",
+  "title": "7800X3D + 5070TI 완본체 3,127,910원",
+  "price": 312.791,
+  "score": 39.9,
+  "base": "12개월 최저 253.9만 대비 +23.2%",
+  "cfg": "7800X3D+5070TI",
+  "kind": "row",
+  "why": "",
+  "link": "https://arca.live/b/hotdeal/192594407",
+  "cpu": "7800X3D",
+  "gpu": "5070TI",
+  "ram": "D5",
+  "pi": 102.7
  }
 ]

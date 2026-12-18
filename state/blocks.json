@@ -4,11 +4,5 @@
   "last_try": "2026-12-19T00:23+09:00",
   "last": "HTTP 403 (Vercel 방화벽 차단)",
   "tries": 98
- },
- "jirum-alarm.com": {
-  "since": "2026-12-18T07:28+09:00",
-  "last_try": "2026-12-18T22:22+09:00",
-  "last": "HTTP 429",
-  "tries": 6
  }
 }
