@@ -757,7 +757,10 @@
   "cpu": "7800X3D",
   "gpu": "9070XT",
   "ram": "D5",
-  "pi": 99.2
+  "pi": 99.2,
+  "dups": [
+   "https://etoland.co.kr/b/hotdeal/article/9672423"
+  ]
  },
  {
   "at": "2026-12-18T16:00",
@@ -809,5 +812,73 @@
   "gpu": "9070XT",
   "ram": "D5",
   "pi": 99.2
+ },
+ {
+  "at": "2026-12-18T21:52",
+  "got": "2026-12-21T22:23+09:00",
+  "src": "지름알림 에펨코리아",
+  "title": "i5-14400F + RTX 5060 Ti + 32GB + 1TB 조립PC",
+  "price": 144.9,
+  "score": 49.8,
+  "base": "같은 구성 기록 없음, 원/점 기준 대비 +24% (VRAM 제목에 없음: 16GB면 49.8점, 8GB면 43.5점)",
+  "cfg": "14400F+5060TI16 DDR4",
+  "kind": "row",
+  "why": "",
+  "link": "https://www.fmkorea.com/10669544870",
+  "cpu": "14400F",
+  "gpu": "5060TI16",
+  "ram": "D4",
+  "pi": 61.7
+ },
+ {
+  "at": "2026-12-20T00:57",
+  "got": "2026-12-21T22:23+09:00",
+  "src": "지름알림 이토랜드",
+  "title": "IPC 인텔 14400F 16GB SSD 1TB MANLI RTX5060Ti 조립PC 게이밍 컴퓨터 데스크탑 본체 화이트",
+  "price": 148.352,
+  "score": 47.8,
+  "base": "같은 구성 기록 없음, 원/점 기준 대비 +27% (VRAM 제목에 없음: 16GB면 47.8점, 8GB면 42.2점)",
+  "cfg": "14400F+5060TI16 DDR4",
+  "kind": "row",
+  "why": "",
+  "link": "https://etoland.co.kr/b/hotdeal/article/9673810",
+  "cpu": "14400F",
+  "gpu": "5060TI16",
+  "ram": "D4",
+  "pi": 61.7
+ },
+ {
+  "at": "2026-12-15T11:55",
+  "got": "2026-12-21T22:23+09:00",
+  "src": "지름알림 이토랜드",
+  "title": "라이젠 9700X RTX 5060 Ti 조립PC",
+  "price": 252.86,
+  "score": 31.1,
+  "base": "같은 구성 기록 없음, 원/점 기준 대비 +100% (VRAM 제목에 없음: 16GB면 31.1점, 8GB면 26.4점)",
+  "cfg": "9700X+5060TI16",
+  "kind": "row",
+  "why": "",
+  "link": "https://etoland.co.kr/b/hotdeal/article/9661872",
+  "cpu": "9700X",
+  "gpu": "5060TI16",
+  "ram": "D5",
+  "pi": 66.8
+ },
+ {
+  "at": "2026-12-18T16:59",
+  "got": "2026-12-21T22:23+09:00",
+  "src": "지름알림 퀘이사존",
+  "title": "AMICO AMCOM-010 조립PC 게이밍 컴퓨터 데스크탑 본체",
+  "price": 166.517,
+  "score": null,
+  "base": "",
+  "cfg": "",
+  "kind": "unclear",
+  "why": "CPU·GPU가 제목에 없음",
+  "link": "https://quasarzone.com/bbs/qb_saleinfo/views/2009737",
+  "cpu": null,
+  "gpu": null,
+  "ram": null,
+  "pi": null
  }
 ]
