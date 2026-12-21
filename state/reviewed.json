@@ -158,5 +158,22 @@
   "note": "모음 3종 중 최저가(9850X3D+5080 48GB NORTH XL 729.9만) 20.3점, O11 VISION 749.9만 19.9점. 9950X3D2+5090 64GB 1899.9만은 지수 표 밖. 예산 상한 310만의 2배 넘는 고급형이라 가성비 낮음(같은 구성 기록 없음, 원/점이 12개월 최저 대비 +235%)",
   "parts": "Parallel 대신 읽기(이미지 없음): CPU·GPU·램 용량(48GB/64GB)·케이스(LIAN LI O11 VISION COMPACT, Fractal NORTH XL)만 확인. 보드·파워·SSD·램 클럭 미확인(미확인 감점). 행사 12-15~12-28",
   "cmts": "댓글 10여 개, 가격대가 무섭다·디자인 화려 정도"
+ },
+ {
+  "checked": "2026-12-22T07:23+09:00",
+  "by": "Gemini",
+  "link": "https://quasarzone.com/bbs/qb_saleinfo/views/2009737",
+  "title": "AMICO AMCOM-010 조립PC 게이밍 컴퓨터 데스크탑 본체",
+  "cpu": null,
+  "gpu": null,
+  "ram": null,
+  "pi": null,
+  "shop": "지마켓",
+  "price": null,
+  "score": null,
+  "note": "조건 미달: 기준 미달 GPU(ASUS RTX 5060) · Gemini 1차 검토",
+  "parts": "",
+  "cmts": "",
+  "all": "Gemini 검토(gemini-3.5-flash-lite): AMICO AMCOM-010 기준 미달 GPU(ASUS RTX 5060)"
  }
 ]
