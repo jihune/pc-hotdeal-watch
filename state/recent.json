@@ -794,7 +794,11 @@
   "cpu": "9700X",
   "gpu": "5060TI16",
   "ram": "D5",
-  "pi": 66.8
+  "pi": 66.8,
+  "dups": [
+   "https://www.dogdrip.net/740501174",
+   "https://etoland.co.kr/b/hotdeal/article/9674563"
+  ]
  },
  {
   "at": "2026-12-20T14:41",
@@ -862,7 +866,10 @@
   "cpu": "9700X",
   "gpu": "5060TI16",
   "ram": "D5",
-  "pi": 66.8
+  "pi": 66.8,
+  "dups": [
+   "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&page=1&divpage=89&no=756546"
+  ]
  },
  {
   "at": "2026-12-18T16:59",
