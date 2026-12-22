@@ -401,5 +401,5 @@
   "cpu": "https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html"
  },
  "note": "Tom's 값은 참고용 원자료예요. 지수는 Claude가 기존 방식(Tom's+TPU 평균 등, 16·18번 문서)으로 정해 data/verify.py에 반영해요.",
- "mailed": "2026-12-15T18:23+09:00"
+ "mailed": "2026-12-22T18:23+09:00"
 }
