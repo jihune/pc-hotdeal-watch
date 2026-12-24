@@ -175,5 +175,39 @@
   "parts": "",
   "cmts": "",
   "all": "Gemini 검토(gemini-3.5-flash-lite): AMICO AMCOM-010 기준 미달 GPU(ASUS RTX 5060)"
+ },
+ {
+  "checked": "2026-12-24T18:23+09:00",
+  "by": "Gemini",
+  "link": "https://www.fmkorea.com/10683526056",
+  "title": "퍼플랩 조립PC 라이브 879,000원~",
+  "cpu": "14400F",
+  "gpu": "5060TI",
+  "ram": "DDR4",
+  "pi": 58.6,
+  "shop": "지마켓",
+  "price": 135.62,
+  "score": 55.0,
+  "note": "12개월 최저 116.1만 대비 +16.8% · 체감가 판매가 138.617만 − 카드 0 − 적립 3.0 · 보드 보드 미확인(5), SSD SSD 종류 모름(추정)(-2), 파워 파워 미표기(-5) · 기준표에 없는 부품 포함(추정) · Gemini 1차 검토(Claude 확인 안 함)",
+  "parts": "DDR4 / 1TB",
+  "cmts": "",
+  "all": "Gemini 검토(gemini-3.5-flash-lite): 1번 5600 + RX 7600 기준 미달 GPU(AMD 라데온 RX 7600) / 2번 14400F + 5060 Ti 14400F+5060TI 135.62만 → 55.0점(모르는 부품 포함, 최대 57.0점) / 3번 7800X3D + RX 9070 7800X3D+9070 196.9만 → 램 24GB(32GB 미만) / 4번 7800X3D + RX 9070 XT 7800X3D+9070XT 224.9만 → 램 24GB(32GB 미만) / 5번 7800X3D + RTX 5070 7800X3D+5070 246.9만 → 52.6점(모르는 부품 포함, 최대 54.6점)"
+ },
+ {
+  "checked": "2026-12-24T18:23+09:00",
+  "by": "Gemini",
+  "link": "https://arca.live/b/hotdeal/193221121",
+  "title": "[퍼플랩]7800X3D + 9070 완본체",
+  "cpu": null,
+  "gpu": null,
+  "ram": null,
+  "pi": null,
+  "shop": "G마켓",
+  "price": null,
+  "score": null,
+  "note": "조건 미달: 램 24GB(32GB 미만) · Gemini 1차 검토",
+  "parts": "",
+  "cmts": "",
+  "all": "Gemini 검토(gemini-3.5-flash-lite): 기본 7800X3D+9070 198.4만 → 램 24GB(32GB 미만)"
  }
 ]
