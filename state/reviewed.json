@@ -209,5 +209,22 @@
   "parts": "",
   "cmts": "",
   "all": "Gemini 검토(gemini-3.5-flash-lite): 기본 7800X3D+9070 198.4만 → 램 24GB(32GB 미만)"
+ },
+ {
+  "checked": "2026-12-26T18:23+09:00",
+  "by": "Gemini",
+  "link": "https://arca.live/b/hotdeal/193416562",
+  "title": "iQOO Pad Pro 게이밍 태블릿 PC 8.8인치 16+512G 중국내수용",
+  "cpu": null,
+  "gpu": null,
+  "ram": null,
+  "pi": null,
+  "shop": "G마켓",
+  "price": null,
+  "score": null,
+  "note": "제외: 노트북 · Gemini 1차 검토(Claude 확인 안 함)",
+  "parts": "",
+  "cmts": "",
+  "all": "Gemini 검토(gemini-3.5-flash-lite): 제외(노트북)"
  }
 ]
