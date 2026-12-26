@@ -921,5 +921,22 @@
   "gpu": "9070",
   "ram": "D5",
   "pi": 91.5
+ },
+ {
+  "at": "2026-12-26T15:16",
+  "got": "2026-12-26T15:23+09:00",
+  "src": "핫딜시트 아카",
+  "title": "iQOO Pad Pro 게이밍 태블릿 PC 8.8인치 16+512G 중국내수용",
+  "price": 119.836,
+  "score": null,
+  "base": "",
+  "cfg": "",
+  "kind": "unclear",
+  "why": "CPU·GPU가 제목에 없음",
+  "link": "https://arca.live/b/hotdeal/193416562",
+  "cpu": null,
+  "gpu": null,
+  "ram": null,
+  "pi": null
  }
 ]
