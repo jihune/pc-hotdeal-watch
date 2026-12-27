@@ -938,5 +938,22 @@
   "gpu": null,
   "ram": null,
   "pi": null
+ },
+ {
+  "at": "2026-12-27T21:01",
+  "got": "2026-12-27T22:23+09:00",
+  "src": "핫딜시트 퀘존",
+  "title": "[롯데온] 컴집 30대 한정 조립PC (i5-14400F/RTX 5060 Ti/B760/32GB/1...",
+  "price": 169.856,
+  "score": 41.8,
+  "base": "같은 구성 기록 없음, 원/점 기준 대비 +45% (VRAM 제목에 없음: 16GB면 41.8점, 8GB면 36.5점)",
+  "cfg": "14400F+5060TI16 DDR4",
+  "kind": "row",
+  "why": "",
+  "link": "https://quasarzone.com/bbs/qb_saleinfo/views/2011720",
+  "cpu": "14400F",
+  "gpu": "5060TI16",
+  "ram": "D4",
+  "pi": 61.7
  }
 ]
