@@ -954,7 +954,10 @@
   "cpu": "14400F",
   "gpu": "5060TI16",
   "ram": "D4",
-  "pi": 61.7
+  "pi": 61.7,
+  "dups": [
+   "https://etoland.co.kr/b/hotdeal/article/9695787"
+  ]
  },
  {
   "at": "2026-12-29T15:46",

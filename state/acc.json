@@ -1,10 +1,17 @@
 {
  "since": "2026-12-29T18:23+09:00",
- "new": 0,
- "rows": [],
+ "new": 43,
+ "rows": [
+  "41.8점 14400F+5060TI16 DDR4 169.9만 | 컴집 30대 한정 조립PC (i5-14400F/RTX 5060 Ti/B760/32GB/1TB/윈도우11) | 같은 구성 기록 없음, 원/점 기준 대비 +45% (VRAM 제목에 없음: 16GB면 41.8점, 8GB면 36.5점) | 부품 미확인 | https://etoland.co.kr/b/hotdeal/article/9695787"
+ ],
  "errs": [],
  "gaps": [],
- "warns": [],
- "runs": 0,
- "fail": {}
+ "warns": [
+  "hotgusa.com 접속 차단 중(12-04 19:18부터, HTTP 403 (Vercel 방화벽 차단)). 3시간마다 1번만 다시 시험. 지름알림이 아카·펨코·퀘존·쿨엔 글을 대신 모으는 중(조드 글은 빠짐)"
+ ],
+ "runs": 1,
+ "fail": {
+  "https://www.ppomppu.co.kr/rss.php?id=ppomppu": 1,
+  "https://bbs.ruliweb.com/market/board/1020/rss": 1
+ }
 }
