@@ -68,13 +68,14 @@
  {
   "kind": "SSD",
   "name": "1TB",
-  "how": "SSD 종류 모름(추정)",
-  "n": 4,
+  "how": "Gemini 분류 TLC_DRAMLESS(목록 밖, 추정)",
+  "n": 6,
   "first": "2026-12-24T18:23+09:00",
   "links": [
-   "https://www.fmkorea.com/10683526056"
+   "https://www.fmkorea.com/10683526056",
+   "https://www.fmkorea.com/10697612187"
   ],
-  "last": "2026-12-24T18:23+09:00"
+  "last": "2026-12-30T12:23+09:00"
  },
  {
   "kind": "파워",
@@ -108,5 +109,16 @@
    "https://arca.live/b/hotdeal/193221121"
   ],
   "last": "2026-12-24T18:23+09:00"
+ },
+ {
+  "kind": "GPU",
+  "name": "9060",
+  "how": "성능 지수 표에 없음 → Claude 확인",
+  "n": 1,
+  "first": "2026-12-30T12:23+09:00",
+  "links": [
+   "https://www.fmkorea.com/10697612187"
+  ],
+  "last": "2026-12-30T12:23+09:00"
  }
 ]
