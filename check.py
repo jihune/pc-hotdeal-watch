@@ -219,17 +219,41 @@ while jobs:
             time.sleep(random.uniform(20, 40))
             try: f(*a); continue
             except Exception as e2: e = e2
-        if any(c in str(e) for c in BLOCK_CODES):
+        # 응답 없음이 6시간 넘게 이어지면(2026-12-24부터 루리웹 RSS) 차단과 같게 보고 3시간마다 1번만 시험해요. 가끔 한두 번 응답 없는 건 전처럼 오류로만 셈.
+        ck = (_c0.get(a[0]) or {}).get('checked')
+        dead = 'HTTP 000' in str(e) and ck and (NOW - dt.datetime.fromisoformat(ck)).total_seconds() > 6 * 3600
+        if dead or any(c in str(e) for c in BLOCK_CODES):
             run_blocked.add(h_)
             b_ = blocks.setdefault(h_, {'since': NOW.isoformat(timespec='minutes')})
-            b_.update(last_try=NOW.isoformat(timespec='minutes'), last=str(e).split(' ', 1)[1][:60], tries=b_.get('tries', 0) + 1)
+            b_.update(last_try=NOW.isoformat(timespec='minutes'), last='응답 없음' if dead else str(e).split(' ', 1)[1][:60], tries=b_.get('tries', 0) + 1)
             continue
         errs.append(str(e)[:120])
+# 펨코·쿨엔 목록(2026-12-30): 핫딜시트에 없는 두 곳은 지름알림이 막히면 통째로 빠져서, 3시간마다와 회차 시각(7·12·18시)에 Parallel로 제목 검색 화면을 읽어요(안 되면 네이버 검색). tools/list_extra.py
+LX = {'fm': ('펨코', 'https://www.fmkorea.com/{}', ['조립', '게이밍'], 24_000_000), 'ce': ('쿨엔', 'https://coolenjoy.net/bbs/jirum/{}', ['PC', '게이밍'], 4500)}   # 마지막 값: 네이버 결과에서 최근(약 8일)으로 볼 글 번호 폭
+LXOK = set()
+try:
+    sys.path.insert(0, os.path.join(REPO, 'tools') if REPO else os.path.join(HERE, 'github', 'tools'))
+    import list_extra as LXM
+except Exception as e: LXM = None; warns.append(f'펨코·쿨엔 목록 모듈 못 불러옴: {str(e)[:60]}')
+for s_, (nm, fmt_, kw2, width) in (LX.items() if LXM else ()):
+    key_ = LXM.FM if s_ == 'fm' else LXM.CE
+    last_ = (_c0.get(key_) or {}).get('checked'); age_ = (NOW - dt.datetime.fromisoformat(last_)).total_seconds() / 3600 if last_ else 99
+    if age_ < 2.7 and not (NOW.hour in (7, 12, 18) and age_ > 0.7): LXOK.add(nm); continue
+    ids_ = [int(x) for x in re.findall(r'fmkorea\.com/(\d{11})"' if s_ == 'fm' else r'coolenjoy\.net/(\d{7})"', open(SEEN, encoding='utf-8').read())] if os.path.exists(SEEN) else []
+    for i_, kw_ in enumerate(['완본체', kw2[NOW.hour // 3 % len(kw2)]]):   # 한 사이트에 2번(완본체 + 돌아가며 1개)
+        try: how, got_, note_ = LXM.read(s_, kw_, NOW, max(ids_, default=0) - width)
+        except Exception as e: warns.append(f'{nm} 목록 못 읽음({kw_}): {str(e)[:150]}'); break
+        if i_ == 0: LXOK.add(nm)
+        for r_ in got_:
+            items.append(dict(link=fmt_.format(r_['id']), price=r_['price'], title=r_['title'], at=r_['at'], date=r_['at'][:10] or TODAY.isoformat(), src=f'{nm} 검색({how})', age='', list=key_, mall=r_['mall']))
+        print(f'{nm} 목록({how}, {kw_}): {len(got_)}건' + (f' · {note_}' if note_ else ''))
+        if how != 'Parallel': break   # 네이버는 검색어와 상관없이 한 번에 다 찾음
+MISS = [n for n in ('펨코', '쿨엔') if n not in LXOK]
 for h_, b_ in blocks.items():
     warns.append(f"{h_} 접속 차단 중({b_['since'][5:16].replace('T', ' ')}부터, {b_.get('last', '')}). {PROBE_H}시간마다 1번만 다시 시험"
                  + ((". 지름알림이 아카·펨코·퀘존·쿨엔 글을 대신 모으는 중(조드 글은 빠짐)" if any(it['src'].startswith('지름알림') for it in items)
-                     else ". 핫딜시트가 아카·퀘존 글을 대신 모으는 중(펨코·쿨엔·조드 글은 집 PC 앱 브라우저로 직접 확인 필요)" if any(it['src'].startswith('핫딜시트') for it in items)
-                     else ". 아카·펨코·퀘존·쿨엔·조드 글은 자동 수집이 안 돼 집 PC 앱 브라우저로 직접 확인 필요") if h_ == 'hotgusa.com' else ''))
+                     else ". 핫딜시트가 아카·퀘존, Parallel·네이버 검색이 펨코·쿨엔 글을 대신 모으는 중(" + '·'.join(MISS + ['조드']) + " 글은 빠짐)" if any(it['src'].startswith('핫딜시트') for it in items)
+                     else ". 아카·펨코·퀘존·쿨엔·조드 글은 자동 수집이 안 돼 집 PC 앱 브라우저로 직접 확인 필요") if h_ == 'hotgusa.com' else '. 핫딜시트가 루리웹 글을 대신 모으는 중' if h_ == 'bbs.ruliweb.com' else ''))
 if json.dumps(blocks, sort_keys=True) != blocks0 and not DRY:
     json.dump(blocks, open(BLK_F, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
@@ -246,7 +270,7 @@ def norm(u):
 seen = {norm('https://' + k) for k in seen} | seen
 uniq = {}
 for it in items: uniq.setdefault(norm(it['link']), it)
-LBL = lambda L: '핫딜시트 RSS' if 'hotdealsheet' in L else ('지름알림 검색 ' + __import__('urllib.parse').parse.unquote(L.split('keyword=', 1)[1])) if 'jirum-alarm' in L else '핫구사 조립PC' if 'price-trend' in L else ('핫구사 검색 ' + __import__('urllib.parse').parse.unquote(L.rsplit('/', 1)[1])) if 'search' in L else '뽐뿌 RSS' if 'ppomppu' in L else '루리웹 RSS'
+LBL = lambda L: '펨코 검색' if 'fmkorea' in L else '쿨엔 검색' if 'coolenjoy' in L else '핫딜시트 RSS' if 'hotdealsheet' in L else ('지름알림 검색 ' + __import__('urllib.parse').parse.unquote(L.split('keyword=', 1)[1])) if 'jirum-alarm' in L else '핫구사 조립PC' if 'price-trend' in L else ('핫구사 검색 ' + __import__('urllib.parse').parse.unquote(L.rsplit('/', 1)[1])) if 'search' in L else '뽐뿌 RSS' if 'ppomppu' in L else '루리웹 RSS'
 gaps, newcur = [], {}
 for L in sorted({it['list'] for it in items}):
     ats = sorted(it['at'] for it in items if it['list'] == L and it.get('at'))
@@ -300,7 +324,7 @@ def parse(t):
         if re.search(pat, T): gpu = code; break
     if gpu == '5060TI' and re.search(r'5060TI\S{0,6}16G', T): gpu = '5060TI16'
     if gpu == '9060XT' and re.search(r'9060XT\S{0,6}8G', T): gpu = '9060XT8'
-    gbs = [int(x) for x in re.findall(r'(?<!\d)(\d{1,3})G(?:B)?(?![HZ])', re.sub(r'D(?:DR)?[45]', '|', T))]   # 'D4 16G'·'DDR5 32GB'가 416·532로 읽히지 않게
+    gbs = [int(x) for x in re.findall(r'(?<!\d)(\d{1,3})\s*G(?:B)?(?![A-Z])', re.sub(r'D(?:DR)?[45]', '|', t.upper()))]   # 'D4 16G'·'DDR5 32GB'가 416·532로 읽히지 않게
     ram = 32 if any(g in (32, 48, 64) for g in gbs) else (None if not gbs or all(g in (8, 12, 16) for g in gbs) and len(gbs) == 1 and gpu and '16G' in T else (min(gbs) if gbs else None))
     if ram is None and gbs == [16] and gpu in ('9070XT', '5070TI', '5080', '9070', '5060TI16', '9060XT'): ram = 'unk'   # 16GB가 VRAM일 수 있음
     rt = 'D4' if 'DDR4' in T or (cpu in ('14400F', '12400F', '13400F', '13500') and 'DDR5' not in T) else 'D5'
@@ -400,7 +424,9 @@ def fold(lst, kept):   # lst에서 kept(이미 남긴 글)나 앞 글과 같은 
         if k is not None: add_dup(k, it)
         else: out.append(it)
     return out
-rows = fold(rows, []); multis = fold(multis, rows); unclear = fold(unclear, rows + multis)
+rows = fold(rows, []); multis = fold(multis, rows)
+in_rows = {norm(r['link']) for r in rows}   # 램 용량 불명 글은 rows에도 있어서, 전에는 자기 자신과 '같은 딜'로 묶여 확인 대기열에서 빠졌음(2026-12-30 고침)
+unclear = [u for u in unclear if norm(u['link']) in in_rows] + fold([u for u in unclear if norm(u['link']) not in in_rows], rows + multis)
 rows.sort(key=lambda r: -r['score']); cand = [r for r in rows if r['score'] >= 70]
 review = [dict(r, why=r.get('why', '제목 기준 70점 이상')) for r in cand] + multis + [u for u in unclear if u not in cand]
 

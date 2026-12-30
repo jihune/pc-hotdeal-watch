@@ -51,6 +51,8 @@ jobs:
           PCDEAL_REPO: ${{ github.workspace }}
           PARALLEL_API_KEY: ${{ secrets.PARALLEL_API_KEY }}   # 막힌 본문 대신 읽기(없어도 무료 등급으로 됨)
           EXA_API_KEY: ${{ secrets.EXA_API_KEY }}
+          NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}   # 펨코·쿨엔 목록 예비(Parallel이 안 될 때 네이버 웹문서 검색)
+          NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}   # 이미지 다시 읽기·1차 검토(없으면 Claude 확인으로)
         run: |
           FLAG=--notify; [ "${{ github.event_name }}" = push ] && FLAG=

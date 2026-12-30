@@ -29,16 +29,17 @@ def _post(url, msg, hd, sid=None, timeout=20):
     return code, {'error': raw[:300]}, sid
 
 
-def _args(schema, url, objective):   # 도구 입력 이름이 서버마다 달라서 스키마를 보고 채움
+def _args(schema, url, objective, full=False):   # 도구 입력 이름이 서버마다 달라서 스키마를 보고 채움
     a = {}
     for k in (schema or {}).get('properties', {}):
         if k == 'urls': a[k] = [url]
         elif k == 'url': a[k] = url
         elif k in ('objective', 'query', 'prompt'): a[k] = objective
+        elif k == 'full_content' and full: a[k] = True   # 목록 화면은 발췌하면 글이 빠져서 전체로
     return a
 
 
-def fetch_one(name, url, env_key, hk, hv, tool, target, objective):
+def fetch_one(name, url, env_key, hk, hv, tool, target, objective, full=False):
     hd = {'User-Agent': UA}; k = os.environ.get(env_key, '').strip()
     if k: hd[hk] = hv.format(k)
     code, d, sid = _post(url, {'jsonrpc': '2.0', 'id': 1, 'method': 'initialize', 'params': {'protocolVersion': '2025-06-18', 'capabilities': {}, 'clientInfo': {'name': 'pc-hotdeal-watch', 'version': '1'}}}, hd)
@@ -47,7 +48,7 @@ def fetch_one(name, url, env_key, hk, hv, tool, target, objective):
     _, d, sid = _post(url, {'jsonrpc': '2.0', 'id': 2, 'method': 'tools/list'}, hd, sid)
     tools = {t['name']: t.get('inputSchema') for t in d.get('result', {}).get('tools', [])}
     if tool not in tools: raise RuntimeError(f'{name}에 {tool} 도구 없음')
-    code, d, sid = _post(url, {'jsonrpc': '2.0', 'id': 3, 'method': 'tools/call', 'params': {'name': tool, 'arguments': _args(tools[tool], target, objective)}}, hd, sid, timeout=50)
+    code, d, sid = _post(url, {'jsonrpc': '2.0', 'id': 3, 'method': 'tools/call', 'params': {'name': tool, 'arguments': _args(tools[tool], target, objective, full)}}, hd, sid, timeout=50)
     res = d.get('result') or {}
     txt = '\n'.join(x.get('text', '') for x in res.get('content', []) if isinstance(x, dict))
     if code != 200 or res.get('isError') or len(txt) < 600 or BLOCKW.search(txt[:3000]):
