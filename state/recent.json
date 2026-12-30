@@ -1026,5 +1026,22 @@
   "gpu": null,
   "ram": null,
   "pi": null
+ },
+ {
+  "at": "2026-12-30T21:15",
+  "got": "2026-12-30T21:23+09:00",
+  "src": "핫딜시트 퀘존",
+  "title": "[하이마트] 9800X3D RTX5080 완본체",
+  "price": 424.9019,
+  "score": 31.2,
+  "base": "같은 구성 기록 없음, 원/점 기준 대비 +96%",
+  "cfg": "9800X3D+5080",
+  "kind": "row",
+  "why": "",
+  "link": "https://quasarzone.com/bbs/qb_saleinfo/views/2012428",
+  "cpu": "9800X3D",
+  "gpu": "5080",
+  "ram": "D5",
+  "pi": 114.1
  }
 ]
