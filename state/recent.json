@@ -1009,5 +1009,22 @@
   "gpu": "5060TI16",
   "ram": "D5",
   "pi": 71.5
+ },
+ {
+  "at": "2026-12-30T18:54",
+  "got": "2026-12-30T20:23+09:00",
+  "src": "핫딜시트 퀘존",
+  "title": "[하이마트] AMD 9950X3D2 RTX5090 32GB+32GB+2TB 조립PC 외 이엠텍 신년...",
+  "price": 1599.991,
+  "score": null,
+  "base": "",
+  "cfg": "",
+  "kind": "multi",
+  "why": "모음글(구성별 가격 확인 필요)",
+  "link": "https://quasarzone.com/bbs/qb_saleinfo/views/2012406",
+  "cpu": null,
+  "gpu": null,
+  "ram": null,
+  "pi": null
  }
 ]
