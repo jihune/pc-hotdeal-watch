@@ -1,6 +1,6 @@
 {
  "_설명": "부품 점수 기준표(채점 기준 v6, https://claude.ai/artifact/YZBHpdwLdzXUV425atu1tf). Gemini 1차 검토(tools/gemini_review.py)가 읽어요. 코드를 고치지 않고 이 파일만 고치면 돼요. pat은 대문자·띄어쓰기 무시 정규식. 표에 없는 부품은 '기준표에 없는 부품'(state/unknown_parts.json, 요약 페이지 직접 확인 탭)에 쌓여요. CPU·GPU 성능 지수는 data/verify.py(C·G 표)에 있어요.",
- "updated": "2026-12-08",
+ "updated": "2026-12-31",
  "board": {
   "rules": [
    {
@@ -49,17 +49,17 @@
  "ssd": {
   "lists": [
    {
-    "pat": "E100|EXCERIABASIC|EXCERIAPLUSG3|P3PLUS",
+    "pat": "E100|EXCERIABASIC|P3PLUS|P310|P410|P400LITE|AS2280Q4X|AS2280Q4(?!U)|FUTURELITE|AI818|SN3000|M740Q",
     "pt": -3,
     "tag": "QLC DRAM리스"
    },
    {
-    "pat": "AS2280P4X|CN600|CN700|4000E|990EVO|P310|P410|SN770|AS2280Q4",
+    "pat": "EXCERIAPLUSG[34]|AS2280P4X|AS2280Q4U|CN600|CN700|4000E|7000E|990EVO|SN770|NM790|PVC10",
     "pt": -1,
     "tag": "TLC DRAM리스"
    },
    {
-    "pat": "T500|M480PRO|EXCERIA.*(히트싱크|HEATSINK)|990PRO|SN850X|P41|P31|KC3000|9100PRO|XG7|GM7000|AORUS7300|AORUSGEN47300",
+    "pat": "T500|EXCERIAPRO|M480PRO|EXCERIA.*(히트싱크|HEATSINK)|990PRO|SN850X|P41|P31|KC3000|9100PRO|P51|P5PLUS|P44PRO|PC801|PM9A1|KP270|MTE240S|XG7|GM7000|AORUS7300|AORUSGEN47300",
     "pt": 0,
     "tag": "DRAM 있음"
    }
@@ -83,6 +83,11 @@
     "pat": "세고텍|SEGOTEP",
     "pt": -3,
     "tag": "세고텍(댓글 경고 많음)"
+   },
+   {
+    "pat": "에너지옵티머스|엔티스|엔클롬",
+    "pt": -3,
+    "tag": "에너지옵티머스 계열(파워 가이드 비추, 과거 폭발 사례)"
    },
    {
     "pat": "FOCUSGX|RM[0-9]{3,4}[EX]|RME|RMX|LEADEXVII|LEADEXIII|CLASSICII.*(골드|GOLD)|MWE.*(골드|GOLD)",
@@ -128,8 +133,8 @@
   "NONE": 0
  },
  "prompt": {
-  "psu": "A·B(시소닉 Focus GX, 커세어 RMe/RMx, 마이크로닉스 Classic II 골드, 쿨러마스터 MWE 골드, Leadex VII·III 골드), C(평판 있는 브론즈·실버: 잘만 MegaMax II·GigaMax, 마이크로닉스 Classic II 브론즈·Focus II, 딥쿨 PK, MSI MAG BN), D(80PLUS 스탠다드·평판 없는 브론즈: 잘만 MegaMax(구형)·DecaMax·EcoMax, 몬스타, 맥스엘리트 브론즈, 슈퍼플라워 Zillion, 세고텍), E(아주 저가·무명), UNKNOWN(모델이 안 보이거나 이 목록으로 판단이 안 됨)",
-  "ssd": "DRAM(DRAM 캐시 있음: 삼성 990 PRO, SN850X, 크루셜 T500, 키오시아 EXCERIA 히트싱크, MSI M480 PRO, SK하이닉스 P41·P31, 킹스톤 KC3000, 키오시아 XG7, 에이서 프레데터 GM7000), TLC_DRAMLESS(Apacer AS2280P4X, COLORFUL CN600/CN700 Pro, GIGABYTE 4000E, 990 EVO, 크루셜 P310·P410, SN770), QLC_DRAMLESS(크루셜 E100·P3 Plus, 키오시아 EXCERIA BASIC·PLUS G3), UNKNOWN(모델이 안 보이거나 확실하지 않음)",
+  "psu": "A·B(시소닉 Focus GX, 커세어 RMe/RMx, 마이크로닉스 Classic II 골드, 쿨러마스터 MWE 골드, Leadex VII·III 골드), C(평판 있는 브론즈·실버: 잘만 MegaMax II·GigaMax, 마이크로닉스 Classic II 브론즈·Focus II, 딥쿨 PK, MSI MAG BN), D(80PLUS 스탠다드·평판 없는 브론즈: 잘만 MegaMax(구형)·DecaMax·EcoMax, 몬스타, 맥스엘리트 브론즈, 슈퍼플라워 Zillion, 세고텍, 에너지옵티머스·엔티스·엔클롬), E(아주 저가·무명), UNKNOWN(모델이 안 보이거나 이 목록으로 판단이 안 됨)",
+  "ssd": "DRAM(DRAM 캐시 있음: 삼성 990 PRO, SN850X, 크루셜 T500, 키오시아 EXCERIA 히트싱크, MSI M480 PRO, SK하이닉스 P41·P31, 킹스톤 KC3000, 크루셜 P5 Plus, SK하이닉스 PC801, 삼성 PM9A1, KingBank KP270, 트랜센드 MTE240S, 키오시아 XG7, 에이서 프레데터 GM7000), TLC_DRAMLESS(Apacer AS2280P4X, COLORFUL CN600/CN700 Pro, GIGABYTE 4000E·7000E, 990 EVO, SN770, 키오시아 EXCERIA PLUS G3·G4, Lexar NM790), QLC_DRAMLESS(크루셜 E100·P3 Plus·P310, 패트리어트 P410·P400 Lite, 키오시아 EXCERIA BASIC, Apacer AS2280Q4X, HIKSEMI FUTURE Lite, AGI AI818, WD Green SN3000, 타무즈 M740Q), UNKNOWN(모델이 안 보이거나 확실하지 않음)",
   "gpu": "BAD_MODEL(MSI 벤투스·섀도우, 팰릿 GAMINGPRO-S, 게인워드 PHOENIX-S, INNO3D 비OC X3·TWIN X2), GIGABYTE(기가바이트 그래픽카드), NONE"
  },
  "_DB에서_확인한_예": "잘만 MegaMax II 브론즈 -1, MegaMax(I) 브론즈·스탠다드 -3, DecaMax·EcoMax -3, GigaMax -1, 마이크로닉스 Focus II·COOLMAX FOCUS II -1, Classic II 골드 0, 키오시아 XG7·에이서 GM7000 DRAM 0 (verified_m.json 기존 채점과 맞춤, 2026-12-08), 기가 AORUS 7300 V2 0"
