@@ -60,8 +60,9 @@ for r in R:
     # 4) SSD
     if 'E100' in t: fix(r, 'ssd', -3, 'QLC DRAM리스 -3 (E100 -4는 기준에 없음)')
     if 'AS2280P4X' in t or r['id'] == 'F10157171321': fix(r, 'ssd', -1, '기준 표에 Apacer AS2280P4X는 TLC DRAM리스 -1로 명시')
-    if 'EXCERIA BASIC' in t or 'EXCERIA PLUS G3' in t: fix(r, 'ssd', -3, 'EXCERIA BASIC·PLUS G3는 QLC DRAM리스(가이드 비추 목록) -3')
-    if 'AS2280Q4 1TB(DRAM리스' in t: fix(r, 'ssd', -1, 'DRAM리스 모델 확인됨 -1')
+    if 'EXCERIA BASIC' in t: fix(r, 'ssd', -3, 'EXCERIA BASIC은 QLC DRAM리스 -3')
+    if 'EXCERIA PLUS G3' in t: fix(r, 'ssd', -1, 'EXCERIA PLUS G3는 TLC DRAM리스 -1(2026-12-31 정정)')
+    if 'AS2280Q4X' in t or 'AS2280Q4 1TB(DRAM리스' in t: fix(r, 'ssd', -3, 'AS2280Q4X는 QLC 혼용 DRAM리스 -3(2026-12-31 정정)')
     # 5) 파워
     if 'Zillion' in t: fix(r, 'psu', -3, '기준: 슈퍼플라워 Zillion -3')
     if r['id'] in NOMODEL_PSU: fix(r, 'psu', -5, '파워 제조사·모델 미표기 -5')
