@@ -1043,5 +1043,22 @@
   "gpu": "5080",
   "ram": "D5",
   "pi": 114.1
+ },
+ {
+  "at": "2026-12-31T10:01",
+  "got": "2026-12-31T10:23+09:00",
+  "src": "쿨엔 검색(Parallel)",
+  "title": "🎉서린컴퓨터 2027 신년맞이 기획전🎉 9850X3D+RTX 5080 & 9950X3D…",
+  "price": 749.9,
+  "score": null,
+  "base": "",
+  "cfg": "",
+  "kind": "multi",
+  "why": "모음글(구성별 가격 확인 필요)",
+  "link": "https://coolenjoy.net/bbs/jirum/3610953",
+  "cpu": null,
+  "gpu": null,
+  "ram": null,
+  "pi": null
  }
 ]
