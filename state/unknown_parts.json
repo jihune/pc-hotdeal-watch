@@ -68,15 +68,16 @@
  {
   "kind": "SSD",
   "name": "1TB",
-  "how": "SSD 종류 모름(추정)",
-  "n": 7,
+  "how": "Gemini 분류 TLC_DRAMLESS(목록 밖, 추정)",
+  "n": 11,
   "first": "2026-12-24T18:23+09:00",
   "links": [
    "https://www.fmkorea.com/10683526056",
    "https://www.fmkorea.com/10697612187",
-   "https://coolenjoy.net/bbs/jirum/3610953"
+   "https://coolenjoy.net/bbs/jirum/3610953",
+   "https://www.fmkorea.com/10709875503"
   ],
-  "last": "2026-12-31T12:23+09:00"
+  "last": "2027-01-02T07:23+09:00"
  },
  {
   "kind": "파워",
