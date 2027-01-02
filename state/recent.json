@@ -1128,5 +1128,22 @@
   "gpu": "5070",
   "ram": "D5",
   "pi": 90.0
+ },
+ {
+  "at": "2027-01-02T16:11",
+  "got": "2027-01-02T18:23+09:00",
+  "src": "펨코 검색(Parallel)",
+  "title": "가격별 게이밍 완본체 모음집 (금액별)",
+  "price": 0,
+  "score": null,
+  "base": "",
+  "cfg": "",
+  "kind": "multi",
+  "why": "모음글(구성별 가격 확인 필요)",
+  "link": "https://www.fmkorea.com/10712234599",
+  "cpu": null,
+  "gpu": null,
+  "ram": null,
+  "pi": null
  }
 ]
