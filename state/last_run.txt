@@ -1,1 +1,1 @@
-2027-01-02 13:23:27 KST workflow_dispatch STATUS NONE
+2027-01-02 14:24:59 KST workflow_dispatch STATUS LOW
